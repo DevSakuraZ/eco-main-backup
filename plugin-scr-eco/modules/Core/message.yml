@@ -1,0 +1,7 @@
+messages:
+  no-permission: '&cYou do not have permission to use this command.'
+  usage: '&eUsage: /sakurazsuite reload'
+  modules-not-ready: '&cSakuraMainEconomy modules are not fully enabled yet.'
+  root-config-reload-failed: '&cCould not reload SakuraMainEconomy config.yml. Check the console.'
+  reload-success: '&aSakuraMainEconomy configuration reloaded for all {count} modules.'
+  reload-partial: '&eSakuraMainEconomy reloaded {count} modules; failed: {failed}. Check the console.'

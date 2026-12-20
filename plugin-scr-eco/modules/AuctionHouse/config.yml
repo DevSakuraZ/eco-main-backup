@@ -1,0 +1,163 @@
+listing-hours: 24
+collection-days: 90
+max-active-listings: 18
+gui:
+  search-sign:
+    lines:
+    - Search
+    - '{search/query}'
+    - ''
+    - ''
+  title:
+    page: Auction (Page {page})
+    your-items: Auction -> Your Items
+  shulker-preview-title: Shulker Box Preview
+  locked-name: '&cLocked'
+  locked-lore: '&7Buy &b{rank} &7for more auction slots'
+  rank:
+    auction-plus: Auction+
+    auction-double-plus: Auction++
+  time:
+    days-hours: '{days}d {hours}h'
+    hours-minutes: '{hours}h {minutes}m'
+    days-minutes: '{days}d {minutes}m'
+  filters:
+    lowest-price: Lowest Price
+    highest-price: Highest Price
+    recently-listed: Recently Listed
+    click-to-change: '&7&oClick to change'
+    bullet: •
+  selected-color: '&f'
+  unselected-color: '&8'
+  previous-page:
+    name: '&fPrevious Page'
+  next-page:
+    name: '&fNext Page'
+  filter:
+    name: '&fFilter'
+  all-items:
+    name: '&fAll Items'
+    lore: '&7&oClick to view all items'
+  refresh:
+    name: '&fRefresh'
+    lore: '&7&oClick to refresh'
+  search:
+    name: '&fSearch'
+    lore: '&7&oClick to search'
+    query: '&7{query}'
+  your-items:
+    name: '&fYour Items'
+    lore: '&7&oClick to view your items'
+  listing:
+    price: '&a$ &f{price}'
+    time-left: '&7Time Left:'
+    time: '&7{time}'
+    unsold-name: '&cYour item was not sold'
+    collect: '&fClick to collect'
+    delete-time: '&7{time} Until Item Deletes'
+    manager-cancel-lore: '&cShift + right-click to cancel this listing'
+  dialog:
+    title: Search Auction
+    query: Search
+    cancel: Cancel
+    search: Search
+    search-title: Search Auction
+    search-label: Search
+    search-action: Search
+messages:
+  manager-cancelled: '&aCancelled {owner}''s listing for {item}.'
+  cancelled-by-manager: '&cYour listing for {item} was cancelled by staff. Collect it from Your Items.'
+legacy-gui:
+  defaults:
+    size-gui: 54
+    content-slots:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+    filler:
+      enabled: true
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+      lore: []
+      slots:
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+    body:
+      slot: 49
+      material: BOOK
+      name: '&eDetails'
+    previous:
+      slot: 45
+      material: ARROW
+      name: '&bPrevious page'
+    next:
+      slot: 53
+      material: ARROW
+      name: '&bNext page'
+    close:
+      slot: 49
+      material: BARRIER
+      name: '&cClose'
+    input:
+      prompt: '&7Type your response in chat, or type cancel to stop.'
+      timeout-seconds: 60
+      current-value: '&7Current value: {value}'
+      cancelled: '&7Input cancelled.'
+      expired: '&cInput expired.'
+      too-long: '&cThat input is too long. Maximum: {maximum}.'
+  screens:
+    input-search:
+      gui-title: ''
+      size-gui: 54
+    search:
+      gui-title: ''
+      size-gui: 54

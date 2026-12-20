@@ -1,0 +1,8 @@
+gui:
+  title: '&8Bounty'
+  target-name: '&e{target}'
+  amount: '&7Bounty: &a${amount}'
+  empty: '&cNo active bounties'
+  previous: '&ePrevious page'
+  next: '&eNext page'
+  page: '&7Page {page}/{pages}'

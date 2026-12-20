@@ -1,0 +1,6 @@
+messages:
+  player-only: '&cOnly players can use /stats.'
+  usage: '&cUsage: /stats [player]'
+  target-not-found: '&cPlayer {player} has not joined before.'
+  native-required: '&cStats requires Minecraft 1.21.11 or newer.'
+  profile-coming-soon: '&7Full Profile is coming soon.'

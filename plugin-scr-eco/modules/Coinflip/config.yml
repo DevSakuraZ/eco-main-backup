@@ -1,0 +1,162 @@
+gui:
+  lobby-title: '&8Coinflip Games'
+  create-title: '&8Create Coinflip'
+  create-confirm-title: '&8Confirm Coinflip'
+  join-title: '&8Join Coinflip?'
+  cancel-title: '&8Cancel Coinflip?'
+  animation-title: '&8Coinflip Animation'
+  page-size: 45
+  slots:
+    lobby:
+      previous-page: 45
+      refresh: 48
+      create-game: 49
+      own-game: 50
+      next-page: 53
+      no-games: 22
+      game-start: 0
+    create:
+      intro: 4
+      money: 11
+      shards: 15
+      back: 22
+    create-confirm:
+      confirm: 11
+      summary: 13
+      cancel: 15
+    join-confirm:
+      confirm: 11
+      summary: 13
+      back: 15
+    cancel-confirm:
+      confirm: 11
+      summary: 13
+      back: 15
+    animation:
+      creator: 11
+      selector: 13
+      challenger: 15
+  sizes:
+    create: 27
+    confirmation: 27
+    animation: 27
+  materials:
+    background: GRAY_STAINED_GLASS_PANE
+    empty-games: PAPER
+    previous-page: ARROW
+    next-page: ARROW
+    refresh: CLOCK
+    create-game: EMERALD
+    no-own-game: GRAY_STAINED_GLASS_PANE
+    cancel-own-game: REDSTONE_BLOCK
+    game-money: GOLD_INGOT
+    game-shards: AMETHYST_SHARD
+    create-intro: BOOK
+    money-option: GOLD_INGOT
+    shards-option: AMETHYST_SHARD
+    back: BARRIER
+    confirm-create: LIME_STAINED_GLASS_PANE
+    create-summary-money: GOLD_INGOT
+    create-summary-shards: AMETHYST_SHARD
+    cancel-create: RED_STAINED_GLASS_PANE
+    confirm-join: LIME_STAINED_GLASS_PANE
+    confirm-cancel: RED_STAINED_GLASS_PANE
+    confirm-summary-money: GOLD_INGOT
+    confirm-summary-shards: AMETHYST_SHARD
+    confirm-back: RED_WOOL
+  background-name: ' '
+  background-lore: '&8'
+  no-games-name: '&7No open games'
+  no-games-lore: '&8Create a game and wait for another player.'
+  previous-page: '&ePrevious Page'
+  previous-page-lore: '&7View the previous page.'
+  next-page: '&eNext Page'
+  next-page-lore: '&7View the next page.'
+  refresh: '&bRefresh games'
+  refresh-lore: '&7Update the game list.'
+  create-game: '&aCreate a game'
+  create-game-lore: '&7Choose a currency and stake.'
+  no-own-game: '&7You have no open game'
+  no-own-game-lore: '&8Your open game will appear here.'
+  cancel-own-game: '&cCancel your open game'
+  cancel-own-game-lore: '&7Your reserved stake will be returned.'
+  game-name: '&6{creator}''s Coinflip'
+  game-stake: '&7Stake: &f{amount} {currency}'
+  game-prize: '&7Winner receives: &a{amount} {currency}'
+  game-join: '&eClick to review and join.'
+  create-intro-name: '&eChoose your currency'
+  create-intro-lore: '&7Select the currency for your stake.'
+  money-option: '&6Money'
+  money-option-lore: '&7Create a game using Money.'
+  shards-option: '&dShards'
+  shards-option-lore: '&7Create a game using Shards.'
+  enter-stake: '&eClick to enter your stake.'
+  back: '&cBack to games'
+  back-lore: '&7Return to the open game list.'
+  confirm-create: '&aCreate game'
+  confirm-create-lore: '&7Reserve the displayed stake and list your game.'
+  create-summary-name: '&eGame summary'
+  create-summary-stake: '&7Your stake: &f{amount} {currency}'
+  create-summary-prize: '&7Winner receives: &a{amount} {currency}'
+  create-summary-warning: '&cYour stake is reserved after confirmation.'
+  cancel-create: '&cGo back'
+  cancel-create-lore: '&7Return without creating or reserving a game.'
+  confirm-join: '&aConfirm and pay the matching stake'
+  confirm-join-lore: '&7Start the Coinflip animation.'
+  confirm-cancel: '&cConfirm cancellation and refund'
+  confirm-cancel-lore: '&7Return your reserved stake.'
+  go-back: '&cGo back'
+  go-back-lore: '&7Return to the open game list.'
+  animation-creator-name: '&b{player}'
+  animation-creator-lore: '&7Coinflip creator.'
+  animation-challenger-name: '&d{player}'
+  animation-challenger-lore: '&7Coinflip challenger.'
+  animation-selected-name: '&6Selected: &e{player}'
+  animation-selected-lore: '&7The coin is slowing down...'
+sign:
+  money-lines:
+    - ''
+    - '&6Money wager'
+    - '&7Enter amount'
+    - '{query}'
+  shards-lines:
+    - ''
+    - '&dShard wager'
+    - '&7Enter amount'
+    - '{query}'
+animation:
+  steps: 16
+  fast-steps: 8
+  start-interval-ticks: 1
+  interval-increase-ticks: 1
+  result-hold-ticks: 20
+sounds:
+  gui-click:
+    name: ui.button.click
+    volume: 0.8
+    pitch: 1.0
+  animation:
+    name: block.note_block.banjo
+    volume: 1.0
+    pitch: 1.0
+  winner:
+    name: entity.player.levelup
+    volume: 1.0
+    pitch: 1.0
+  loser:
+    name: entity.villager.no
+    volume: 1.0
+    pitch: 1.0
+  game-created:
+    name: entity.experience_orb.pickup
+    volume: 1.0
+    pitch: 1.0
+  game-finished:
+    name: entity.experience_orb.pickup
+    volume: 1.0
+    pitch: 1.0
+game:
+  payout-rate: 0.90
+currency-names:
+  money: Money
+  shards: Shards

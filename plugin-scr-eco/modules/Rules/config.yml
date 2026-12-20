@@ -1,0 +1,47 @@
+rules:
+  menu:
+    title: Rules
+    size: 27
+    items:
+      server:
+        slot: 13
+        material: KNOWLEDGE_BOOK
+        name: '&#00BFFF&lServer Rules'
+        lore:
+        - '&b• &fNo Hacked Clients'
+        - '&b• &fNo Movement Mods'
+        - '&b• &fNo Inventory Mods'
+        - '&b• &fNo Health Indicators'
+        - '&b• &fNo Radar'
+        - '&b• &fNo Freecam'
+        - '&b• &fNo Auto Place'
+        - '&b• &fNo Easy Place'
+        - '&b• &fNo Macros or Scripts'
+        - '&b• &fNo Abusing bugs'
+        - '&b• &fNo Using dupe methods'
+        - '&b• &fNo IRL trading'
+        - '&b• &fNo Invite Rewards'
+        - '&b• &fNo Cross Server Trading'
+        - '&b• &fNo Finding or Using the seed'
+        - '&b• &fNo Using More Than 5 Accounts'
+        - '&b• &fNo Mouse Tweaks / Scrollers'
+        - '&b• &fNo Nitro Boost Rewards'
+        - '&b• &fNo Crafting Modifications'
+        - '&b• &fNo Staff Impersonation'
+        - '&b• &fNo External Gambling'
+      chat:
+        slot: 15
+        material: KNOWLEDGE_BOOK
+        name: '&#00BFFF&lChat Rules'
+        lore:
+        - '&b• &fNo Spamming or getting others to spam'
+        - '&b• &fNo Harassing'
+        - '&b• &fNo Advertising or Promotion'
+        - '&b• &fNo Discrimination or Hate Speech'
+        - '&b• &fNo Death Threats'
+        - '&b• &fNo Sharing Others Private Information'
+        - '&b• &fNo Pretending to be someone else'
+        - '&b• &fNo Ban Evasion'
+        - '&b• &fNo Lying to Staff Members'
+        - '&b• &fReport All Bugs, Glitches, and Cheaters'
+        - '&f  in the discord (discord.gg/donutsmp)'

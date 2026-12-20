@@ -1,0 +1,45 @@
+shard-items:
+  color: '&#AA55FF'
+  kinds:
+    pickaxe_silk:
+      name: Shard Pickaxe
+      ability: '&7Breaks 9 Blocks at Once'
+    pickaxe_fortune:
+      name: Shard Pickaxe
+      ability: '&7Breaks 9 Blocks at Once'
+    axe:
+      name: Shard Axe
+      ability: '&7Breaks Full Tree'
+    sell_axe:
+      name: Shard Sell Axe
+      ability: '&7Sell Full Chests'
+    shovel_silk:
+      name: Shard Shovel
+      ability: '&7Breaks 9 Blocks at Once'
+    shovel_fortune:
+      name: Shard Shovel
+      ability: '&7Breaks 9 Blocks at Once'
+    haste:
+      name: Shard Potion of Haste
+      ability: ''
+    booster_spawner:
+      name: Spawner Booster
+      ability: '20x Spawner Cooldown and Drops'
+  haste:
+    level: '&9Haste II (00:08:00)'
+    when-applied: 'When Applied:'
+    mining-speed: '&9+40% Mining Speed'
+  enchantments:
+    silk-touch: '&7Silk Touch'
+    fortune: '&7Fortune III'
+    efficiency: '&7Efficiency V'
+    unbreaking: '&7Unbreaking III'
+    mending: '&7Mending'
+  countdown:
+    haste-initial: '&cSelf Destructs in 3d'
+    initial: '&cSelf Destruct: 3d'
+    format: '&cSelf Destruct: {time}'
+    match-prefix: Self Destruct
+    time: '{days}d {hours}h'
+    hours-time: '{hours}h {minutes}m'
+    final-hour-time: '{minutes}m'

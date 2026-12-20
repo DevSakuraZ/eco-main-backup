@@ -1,0 +1,3 @@
+messages:
+  countdown: '&7Combat: &b{seconds}'
+  blocked: '&cYou cannot use /{command} while in combat ({seconds}s).'

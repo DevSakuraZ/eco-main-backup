@@ -1,0 +1,90 @@
+dialog:
+  title: '&f{player}'
+  row-width: 300
+  button-width: 150
+  view-profile-label: '&aView Full Profile'
+  back-label: '&fBack'
+  playtime:
+    days: '{days}d {hours}h'
+    hours: '{hours}h {minutes}m'
+    minutes: '{minutes}m'
+  lines:
+    money: '&7Money: &a$ &f{amount}'
+    kills: '&7Kills: &f{value}'
+    deaths: '&7Deaths: &f{value}'
+    playtime: '&7Playtime: &f{value}'
+    blocks-placed: '&7Blocks Placed: &f{value}'
+    blocks-broken: '&7Blocks Broken: &f{value}'
+    mob-kills: '&7Mob Kills: &f{value}'
+    sell-earned: '&7/Sell Earned: &a$ &f{amount}'
+  full-profile:
+    title: '&f{player}'
+    lines:
+      money: '&fMoney: &7$ {value}'
+      shards: '&fShards: &7{value}'
+      kills: '&fKills: &7{value}'
+      deaths: '&fDeaths: &7{value}'
+      playtime: '&fPlaytime: &7{value}'
+      blocks-placed: '&fBlocks Placed: &7{value}'
+      blocks-broken: '&fBlocks Broken: &7{value}'
+      mob-kills: '&fMobs Killed: &7{value}'
+      sell-earned: '&fMoney Made on /sell: &7$ {value}'
+gui:
+  size-gui: 36
+  title: '&8_SakuraZ Stats'
+  slots:
+    money: 10
+    shards: 11
+    kills: 12
+    deaths: 13
+    playtime: 14
+    blocks-placed: 15
+    blocks-broken: 16
+    mob-kills: 19
+    sell-earned: 20
+  items:
+    money:
+      material: EMERALD
+      item_name: '&fMoney'
+      lore:
+      - '&7{value}'
+    shards:
+      material: AMETHYST_SHARD
+      item_name: '&fShards'
+      lore:
+      - '&7{value}'
+    kills:
+      material: DIAMOND_SWORD
+      item_name: '&fKills'
+      lore:
+      - '&7{value}'
+    deaths:
+      material: DISPENSER
+      item_name: '&fDeaths'
+      lore:
+      - '&7{value}'
+    playtime:
+      material: CLOCK
+      item_name: '&fPlaytime'
+      lore:
+      - '&7{value}'
+    blocks-placed:
+      material: GRASS_BLOCK
+      item_name: '&fBlocks Placed'
+      lore:
+      - '&7{value}'
+    blocks-broken:
+      material: COBBLESTONE
+      item_name: '&fBlocks Broken'
+      lore:
+      - '&7{value}'
+    mob-kills:
+      material: CREEPER_HEAD
+      item_name: '&fMobs Killed'
+      lore:
+      - '&7{value}'
+    sell-earned:
+      material: IRON_NUGGET
+      item_name: '&fMoney Made on /sell'
+      lore:
+      - '&7${value}'

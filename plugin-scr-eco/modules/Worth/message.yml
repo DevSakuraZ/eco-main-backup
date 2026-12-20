@@ -1,0 +1,8 @@
+messages:
+  usage: '&cUsage: /worth'
+  player-only: '&cOnly players can open Worth.'
+  refresh-failed: '&cCould not refresh item prices. Check the console.'
+  price-editor-invalid: '&cPrice must be a positive number with up to 2 decimal places.'
+  price-editor-updated: '&aUpdated {item} worth to ${price}.'
+  price-editor-broadcast: '&e{item} sell price was updated to &a${price} &eby {player}.'
+  price-editor-save-failed: '&cCould not save this worth. Check the console.'

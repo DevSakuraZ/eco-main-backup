@@ -1,0 +1,4 @@
+shard-items:
+  messages:
+    expired: '&cYour Shard item has expired.'
+    close-chest: '&cClose the chest before selling its contents.'

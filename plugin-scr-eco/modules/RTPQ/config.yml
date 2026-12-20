@@ -1,0 +1,154 @@
+world: world
+center-x: 0
+center-z: 0
+size: 1250
+max-attempts: 80
+timeout-seconds: 30
+fallback-menu:
+  false: '&cNo'
+  no-material: RED_STAINED_GLASS_PANE
+  no-lore: []
+  icon: '&eRTP Queue'
+  question: '&fAre you sure you want to randomly teleport with another player?'
+  true: '&aYes'
+  yes-material: LIME_STAINED_GLASS_PANE
+  yes-lore: []
+dialog:
+  title: RTP Queue
+  question: Are you sure you want to randomly teleport with another player?
+  no-label: '&cNo'
+  yes-label: '&aYes'
+legacy-gui:
+  defaults:
+    size-gui: 54
+    content-slots:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+      lore: []
+      slots:
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+    body:
+      slot: 49
+      material: BOOK
+      name: '&eDetails'
+    previous:
+      slot: 45
+      material: ARROW
+      name: '&bPrevious page'
+    next:
+      slot: 53
+      material: ARROW
+      name: '&bNext page'
+    close:
+      slot: 49
+      material: BARRIER
+      name: '&cClose'
+    input:
+      prompt: '&7Type your response in chat, or type cancel to stop.'
+      timeout-seconds: 60
+      current-value: '&7Current value: {value}'
+      cancelled: '&7Input cancelled.'
+      expired: '&cInput expired.'
+      too-long: '&cThat input is too long. Maximum: {maximum}.'
+  screens:
+    confirmation:
+      gui-title: ''
+      size-gui: 27
+      timeout-seconds: 60
+      content-slots:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      filler:
+        slots:
+        - 18
+        - 19
+        - 20
+        - 21
+        - 22
+        - 23
+        - 24
+        - 25
+        - 26
+      body:
+        slot: 13
+        material: YELLOW_BANNER
+      previous:
+        slot: 18
+      next:
+        slot: 26
+      items:
+        0:
+          slot: 10
+        1:
+          slot: 16

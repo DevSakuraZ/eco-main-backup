@@ -1,0 +1,94 @@
+gui:
+  kit-title: '&8Kits'
+  editor-title: '&8Kit Editor'
+  kit-editor-title: '&8Edit Kit: {kit}'
+  kit-name: '&a{kit}'
+  delete-kit-hint: '&7Right-click to delete'
+  kit-price-lore: '&7Price: &a%kit_price% {currency}'
+  kit-lore:
+    - ''
+    - 'Status: %status%'
+    - 'Cooldown: %cooldown%'
+    - ''
+    - 'store.icemc.pro'
+  status:
+    - 'Unlocked'
+    - 'Locked'
+  cooldown:
+    ready: 'Claim now'
+    format: '{days}d {hours}h {minutes}m {seconds}s'
+  control-filler:
+    material: GRAY_STAINED_GLASS_PANE
+    name: ' '
+  inventory-replace:
+    label-material: PAPER
+    labels:
+      helmet: '&eHelmet'
+      chestplate: '&eChestplate'
+      leggings: '&eLeggings'
+      boots: '&eBoots'
+      offhand: '&eOffhand'
+  create:
+    material: EMERALD
+    name: '&aCreate Kit'
+    lore:
+    - '&7Click to create a kit'
+  save:
+    material: LIME_DYE
+    name: '&aSave Kit'
+    lore:
+    - '&7Save the contents'
+  back:
+    material: ARROW
+    name: '&eBack'
+  delete:
+    material: BARRIER
+    name: '&cDelete Kit'
+    lore:
+    - '&7Click to delete this kit'
+  delete-confirm:
+    title: '&8Delete Kit: {kit}'
+    size: 27
+    confirm:
+      material: LIME_DYE
+      name: '&aConfirm Delete'
+      lore:
+      - '&7Permanently delete this kit'
+      slot: 11
+    cancel:
+      material: ARROW
+      name: '&cKeep Kit'
+      lore:
+      - '&7Return without deleting'
+      slot: 15
+  preview:
+    title: '&8Kit Preview: {kit}'
+    hint: '&7Right-click to preview'
+    back:
+      material: ARROW
+      name: '&eBack to Kits'
+      slot: 53
+  buy-confirm:
+    title: '&8Confirm Purchase: {kit}'
+    size: 27
+    item:
+      material: EMERALD
+      name: '&a{kit}'
+      lore:
+      - '&7Price: &a{price} {currency}'
+      slot: 13
+    confirm:
+      material: LIME_DYE
+      name: '&aConfirm Purchase'
+      lore:
+      - '&7Buy and claim this kit'
+      slot: 11
+    cancel:
+      material: ARROW
+      name: '&cCancel'
+      lore:
+      - '&7Return to the kit list'
+      slot: 15
+  empty:
+    material: BARRIER
+    name: '&cNo kits available'

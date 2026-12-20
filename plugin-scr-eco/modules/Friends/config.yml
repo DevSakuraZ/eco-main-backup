@@ -1,0 +1,223 @@
+gui:
+  size: 54
+  title: '&8Friends &7({page}/{pages})'
+  dialog:
+    title: '&fFriends {friends} friends / {following} following'
+    search-label: '&eSearch'
+    search-tooltip: '&7Search friends, followers, and following'
+    search-title: '&fSearch Friends'
+    search-results-title: '&fSearch Results'
+    search-empty-message: '&7No Friends, Followers, or Following match this search'
+    back-label: '&fBack'
+    follow-label: '&a+ Follow'
+    follow-tooltip: '&7Add a player to follow'
+    empty-message: '&7No players match this filter'
+    add-player:
+      title: '&fFollow Player'
+      input-label: '&fPlayer Name'
+      input-width: 280
+      input-max-length: 16
+      button-width: 140
+      search-label: '&aSearch'
+      cancel-label: '&cCancel'
+  slots:
+    player-items:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+    previous-page: 45
+    filter: 48
+    refresh: 49
+    next-page: 53
+  filter:
+    selected-prefix: '&a> '
+    normal-prefix: '&8  '
+    options:
+      all: '&fAll'
+      friends: '&dFriends'
+      following: '&bFollowing'
+      followers: '&eFollowers'
+  status:
+    online: '&aOnline'
+    offline: '&7Offline'
+  items:
+    player:
+      material: PLAYER_HEAD
+      item_name: '&f{player}'
+      lore:
+      - '&7Friends/%status_friends%'
+      - '&7%status%'
+      - '&7Click to edit'
+    previous-page:
+      material: ARROW
+      item_name: '&bPrevious Page'
+      lore:
+      - '&7Go to the previous page'
+    filter:
+      material: HOPPER
+      item_name: '&eFilter'
+      lore:
+      - '&7Choose displayed relationships:'
+      - '{filter_all}'
+      - '{filter_friends}'
+      - '{filter_following}'
+      - '{filter_followers}'
+      - '&8Left-click: next'
+      - '&8Right-click: previous'
+    refresh:
+      material: PLAYER_HEAD
+      item_name: '&aRefresh'
+      lore:
+      - '&7Click to refresh this list'
+    next-page:
+      material: ARROW
+      item_name: '&bNext Page'
+      lore:
+      - '&7Go to the next page'
+  edit:
+    size-gui: 27
+    title: '&8Friends -> {player}'
+    slots:
+      back: 0
+      player: 9
+      activity: 10
+      transactions: 11
+      messages: 12
+      tpa_requests: 13
+      auto_accept_tpa: 14
+      payments: 15
+      remove: 16
+    status:
+      enabled: '&aON'
+      disabled: '&cOFF'
+    items:
+      back:
+        material: ARROW
+        item_name: '&cBack'
+        lore:
+        - '&7Return to the Friends list'
+      player:
+        material: PLAYER_HEAD
+        item_name: '&f{player}'
+        lore:
+        - '&7%status_friends%'
+        - '&7%status%'
+      activity:
+        material: SPYGLASS
+        item_name: '&fActivity'
+        lore:
+        - ''
+        - '&7Currently: %activity_status%'
+        - ''
+        - '&7Click to toggle {player}''s activity messages'
+      transactions:
+        material: WRITABLE_BOOK
+        item_name: '&fTransactions'
+        lore:
+        - ''
+        - '&7Currently: %transactions_status%'
+        - ''
+        - '&7Click to toggle {player}''s transaction messages'
+      messages:
+        material: SPRUCE_SIGN
+        item_name: '&fMessages'
+        lore:
+        - ''
+        - '&7Currently: %messages_status%'
+        - ''
+        - '&7Click to toggle {player}''s ability to message you'
+      tpa_requests:
+        material: ENDER_PEARL
+        item_name: '&fTeleport Requests'
+        lore:
+        - ''
+        - '&7Currently: %tpa_requests_status%'
+        - ''
+        - '&7Click to toggle {player}''s ability to send teleport requests'
+      auto_accept_tpa:
+        material: ENDER_PEARL
+        item_name: '&fAuto Accept TPA'
+        lore:
+        - ''
+        - '&7Currently: %auto_accept_tpa_status%'
+        - ''
+        - '&7Click to toggle automatic teleport accepting'
+      payments:
+        material: EMERALD
+        item_name: '&fPayments'
+        lore:
+        - ''
+        - '&7Currently: %payments_status%'
+        - ''
+        - '&7Click to toggle {player}''s ability to pay you'
+      remove:
+        material: LAVA_BUCKET
+        item_name: '&cRemove {status_friends}'
+        lore:
+        - '&7Click to remove %status_friends%'
+  remove-confirm:
+    size-gui: 27
+    title: '&8Remove {player}?'
+    slots:
+      target: 13
+      confirm: 11
+      cancel: 15
+    items:
+      target:
+        material: PLAYER_HEAD
+        item_name: '&f{player}'
+        lore:
+        - '&7%status_friends%'
+        - '&7%status%'
+      confirm:
+        material: RED_STAINED_GLASS_PANE
+        item_name: '&cConfirm Remove'
+        lore:
+        - '&7Remove {player} from your connections'
+      cancel:
+        material: LIME_STAINED_GLASS_PANE
+        item_name: '&aCancel'
+        lore:
+        - '&7Keep this connection'

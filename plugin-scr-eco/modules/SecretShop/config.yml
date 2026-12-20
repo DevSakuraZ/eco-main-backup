@@ -1,0 +1,202 @@
+currency-format:
+  money: '${amount}'
+  shard: '{amount} Shards'
+  candy: '{amount} Candy'
+menus:
+  main:
+    title: '&8Secret Shop'
+    size: 27
+    back:
+      enabled: false
+      slot: 18
+      material: ARROW
+      name: '&cBack'
+      lore:
+        - '&7Close shop'
+  category:
+    confirm-purchase: true
+    item-lore:
+      - '&7Price: &a{price}'
+    reward-lore:
+      key: '&7Key: &f{key_display}'
+      rank: '&7Rank: &f{rank_prefix}'
+    shard-back:
+      slot: 27
+    locked:
+      material: BARRIER
+      name: '&c{category} (Locked)'
+      lore:
+        - '&7This shop is currently unavailable.'
+    back:
+      slot: 27
+      material: ARROW
+      name: '&cClose'
+      lore:
+        - '&7Close the SecretShop'
+    pagination:
+      previous:
+        material: ARROW
+        name: '&ePrevious page'
+        lore:
+          - '&7Go to page {page} of {pages}'
+      next:
+        material: ARROW
+        name: '&eNext page'
+        lore:
+          - '&7Go to page {page} of {pages}'
+  quantity:
+    title: '&8Buying {item}'
+    size: 27
+    min: 1
+    max: 64
+    preview-slot: 13
+    amount-lore: '&7Amount: &f{quantity}'
+    preview-lore:
+      - '&7Price: &a{total}'
+    shard-total-lore:
+      - '&5{total}'
+    subtract-stack:
+      slot: 9
+      material: RED_STAINED_GLASS_PANE
+      name: '&cRemove 64'
+      lore: []
+      step: -64
+    subtract-large:
+      slot: 10
+      material: RED_STAINED_GLASS_PANE
+      name: '&cRemove 10'
+      lore: []
+      step: -10
+    subtract:
+      slot: 11
+      material: RED_STAINED_GLASS_PANE
+      name: '&cRemove 1'
+      lore: []
+      step: -1
+    add:
+      slot: 15
+      material: LIME_STAINED_GLASS_PANE
+      name: '&aAdd 1'
+      lore: []
+      step: 1
+    add-large:
+      slot: 16
+      material: LIME_STAINED_GLASS_PANE
+      name: '&aAdd 10'
+      lore: []
+      step: 10
+    add-stack:
+      slot: 17
+      material: LIME_STAINED_GLASS_PANE
+      name: '&aAdd 64'
+      lore: []
+      step: 64
+    back:
+      slot: 21
+      material: RED_STAINED_GLASS_PANE
+      name: '&cBack'
+      lore:
+        - '&7Return to the SecretShop'
+    buy:
+      slot: 23
+      material: LIME_STAINED_GLASS_PANE
+      name: '&aBuy'
+      lore:
+        - '&7Total: &a{total}'
+  reward-confirm:
+    title: '&8Confirm purchase: {item}'
+    size: 27
+    preview-slot: 13
+    preview-lore:
+      - '&7Quantity: &f{quantity}'
+      - '&7Total: &a{total}'
+    cancel:
+      slot: 11
+      material: RED_DYE
+      name: '&cCancel'
+      lore:
+        - '&7Return to the quantity menu.'
+    confirm:
+      slot: 15
+      material: LIME_DYE
+      name: '&aConfirm purchase'
+      lore:
+        - '&7Purchase {item} for &a{total}&7.'
+stock:
+  lore:
+    available:
+      - '&7Stock remaining: &f{stock}'
+      - '&7Your limit remaining: &f{limit}'
+    limit-reached:
+      - '&7Stock remaining: &f{stock}'
+      - '&cYour purchase limit is reached.'
+    out-of-stock:
+      - '&cOUT OF STOCK'
+categories:
+  secret:
+    slot: 11
+    name: '&d&lSecret Shop'
+    lore:
+      - '&7Limited items'
+    title: '&8Secret Shop'
+    icon: ENDER_CHEST
+    locked: false
+    require-permission: ''
+    page1:
+      size: 36
+      back-slot: 27
+      items: []
+# Add products under categories.secret.page1.items. Each needs a unique id, stock, and limit-per-player.
+# Stock and per-player limits count individual item units, not configured bundles.
+product-examples:
+  block:
+    id: limited-diamond
+    material: DIAMOND
+    type: MONEY
+    slot: 10
+    name: '&bLimited Diamond'
+    price: 1000
+    amount: 1
+    stock: 10
+    limit-per-player: 1
+  crate-key:
+    id: limited-key
+    material: TRIPWIRE_HOOK
+    type: MONEY
+    slot: 11
+    name: '&6Limited Key'
+    price: 5000
+    amount: 1
+    buy-key: true
+    key-id: commonkey
+    stock: 5
+    limit-per-player: 1
+  temporary-rank:
+    id: limited-rank
+    material: PAPER
+    type: MONEY
+    slot: 12
+    name: '&dTemporary Rank'
+    price: 10000
+    amount: 1
+    buy-rank: true
+    rank: iron
+    temp: 3d
+    stock: 3
+    limit-per-player: 1
+sounds:
+  purchase-success:
+    enabled: true
+    sound: entity.experience_orb.pickup
+    volume: 1.0
+    pitch: 1.0
+  purchase-failed:
+    enabled: true
+    sound: entity.villager.no
+    volume: 1.0
+    pitch: 1.0
+  menu-click:
+    enabled: true
+    sound: ui.button.click
+    volume: 0.8
+    pitch: 1.0

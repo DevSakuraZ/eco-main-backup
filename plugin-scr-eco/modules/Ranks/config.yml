@@ -1,0 +1,56 @@
+default-rank: default
+placeholders:
+  no-rank:
+    prefix: ''
+    suffix: ''
+    namecolor: '&f'
+    namecolorhex: '&#FFFFFF'
+    rank: ''
+    name: ''
+    weight: '0'
+    id: ''
+permission-editor:
+  permissions:
+  - worth-manager
+  - kit-bypass
+  - code-access
+  - rank-manager
+  - manager-access
+  - staff.ban
+  - staff.kick
+  - staff.mute
+  - staff.unban
+  - staff.unmute
+  - staff.stp
+  - staff.vanish
+ranks:
+  default:
+    name: '&7Default'
+    prefix: ''
+    suffix: '<sprite:"minecraft:items":"minecraft:item/diamond_sword">'
+    name_color: '&f'
+    weight: 0
+    stack: false
+    material: PAPER
+    slot: 14
+    permissions: []
+  owner:
+    name: '&6Owner'
+    prefix: '&#FFD700[Owner] '
+    suffix: '<sprite:"minecraft:items":"minecraft:item/diamond_sword">'
+    name_color: '&#FFD700'
+    weight: 100
+    stack: false
+    slot: 10
+    permissions:
+    - staff.vanish
+  admin:
+    name: '&cAdmin'
+    prefix: '&#FF5555[Admin] '
+    suffix: '<sprite:"minecraft:items":"minecraft:item/diamond_sword">'
+    name_color: '&#FF5555'
+    weight: 90
+    stack: false
+    slot: 12
+    permissions:
+    - staff.vanish

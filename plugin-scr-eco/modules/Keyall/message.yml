@@ -1,0 +1,14 @@
+keyall:
+  messages:
+    key-received: '&aYou received {amount} {key} key(s)!'
+    click-teleport: '&#54DAF4[CLICK TO TELEPORT] &7or type /crates to open it!'
+    teleport-countdown: '&7Teleporting in &#54DAF4{seconds}s'
+    teleported: '&aTeleported to the crates zone.'
+    teleport-cancelled: '&cTeleport cancelled because you entered combat.'
+    moved: '&cTeleport cancelled because you moved.'
+    countdown-active: '&eYour teleport is already counting down.'
+    unavailable: '&cThe crates zone is not configured or its world is not loaded.'
+    teleport-failed: '&cTeleport failed. Please try again.'
+    reward-failed: '&cYour {key} Key could not be granted. Please contact an administrator.'
+    usage: '&cUsage: /crates'
+    invalid-config: '&cThe crates teleport is unavailable because keyall config is invalid.'

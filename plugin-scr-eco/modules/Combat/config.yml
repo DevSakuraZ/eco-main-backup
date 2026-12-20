@@ -1,0 +1,16 @@
+duration-seconds: 20
+pvp-kill-reward:
+  shards: 10
+  cooldown-seconds: 300
+pvp-deny-knockback:
+  horizontal: 1.2
+  vertical: 0.25
+blocked-commands:
+- rtp
+- randomteleport
+- spawn
+- pvp
+- afk
+- crates
+messages:
+  pvp-kill-reward: '&a+{amount} Shards'

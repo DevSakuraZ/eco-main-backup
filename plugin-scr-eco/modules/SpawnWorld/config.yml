@@ -1,0 +1,42 @@
+spawn:
+  world: spawn
+  x: 0.5
+  y: 61.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
+first-join-spawn:
+  enabled: true
+  world: Nspawn
+  x: 277.5
+  y: 145.0
+  z: 272.5
+  yaw: -90.0
+  pitch: 0.0
+authentication:
+  spawn-logout-to-spawn: true
+  pvp-world: pvp
+  pvp-logout-to-spawn: true
+sounds:
+  countdown: minecraft:ui.button.click
+  countdown-volume: 1.0
+  countdown-pitch: 1.0
+  countdown-fallback: minecraft:ui.button.click
+defaults:
+  afk-zone-name: afk-{number}
+remove-natural-spawners: true
+worlds:
+- world
+- world_nether
+relocate-after-world-reset: true
+spawn-world: world
+relocated-players: []
+random-respawn:
+  enabled: true
+  world: world
+  center-x: 0
+  center-z: 0
+  size: 1000
+  first-join:
+    enabled: false
+  override-personal-spawn: false

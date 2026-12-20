@@ -1,0 +1,16 @@
+media:
+  messages:
+    player-only: '&cOnly players can use /media.'
+    invalid-menu: '&cMedia Rank menu is misconfigured. Please contact an administrator.'
+    live:
+      player-only: '&cOnly players can use /live.'
+      usage: '&eUsage: /live'
+      invalid-sound: '&cThe live announcement sound is misconfigured. Please contact an administrator.'
+      player-link-missing: '&cYour live link is not configured in Modules/Media/config.yml.'
+      invalid-link: '&cYour live link must be a valid http or https URL.'
+      line1: '&8&m--------------------------------'
+      line2: '&d&lLIVE &f{player} is live right now!'
+      line3: '&fLink: {link}!'
+      line4: '&8&m--------------------------------'
+      line5: ' '
+      line6: ' '

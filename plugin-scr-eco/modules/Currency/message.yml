@@ -1,0 +1,78 @@
+discord:
+  messages:
+  - ''
+  - Join NekoSMP Discord Community
+  - ∙ discord.gg/xxxxx
+  - ''
+messages:
+  commands:
+    no-permission: '&cNo permission.'
+    sharddestruct-usage: '&cUsage: /sharddestruct <off|on|status>'
+    sharddestruct-status: Shard self-destruct timer is {state}.
+    timer-state-paused: paused.
+    timer-state-running: running.
+    timer-paused: '&aShard self-destruct timer paused.'
+    timer-resumed: '&aShard self-destruct timer resumed.'
+    timer-already-paused: '&aShard self-destruct timer is already paused.'
+    timer-already-running: '&aShard self-destruct timer is already running.'
+    timer-update-failed: '&cCould not update the timer; its previous state is unchanged.'
+    sharditem-usage: '&cUsage: /sharditem give <online-player|*> <all|pickaxe_silk|pickaxe_fortune|axe|sell_axe|shovel_silk|shovel_fortune|haste>'
+    target-offline: '&cThat player must be online.'
+    sharditem-unknown: '&cUnknown Shard item. Use tab completion or /sharditem give <online-player|*> all.'
+    inventory-full: '&cNot enough inventory space; no items were given.'
+    sharditem-given: '&aGave {count} Shard item(s) to {player} with a 3-day timer.'
+    sharditem-received: '&aAn admin gave you {count} Shard item(s). Their 3-day timer has started.'
+    balance-usage: '&cUsage: /{command} [player]'
+    admin-balance-disabled: '&cAdmin balance changes are temporarily disabled. They will be available through SakuraZManager.'
+    player-not-found: '&cPlayer must have joined this server before.'
+    manager-balance-usage: '&cUsage: /{command} give <online-player|*> <amount> or /{command} <remove|set> <online-player> <amount>. Examples: /{command} give Player 1k, /{command} give * 1k, /{command} remove Player 1k, /{command} set Player 1k'
+    manager-balance-target-offline: '&cChoose an online player, including yourself.'
+    manager-balance-invalid-amount: '&cInvalid amount. Examples: 1k, 1m, 1b, 1t. Money allows decimals; Shards must be whole.'
+    manager-balance-updated: '&a{operation} {amount} {currency} for {player}. New balance: {balance}.'
+    manager-balance-insufficient: '&cCannot remove more than {player}''s current {currency} balance.'
+    manager-balance-failed: '&cCould not update the balance for {player}.'
+    pay-player-only: '&cOnly players can send payments.'
+    paytoggle-player-only: '&cOnly players can change their payment preference.'
+    paytoggle-usage: '&cUsage: /paytoggle'
+    paytoggle-enabled: '&aYou can now receive Money payments.'
+    paytoggle-disabled: '&cYou can no longer receive Money payments.'
+    paytoggle-save-failed: '&cCould not save your payment preference; the previous setting remains active.'
+  baltop:
+    header: '&8&m----- &6Top 10 Balances &8&m-----'
+    entry: '&e#{rank} &f{player} &8» &a${balance}'
+    empty: '&7No balance data is available yet.'
+    loading: '&7Loading the balance leaderboard...'
+    load-failed: '&cCould not load the balance leaderboard.'
+    usage: '&cUsage: /baltop'
+  money:
+    admin-add: '&aAdd {amount} {currency} to {user}'
+    admin-set: '&aSet {amount} {currency} to {user}'
+    pay:
+      usage: '&cUsage: /{command} <player> <amount>'
+      sent: '&aYou sent &f{amount} {currency}&a to &f{receiver}&a.'
+      received: '&aYou received &f{amount} {currency}&a from &f{sender}&a.'
+      self-payment: '&cYou cannot pay yourself.'
+      insufficient-funds: '&cYou do not have enough {currency}.'
+      invalid-amount: '&cEnter a positive amount (K/M/B/T supported). Money: up to 2 decimals; Shard: whole numbers.'
+      player-not-found: '&cThat player has not joined this server.'
+      recipient-disabled: '&c{receiver} is not accepting Money transfers.'
+      save-failed: '&cPayment failed. Your balance has not changed.'
+    balance: '&a$ &fMoney: &a{balance}'
+    balance-other: '&f{player} &7Money: &a{balance}'
+    balance-updated: '&aUpdated &f{player}&a Money: &f{balance}'
+  shard:
+    admin-add: '&aAdd {amount} {currency} to {user}'
+    admin-set: '&aSet {amount} {currency} to {user}'
+    pay:
+      usage: '&cUsage: /{command} <player> <amount>'
+      sent: '&aYou sent &f{amount} {currency}&a to &f{receiver}&a.'
+      received: '&aYou received &f{amount} {currency}&a from &f{sender}&a.'
+      self-payment: '&cYou cannot pay yourself.'
+      insufficient-funds: '&cYou do not have enough {currency}.'
+      invalid-amount: '&cEnter a positive amount (K/M/B/T supported). Money: up to 2 decimals; Shard: whole numbers.'
+      player-not-found: '&cThat player must be online.'
+      recipient-disabled: '&c{receiver} is not accepting Shard transfers.'
+      save-failed: '&cPayment failed. Your balance has not changed.'
+    balance: '&d⭐ &fShard: &d{balance}'
+    balance-other: '&f{player} &7Shard: &d{balance}'
+    balance-updated: '&aUpdated &f{player}&a Shard: &f{balance}'

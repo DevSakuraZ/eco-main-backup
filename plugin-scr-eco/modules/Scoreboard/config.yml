@@ -1,0 +1,31 @@
+scoreboard:
+  enabled: true
+  modern:
+    title:
+      - "<b><gradient:#4498DB:#02C7FF><shadow:#01060B:1>ICE ECONOMY</shadow></gradient></b>"
+    lines:
+      - "   <color:#AAAAAA><shadow:#000000:1>ɴᴏʀᴍᴀʟ ꜱᴇᴀꜱᴏɴ</shadow></color>"
+      - ""
+      - "<shadow:#000000FF>&#55FFFF%player_name%:</shadow>"
+      - "<shadow:#000000FF>&#00FF00$&f &#d1d1d1Money &#00FF00%icesmp_money%</shadow>"
+      - "<shadow:#000000FF>&#FF0DF3★ &#d1d1d1Shard &#FF0DF3%icesmp_shard%</shadow>"
+      - "<shadow:#000000FF>&#ff0000☃ &#d1d1d1Candy &#ff0000%candy%</shadow>"
+      - "<shadow:#000000FF>&c🗡 &#d1d1d1Kills &c%statistic_player_kills%</shadow>"
+      - "<shadow:#000000FF>&#FFAE0D☠ &#d1d1d1Deaths &#FFAE0D%statistic_deaths%</shadow>"
+      - "<shadow:#000000FF>&#62bed9⌛ &#d1d1d1Keyall &#62bed9%keyall_time%</shadow>"
+      - "<shadow:#000000FF>&#FFDB0D⌚ &#d1d1d1PlayTime &#FFDB0D%condition:playtime_format%</shadow>"
+      - "<shadow:#000000FF>&#55FFFF⚐ &#d1d1d1Team &#55FFFF%team_name%</shadow>"
+      - ""
+      - "<shadow:#000000FF>&#999999ɪᴄᴇᴍᴄ.ᴘʀᴏ (&#54DAF4%ping%ms&#999999)</shadow>"
+  legacy:
+    title:
+      - "%player_name%"
+    lines:
+      - "&#00FC00$ &f%icesmp_money%"
+      - "&#A303F9★ &f%icesmp_shard%"
+      - "&#ff0000☃ &f%candy%"
+      - "&#FC0000🗡 &f%statistic_player_kills%"
+      - "&#F97603☠ &f%statistic_deaths%"
+      - "&#62bed9⌛ &f%keyall_time%"
+      - "&#FCE300⌚ &f%condition:playtime_format%"
+      - "&#55FFFF⚐ &f%team_name%"

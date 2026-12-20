@@ -1,0 +1,219 @@
+gui:
+  codes:
+    title: '&8Code Manager'
+    item-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+    item:
+      material: PAPER
+      name: '&e%code%'
+      lore:
+      - '&7Reward: &f%reward%'
+      - '&7Redeemed by: &f%claimed%'
+      - '&eClick to edit this code.'
+      no-reward: '&cNot configured'
+    previous:
+      slot: 45
+      material: ARROW
+      name: '&ePrevious Page'
+      lore:
+      - '&7Return to the previous page.'
+    create:
+      slot: 49
+      material: EMERALD
+      name: '&aCreate Code'
+      lore:
+      - '&7Create a code first, then click it to configure rewards.'
+    back:
+      slot: 50
+      material: BARRIER
+      name: '&cBack'
+      lore:
+      - '&7Return to the manager selector.'
+    next:
+      slot: 53
+      material: ARROW
+      name: '&eNext Page'
+      lore:
+      - '&7Open the next page.'
+  reward:
+    title: '&8Edit Code: %code%'
+    money:
+      slot: 10
+      material: GOLD_INGOT
+      name: '&6Money'
+      lore:
+      - '&a{money_amount} &7Money'
+      - '&7Give a Money reward.'
+    shard:
+      slot: 12
+      material: AMETHYST_SHARD
+      name: '&dShard'
+      lore:
+      - "&#AA55FF{shard_amount} &7Shard"
+      - '&7Give a Shard reward.'
+    candy:
+      slot: 14
+      material: COOKIE
+      name: '&#FF5555Candy'
+      lore:
+      - "&#FF5555{candy_amount} &7Candy"
+      - '&7Give a Candy reward.'
+    item:
+      slot: 16
+      material: CHEST
+      name: '&eItem'
+      lore:
+      - '&7{item_amount} item(s) in reward.'
+      - '&7Open an editor to add multiple item stacks.'
+    crate-key:
+      slot: 18
+      material: TRIPWIRE_HOOK
+      name: '&bCrate Key'
+      lore:
+      - '&b{crate_key_amount} &7Crate Key(s)'
+      - '&7Key types: &f{crate_key_types}'
+      - '&7Add an ExcellentCrates key reward.'
+    limit-redeem:
+      slot: 20
+      material: HOPPER
+      name: '&6Limit Redeem'
+      lore:
+      - '&7Limit: &f{redeem_limit}'
+      - '&7Redeemed: &f{claimed}'
+      - '&eClick to change.'
+      unlimited: '&aUnlimited'
+      dialog:
+        title: '&8Limit Redeem'
+        input: '&7Maximum redeems (0 = unlimited)'
+        save: '&aSave'
+        cancel: '&cCancel'
+      sign-lines:
+      - '{query}'
+      - '0 = unlimited'
+      - 'Whole number'
+      - ''
+    limit-time:
+      slot: 24
+      material: CLOCK
+      name: '&eLimit Time'
+      lore:
+      - '&7Expires: &f{limit_time}'
+      - '&eClick to change.'
+      lifetime: 'LifeTime'
+      expired: '&cExpired'
+      dialog:
+        title: '&8Limit Time'
+        input: '&7LifeTime, 1d, 1h, 1m, or 1s'
+        save: '&aSave'
+        cancel: '&cCancel'
+      sign-lines:
+      - '{query}'
+      - 'LifeTime = no expiry'
+      - 'Use 1d, 1h, 1m, or 1s'
+      - ''
+    back:
+      slot: 22
+      material: ARROW
+      name: '&eBack'
+      lore:
+      - '&7Return to Code Manager.'
+    delete:
+      slot: 26
+      material: BARRIER
+      name: '&cDelete Code'
+      lore:
+      - '&7Permanently remove this code.'
+  crate-key-picker:
+    title: '&8Select Crate Key'
+    size: 27
+    item-slots:
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    key-lore:
+    - '&7Redeem amount: &f{crate_key_amount}'
+    previous:
+      slot: 18
+      material: ARROW
+      name: '&ePrevious Page'
+      lore:
+      - '&7Return to the previous page.'
+    back:
+      slot: 22
+      material: BARRIER
+      name: '&cBack'
+      lore:
+      - '&7Return to Code Editor.'
+    next:
+      slot: 26
+      material: ARROW
+      name: '&eNext Page'
+      lore:
+      - '&7Open the next page.'
+  item-editor:
+    title: '&8Edit Items: %code%'
+    item-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+    back:
+      slot: 45
+      material: ARROW
+      name: '&eBack'
+      lore:
+      - '&7Return to Code Editor.'
+    save:
+      slot: 49
+      material: LIME_DYE
+      name: '&aSave Items'
+      lore:
+      - '&7Save these items as the reward.'
+      - '&7An empty editor removes this reward.'
+    clear:
+      slot: 53
+      material: BARRIER
+      name: '&cClear Items'
+      lore:
+      - '&7Remove all item reward contents.'
+  delete:
+    title: '&cDelete %code%?'
+    confirm:
+      slot: 11
+      material: LIME_DYE
+      name: '&aDelete'
+      lore:
+      - '&7Permanently remove this code.'
+    cancel:
+      slot: 15
+      material: RED_DYE
+      name: '&cCancel'
+      lore:
+      - '&7Keep this code.'
+  code-sign:
+    lines:
+    - '{query}'
+    - 3-32 characters
+    - A-Z, a-z, 0-9, _ or -
+    - ''
+  amount-sign:
+    lines:
+    - '{query}'
+    - '&1Amount (10K example)'
+    - 'K / M / B / T supported'
+    - '0 removes reward'
+  crate-key-amount-sign:
+    lines:
+    - '{query}'
+    - 'Key amount (10K example)'
+    - 'K / M / B / T supported'
+    - '0 removes reward'
+effects:
+  redeem-success:
+    title: '&#55FF55Redeem Complete!'
+    subtitle: '&fYou redeemed {code}'
+    fade-in-ticks: 10
+    stay-ticks: 50
+    fade-out-ticks: 10
+    sound: ui.toast.challenge_complete
+    volume: 1.0
+    pitch: 1.0

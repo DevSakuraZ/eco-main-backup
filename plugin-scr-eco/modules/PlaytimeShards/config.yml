@@ -1,0 +1,4 @@
+playtime-shards:
+  enabled: true
+  amount: 5
+  interval-minutes: 2

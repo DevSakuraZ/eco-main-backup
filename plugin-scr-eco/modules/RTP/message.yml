@@ -1,0 +1,48 @@
+rtp-zone:
+  messages:
+    set: '&aRTP zone set.'
+    duplicate: '&eThat RTP zone is already set.'
+    removed: '&aRTP zone removed.'
+    not-found: '&cNo RTP zone matches this selection.'
+messages:
+  missing: '&cMissing message: {key}'
+  player-only: SakuraZRTP commands require an in-game player.
+  moved: '&cTeleport cancelled because you moved.'
+  no-permission: '&cYou do not have permission to use this command.'
+  usage: '&eUse /rtp to open the teleport menu.'
+  already-pending: '&eYou already have a teleport in progress.'
+  cooldown: '&cYou can use RTP again in {seconds}s.'
+  countdown: '&aTeleporting to {world} in {seconds}s...'
+  searching: '&eFinding a safe location...'
+  world-unavailable: '&cThat world is not available.'
+  not-found: '&cNo safe location found. Please try again.'
+  teleport-failed: '&cTeleport failed. Please try again.'
+  success: '&aTeleported to {world}'
+  cancelled: '&cRandom teleport cancelled.'
+  config-failed: '&cInvalid RTP configuration. Check the server console.'
+  zone-selection-error: '&cCould not read the WorldEdit selection. Check the server console.'
+  zone-set-usage: '&eSelect a WorldEdit region, then use /setrtpzone pos1 pos2.'
+  zone-remove-usage: '&eUse /removertpzone pos1 pos2 or /removertpzone to remove all zones.'
+  zone-selection-missing: '&cSelect both WorldEdit positions in the zone world first.'
+  pvp-usage: '&eUse /minepvp to teleport to the PvP world.'
+  pvp-countdown: Teleporting in {seconds}
+  pvp-countdown-pending: '&eYour PvP teleport is already counting down.'
+  pvp-countdown-cancelled: '&cPvP teleport countdown cancelled.'
+  pvp-teleported: You teleported to &#FF0000ᴘᴠᴘ ᴢᴏɴᴇ
+  pvp-zone-teleported: '&aEntered the PvP arena in {world}.'
+  pvp-arrival-broadcast:
+    - "line1"
+    - "line2"
+    - "line3"
+    - "line4"
+    - "line5"
+  pvp-world-unavailable: '&cThe PvP world {world} is not loaded.'
+  pvp-teleport-failed: '&cCould not teleport you to the PvP world.'
+  pvp-zone-set-usage: '&eSelect a WorldEdit region, then use /setpvpzone pos1 pos2.'
+  pvp-zone-remove-usage: '&eSelect a PvP zone and use /removepvpzone pos1 pos2.'
+  pvp-zone-set: '&aPvP portal zone set.'
+  pvp-zone-in-destination-world: '&cPvP portal zones cannot be created in the PvP destination world.'
+  pvp-zone-duplicate: '&eThat PvP portal zone is already set.'
+  pvp-zone-removed: '&aPvP portal zone removed.'
+  pvp-zone-not-found: '&cNo PvP portal zone matches this selection.'
+  combat-blocked: '&cYou cannot use /rtp while in combat.'

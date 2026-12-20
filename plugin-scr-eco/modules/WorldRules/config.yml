@@ -1,0 +1,11 @@
+worlds:
+  world:
+    difficulty: hard
+  world_nether:
+    difficulty: hard
+  world_the_end:
+    difficulty: hard
+  spawn:
+    difficulty: hard
+  pvp:
+    difficulty: hard

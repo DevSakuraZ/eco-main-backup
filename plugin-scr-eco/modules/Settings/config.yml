@@ -1,0 +1,616 @@
+spawn-preferences:
+  mob-worlds:
+    - world
+  phantom-worlds:
+    - world
+sounds:
+  click:
+    enabled: true
+    sound: ui.button.click
+    volume: 0.8
+    pitch: 1.0
+pause-menu:
+  button-title: 'Ice MainMenu'
+  dialog-title: 'Ice Main-Menu'
+  buttons:
+    homes: Homes
+    auction: Auction
+    friends: Friends
+    shard-shop: Shard Shop
+    pay: Pay
+    stats: Stats
+    rtp: RTP
+    rtp-queue: RTP Queue
+    orders: Orders
+    sell: Sell
+    teleport: Teleport
+    leaderboards: Leaderboards
+    settings: Settings
+  actions:
+    homes: /homes
+    auction: /ah
+    friends: /friends
+    stats: /stats
+    teleport: /tpa
+    shard-shop: /shardshop
+    rtp: /rtp
+    rtp-queue: /rtpq
+    orders: /order
+    sell: /sell
+    leaderboards: /leaderboards
+    settings: /settings
+SETTINGS-MENU:
+  TITLE: '&8Settings'
+  SIZE: 54
+  BUTTONS:
+    PAY_ALERTS:
+      SETTING: notifications.pay-alerts
+      DISPLAY-NAME: '&fPay Alerts'
+      MATERIAL: CHERRY_SIGN
+      SLOT: 0
+      LORE:
+        - '&7Currently: {status}'
+    PRIVATE_MESSAGE:
+      SETTING: chat.private-message
+      DISPLAY-NAME: '&fPrivate Messages'
+      MATERIAL: CRIMSON_SIGN
+      SLOT: 1
+      LORE:
+        - '&7Currently: {status}'
+    PUBLIC_CHAT:
+      SETTING: chat.public-chat
+      DISPLAY-NAME: '&fPublic Chat'
+      MATERIAL: BAMBOO_SIGN
+      SLOT: 2
+      LORE:
+        - '&7Currently: {status}'
+    SERVER_MESSAGES:
+      SETTING: chat.server-messages
+      DISPLAY-NAME: '&fServer Messages'
+      MATERIAL: WARPED_SIGN
+      SLOT: 3
+      LORE:
+        - '&7Currently: {status}'
+    DEATH_MESSAGES:
+      SETTING: chat.death-messages
+      DISPLAY-NAME: '&fDeath Messages'
+      MATERIAL: SPRUCE_SIGN
+      SLOT: 4
+      LORE:
+        - '&7Currently: {status}'
+    ADVANCEMENTS_MESSAGES:
+      SETTING: chat.advancement-messages
+      DISPLAY-NAME: '&fAdvancements Messages'
+      MATERIAL: BIRCH_SIGN
+      SLOT: 5
+      LORE:
+        - '&7Currently: {status}'
+    JOIN_LEAVE_MESSAGES:
+      SETTING: chat.join-leave-message
+      DISPLAY-NAME: '&fJoin/Leave Messages'
+      MATERIAL: JUNGLE_SIGN
+      SLOT: 6
+      LORE:
+        - '&7Currently: {status}'
+    TELEPORT_ALERTS:
+      SETTING: notifications.teleport-alerts
+      DISPLAY-NAME: '&fTeleport Alerts'
+      MATERIAL: CHAINMAIL_HELMET
+      SLOT: 9
+      LORE:
+        - '&7Currently: {status}'
+    AUCTION_ALERTS:
+      SETTING: notifications.auction-alerts
+      DISPLAY-NAME: '&fAuction Alerts'
+      MATERIAL: SHIELD
+      SLOT: 16
+      LORE:
+        - '&7Currently: {status}'
+    ORDERS_ALERTS:
+      SETTING: notifications.orders-alerts
+      DISPLAY-NAME: '&fOrders Alerts'
+      MATERIAL: BELL
+      SLOT: 19
+      LORE:
+        - '&7Currently: {status}'
+    BOUNTY_ALERTS:
+      SETTING: notifications.bounty-alerts
+      DISPLAY-NAME: '&fBounty Alerts'
+      MATERIAL: BAMBOO_SIGN
+      SLOT: 10
+      LORE:
+        - '&7Currently: {status}'
+    TPA_CONFIRM_MENUS:
+      SETTING: visuals.teleport-confirm-menus
+      DISPLAY-NAME: '&fTPA Confirm Menus'
+      MATERIAL: FEATHER
+      SLOT: 11
+      LORE:
+        - '&7Currently: {status}'
+    LUNAR_TEAMMATES:
+      SETTING: general.lunar-teammates
+      DISPLAY-NAME: '&fLunar Teammates'
+      MATERIAL: BLUE_CANDLE
+      SLOT: 12
+      LORE:
+        - '&7Currently: {status}'
+    TPA_REQUESTS:
+      SETTING: privacy.teleport-requests
+      DISPLAY-NAME: '&fTPA Requests'
+      MATERIAL: ENDER_PEARL
+      SLOT: 14
+      LORE:
+        - '&7Currently: {status}'
+    TPA_HERE_REQUESTS:
+      SETTING: privacy.teleport-here-requests
+      DISPLAY-NAME: '&fTPA Here Requests'
+      MATERIAL: ENDER_EYE
+      SLOT: 15
+      LORE:
+        - '&7Currently: {status}'
+    EXPLOSION_PARTICLES:
+      ENABLED: false
+      SETTING: pvp.explosion-particles
+      DISPLAY-NAME: '&fExplosion Particles'
+      MATERIAL: TNT
+      SLOT: 45
+      LORE:
+        - '&7Currently: {status}'
+    EXPLOSION_SOUNDS:
+      ENABLED: false
+      SETTING: pvp.explosion-sounds
+      DISPLAY-NAME: '&fExplosion Sounds'
+      MATERIAL: FIREWORK_ROCKET
+      SLOT: 46
+      LORE:
+        - '&7Currently: {status}'
+    PAYMENTS:
+      SETTING: privacy.allow-payments
+      DISPLAY-NAME: '&fPayments'
+      MATERIAL: EMERALD
+      SLOT: 18
+      LORE:
+        - '&7Currently: {status}'
+    DISABLE_MOB_SPAWN:
+      SETTING: general.disable-mob-spawn
+      DISPLAY-NAME: '&fDisable Mob Spawns'
+      MATERIAL: ZOMBIE_HEAD
+      SLOT: 20
+      LORE:
+        - '&7Currently: {status}'
+    DISABLE_PHANTOM_SPAWN:
+      SETTING: general.disable-phantom-spawn
+      DISPLAY-NAME: '&fDisable Phantom Spawn'
+      MATERIAL: PHANTOM_MEMBRANE
+      SLOT: 21
+      LORE:
+        - '&7Currently: {status}'
+    PAY_CONFIRM_MENUS:
+      SETTING: general.pay-confirm-menus
+      DISPLAY-NAME: '&fPay Confirm Menus'
+      MATERIAL: PAPER
+      SLOT: 22
+      LORE:
+        - '&7Currently: {status}'
+    TP_AUTO:
+      SETTING: general.tp-auto
+      DISPLAY-NAME: '&fTP Auto'
+      MATERIAL: GOAT_HORN
+      SLOT: 23
+      LORE:
+        - '&7Currently: {status}'
+    TOTEM_PARTICLES:
+      SETTING: pvp.totem-particles
+      DISPLAY-NAME: '&fTotem Particles'
+      MATERIAL: TOTEM_OF_UNDYING
+      SLOT: 24
+      LORE:
+        - '&7Currently: {status}'
+    NIGHT_VISION:
+      ENABLED: true
+      SETTING: visuals.night-vision
+      DISPLAY-NAME: '&fNight Vision'
+      MATERIAL: SPYGLASS
+      SLOT: 31
+      LORE:
+        - '&7Currently: {status}'
+    FAST_CRYSTALS:
+      SETTING: pvp.fast-crystals
+      DISPLAY-NAME: '&fFast Crystals'
+      MATERIAL: END_CRYSTAL
+      SLOT: 27
+      LORE:
+        - '&7Currently: {status}'
+    WORTH_DISPLAY:
+      SETTING: visuals.worth-display
+      DISPLAY-NAME: '&fWorth Display'
+      MATERIAL: LIME_CANDLE
+      SLOT: 28
+      LORE:
+        - '&7Currently: {status}'
+    SERVER_SOUNDS:
+      SETTING: notifications.server-sounds
+      DISPLAY-NAME: '&fServer Sounds'
+      MATERIAL: NOTE_BLOCK
+      SLOT: 29
+      LORE:
+        - '&7Currently: {status}'
+    FOLLOW_ALERTS:
+      SETTING: notifications.follow-alerts
+      DISPLAY-NAME: '&fFollow Alerts'
+      MATERIAL: PLAYER_HEAD
+      SLOT: 30
+      LORE:
+        - '&7Currently: {status}'
+    SCOREBOARD_VISIBILITY:
+      SETTING: scoreboard.scoreboard
+      DISPLAY-NAME: '&fScoreboard Visibility'
+      MATERIAL: LECTERN
+      SLOT: 36
+      LORE:
+        - '&7Currently: {status}'
+    SCOREBOARD_SHOW_MONEY:
+      SETTING: scoreboard.show-money
+      DISPLAY-NAME: '&fShow Money'
+      MATERIAL: GOLD_INGOT
+      SLOT: 37
+      LORE:
+        - '&7Currently: {status}'
+    SCOREBOARD_SHOW_SHARDS:
+      SETTING: scoreboard.show-shards
+      DISPLAY-NAME: '&fShow Shards'
+      MATERIAL: AMETHYST_SHARD
+      SLOT: 39
+      LORE:
+        - '&7Currently: {status}'
+    SCOREBOARD_SHOW_KILLS:
+      SETTING: scoreboard.show-kills
+      DISPLAY-NAME: '&fShow Kills'
+      MATERIAL: IRON_SWORD
+      SLOT: 40
+      LORE:
+        - '&7Currently: {status}'
+    SCOREBOARD_SHOW_DEATHS:
+      SETTING: scoreboard.show-deaths
+      DISPLAY-NAME: '&fShow Deaths'
+      MATERIAL: SKELETON_SKULL
+      SLOT: 41
+      LORE:
+        - '&7Currently: {status}'
+    SCOREBOARD_SHOW_DEATHS_DUPLICATE:
+      ENABLED: false
+      SETTING: scoreboard.show-deaths-duplicate
+      DISPLAY-NAME: '&fShow Deaths'
+      MATERIAL: SKELETON_SKULL
+      SLOT: 47
+      LORE:
+        - '&7Currently: {status}'
+    SCOREBOARD_SHOW_PLAYTIME:
+      SETTING: scoreboard.show-playtime
+      DISPLAY-NAME: '&fShow Playtime'
+      MATERIAL: CLOCK
+      SLOT: 42
+      LORE:
+        - '&7Currently: {status}'
+    SCOREBOARD_SHOW_TEAM:
+      ENABLED: true
+      SETTING: scoreboard.show-team
+      DISPLAY-NAME: '&fShow Team'
+      MATERIAL: SHIELD
+      SLOT: 43
+      LORE:
+        - '&7Currently: {status}'
+    SCOREBOARD_SHOW_CANDY:
+      ENABLED: true
+      SETTING: scoreboard.show-candy
+      DISPLAY-NAME: '&fShow Candy'
+      MATERIAL: SUGAR
+      SLOT: 38
+      LORE:
+        - '&7Currently: {status}'
+    SCOREBOARD_SHOW_KEYALL:
+      ENABLED: true
+      SETTING: scoreboard.show-keyall
+      DISPLAY-NAME: '&fShow Keyall'
+      MATERIAL: TRIPWIRE_HOOK
+      SLOT: 48
+      LORE:
+        - '&7Currently: {status}'
+    DESTROY_PEARL_ON_DEATH:
+      ENABLED: true
+      SETTING: general.destroy-pearl-on-death
+      DISPLAY-NAME: '&fDestroy Pearl On Death'
+      MATERIAL: ENDER_PEARL
+      SLOT: 13
+      LORE:
+        - '&7Currently: {status}'
+    SELL_SHULKERS:
+      SETTING: general.include-shulker-on-sell
+      DISPLAY-NAME: '&#6BF18Dɪɴᴄʟᴜᴅᴇ ѕʜᴜʟᴋᴇʀ ᴏɴ /ѕᴇʟʟ'
+      MATERIAL: SHULKER_BOX
+      SLOT: 44
+      LORE:
+        - '&fCurrently: {status}'
+settings-dialog:
+  title: Settings
+  description: Choose a category to change your Economy SMP Settings
+  coming-soon-message: This settings category is not available yet.
+  columns: 2
+  button-width: 220
+  description-width: 350
+  categories:
+    chat:
+      icon: WRITABLE_BOOK
+      label: Chat
+      material: WRITABLE_BOOK
+    notifications:
+      icon: CLOCK
+      label: Notifications
+      material: CLOCK
+    pvp:
+      icon: IRON_SWORD
+      label: PvP
+      material: IRON_SWORD
+    visuals:
+      icon: CARROT_ON_A_STICK
+      label: Visuals
+      material: CARROT_ON_A_STICK
+    privacy:
+      icon: BARRIER
+      label: Privacy
+      material: BARRIER
+    scoreboard:
+      icon: PAPER
+      label: Scoreboard
+      material: NAME_TAG
+    general:
+      icon: IRON_INGOT
+      label: General
+      material: IRON_INGOT
+  back:
+    icon: ARROW
+    label: Back
+    material: ARROW
+  values:
+    ON: '&aON'
+    OFF: '&cOFF'
+    EVERYONE: '&aEveryone'
+    FRIENDS_FOLLOWED: '&eFriends/Followed'
+    MODERN: '&aModern'
+    LEGACY: '&eLegacy'
+  pages:
+    chat:
+      title: Chat
+      columns: 1
+      button-width: 430
+      settings:
+        public-chat:
+          label: Public Chat
+          default: ON
+          options: [ON, OFF]
+          material: PAPER
+        private-message:
+          label: Private Messages
+          default: ON
+          options: [ON, OFF]
+          material: BOOK
+        server-messages:
+          label: Server Messages
+          default: ON
+          options: [ON, OFF]
+          material: OAK_SIGN
+        death-messages:
+          label: Death Messages
+          default: FRIENDS_FOLLOWED
+          options: [EVERYONE, FRIENDS_FOLLOWED, OFF]
+          material: SKELETON_SKULL
+        advancement-messages:
+          label: Advancement Messages
+          default: FRIENDS_FOLLOWED
+          options: [EVERYONE, FRIENDS_FOLLOWED, OFF]
+          material: EXPERIENCE_BOTTLE
+        join-leave-message:
+          label: Join/Leave Message
+          default: FRIENDS_FOLLOWED
+          options: [EVERYONE, FRIENDS_FOLLOWED, OFF]
+          material: PLAYER_HEAD
+    notifications:
+      title: Notifications
+      columns: 1
+      button-width: 430
+      settings:
+        pay-alerts:
+          label: Pay Alerts
+          default: ON
+          options: [ON, OFF]
+          material: EMERALD
+        teleport-alerts:
+          label: Teleport Alerts
+          default: ON
+          options: [ON, OFF]
+          material: ENDER_PEARL
+        bounty-alerts:
+          label: Bounty Alerts
+          default: ON
+          options: [ON, OFF]
+          material: GOLD_INGOT
+        auction-alerts:
+          label: Auction Alerts
+          default: ON
+          options: [ON, OFF]
+          material: CHEST
+        orders-alerts:
+          label: Orders Alerts
+          default: ON
+          options: [ON, OFF]
+          material: BOOK
+        server-sounds:
+          label: Server Sounds
+          default: ON
+          options: [ON, OFF]
+          material: NOTE_BLOCK
+        follow-alerts:
+          label: Follow Alerts
+          default: ON
+          options: [ON, OFF]
+          material: NAME_TAG
+    pvp:
+      title: PvP
+      columns: 1
+      button-width: 430
+      settings:
+        fast-crystals:
+          label: Fast Crystals
+          default: ON
+          options: [ON, OFF]
+          material: END_CRYSTAL
+        totem-particles:
+          label: Totem Particles
+          default: ON
+          options: [ON, OFF]
+          material: TOTEM_OF_UNDYING
+        explosion-particles:
+          label: Explosion Particles
+          default: ON
+          options: [ON, OFF]
+          material: TNT
+        explosion-sounds:
+          label: Explosion Sounds
+          default: ON
+          options: [ON, OFF]
+          material: FIREWORK_ROCKET
+    visuals:
+      title: Visuals
+      columns: 1
+      button-width: 430
+      settings:
+        night-vision:
+          label: Night Vision
+          default: OFF
+          options: [ON, OFF]
+          material: SPYGLASS
+        worth-display:
+          label: Worth Display
+          default: ON
+          options: [ON, OFF]
+          material: GOLD_INGOT
+        teleport-confirm-menus:
+          label: Teleport Confirm Menus
+          default: ON
+          options: [ON, OFF]
+          material: ENDER_PEARL
+    privacy:
+      title: Privacy
+      columns: 1
+      button-width: 430
+      settings:
+        teleport-requests:
+          label: Teleport Requests
+          default: ON
+          options: [ON, OFF]
+          material: ENDER_PEARL
+        teleport-here-requests:
+          label: Teleport-Here Requests
+          default: ON
+          options: [ON, OFF]
+          material: ENDER_EYE
+        allow-payments:
+          label: Allow Payments
+          default: ON
+          options: [ON, OFF]
+          material: EMERALD
+    scoreboard:
+      title: Scoreboard
+      columns: 1
+      button-width: 430
+      settings:
+        scoreboard:
+          label: Scoreboard
+          default: MODERN
+          options: [MODERN, LEGACY, "OFF"]
+          material: PAPER
+        show-money:
+          label: Show Money
+          default: ON
+          options: [ON, OFF]
+          material: GOLD_INGOT
+        show-candy:
+          label: Show Candy
+          default: ON
+          options: [ON, OFF]
+          material: SUGAR
+        show-shards:
+          label: Show Shards
+          default: ON
+          options: [ON, OFF]
+          material: AMETHYST_SHARD
+        show-kills:
+          label: Show Kills
+          default: ON
+          options: [ON, OFF]
+          material: IRON_SWORD
+        show-deaths:
+          label: Show Deaths
+          default: ON
+          options: [ON, OFF]
+          material: SKELETON_SKULL
+        show-deaths-duplicate:
+          label: Show Deaths
+          default: ON
+          options: [ON, OFF]
+          material: SKELETON_SKULL
+        show-playtime:
+          label: Show Playtime
+          default: ON
+          options: [ON, OFF]
+          material: CLOCK
+        show-team:
+          label: Show Team
+          default: ON
+          options: [ON, OFF]
+          material: SHIELD
+        show-keyall:
+          label: Show Keyall
+          default: ON
+          options: [ON, OFF]
+          material: TRIPWIRE_HOOK
+    general:
+      title: General
+      columns: 1
+      button-width: 430
+      settings:
+        pay-confirm-menus:
+          label: Pay Confirm Menus
+          default: OFF
+          options: [ON, OFF]
+          material: EMERALD
+        tp-auto:
+          label: TP Auto
+          default: OFF
+          options: [ON, OFF]
+          material: ENDER_PEARL
+        disable-mob-spawn:
+          label: Disable Mob Spawn
+          default: OFF
+          options: [ON, OFF]
+          material: ZOMBIE_SPAWN_EGG
+        disable-phantom-spawn:
+          label: Disable Phantom Spawn
+          default: OFF
+          options: [ON, OFF]
+          material: PHANTOM_SPAWN_EGG
+        lunar-teammates:
+          label: Lunar Teammates
+          default: ON
+          options: [ON, OFF]
+          material: PLAYER_HEAD
+        destroy-pearl-on-death:
+          label: Destroy Pearl on Death
+          default: OFF
+          options: [ON, OFF]
+          material: ENDER_PEARL
+        include-shulker-on-sell:
+          label: Include Shulker on Sell
+          default: OFF
+          options: [ON, OFF]
+          material: SHULKER_BOX

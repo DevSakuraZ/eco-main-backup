@@ -1,0 +1,24 @@
+media:
+  menu-title: '&#AAAAAAMedia Rank'
+  material: PINK_DYE
+  slot: 13
+  title: '&#FF55FFMedia Rank'
+  live:
+    sound: minecraft:block.note_block.harp
+    volume: 1.0
+    pitch: 1.0
+    players:
+      - username: Player
+        link: https://www.youtube.com/player
+  lore:
+  - '&#FF55FFRequirements: (only one needed)'
+  - '&#AAAAAA- 20 average viewers on Stream'
+  - '&#AAAAAA- 1k views on a YouTube Video'
+  - '&#AAAAAA- 5k views on a TikTok'
+  - '&#AAAAAA- 4k views on YouTube Short'
+  - ''
+  - '&#FF55FFReminders:'
+  - '&#AAAAAA- Must have the IP on screen'
+  - '&#AAAAAA- Must be from the new season'
+  - '&#AAAAAA- Create ticket in discord for the rank'
+  - '&#AAAAAA- It lasts 90 days and has all top ranks perks'

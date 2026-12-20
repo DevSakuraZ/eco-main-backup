@@ -1,0 +1,765 @@
+currency-format:
+  money: ${amount}
+  shard: '{amount} Shards'
+  candy: '{amount} Candy'
+menus:
+  main:
+    title: Shop
+    size: 27
+    back:
+      enabled: false
+      slot: 18
+      material: ARROW
+      name: '&cBack'
+      lore:
+      - '&7Close shop'
+  category:
+    confirm-purchase: true
+    item-lore:
+    - '&7Price: &a{price}'
+    reward-lore:
+      key: '&7Key: &f{key_display}'
+      rank: '&7Rank: &f{rank_prefix}'
+    nether-back:
+      slot: 27
+    end-back:
+      slot: 27
+    shard-back:
+      slot: 27
+    locked:
+      material: BARRIER
+      name: '&c{category} (Locked)'
+      lore:
+      - '&7This shop is currently unavailable.'
+    back:
+      slot: 18
+      material: ARROW
+      name: '&cBack'
+      lore:
+      - '&7Return to categories'
+    pagination:
+      previous:
+        material: ARROW
+        name: '&ePrevious page'
+        lore:
+        - '&7Go to page {page} of {pages}'
+      next:
+        material: ARROW
+        name: '&eNext page'
+        lore:
+        - '&7Go to page {page} of {pages}'
+  quantity:
+    title: Buying {item}
+    size: 27
+    min: 1
+    max: 64
+    preview-slot: 13
+    amount-lore: '&7Amount: &f{quantity}'
+    preview-lore:
+    - '&7Price: &a{total}'
+    shard-total-lore:
+    - '&5{total}'
+    subtract-stack:
+      slot: 9
+      material: RED_STAINED_GLASS_PANE
+      name: '&cRemove 64'
+      lore: []
+      step: -64
+    subtract-large:
+      slot: 10
+      material: RED_STAINED_GLASS_PANE
+      name: '&cRemove 10'
+      lore: []
+      step: -10
+    subtract:
+      slot: 11
+      material: RED_STAINED_GLASS_PANE
+      name: '&cRemove 1'
+      lore: []
+      step: -1
+    add:
+      slot: 15
+      material: LIME_STAINED_GLASS_PANE
+      name: '&aAdd 1'
+      lore: []
+      step: 1
+    add-large:
+      slot: 16
+      material: LIME_STAINED_GLASS_PANE
+      name: '&aAdd 10'
+      lore: []
+      step: 10
+    add-stack:
+      slot: 17
+      material: LIME_STAINED_GLASS_PANE
+      name: '&aAdd 64'
+      lore: []
+      step: 64
+    back:
+      slot: 21
+      material: RED_STAINED_GLASS_PANE
+      name: '&cBack'
+      lore:
+      - '&7Return to shop'
+    buy:
+      slot: 23
+      material: LIME_STAINED_GLASS_PANE
+      name: '&aBuy'
+      lore:
+      - '&7Total: &a{total}'
+  reward-confirm:
+    title: '&8Confirm purchase: {item}'
+    size: 27
+    preview-slot: 13
+    preview-lore:
+    - '&7Quantity: &f{quantity}'
+    - '&7Total: &a{total}'
+    cancel:
+      slot: 11
+      material: RED_DYE
+      name: '&cCancel'
+      lore:
+      - '&7Return to the quantity menu.'
+    confirm:
+      slot: 15
+      material: LIME_DYE
+      name: '&aConfirm purchase'
+      lore:
+      - '&7Purchase {item} for &a{total}&7.'
+# Copy one reward block into a product under categories.<category>.pageN.items.
+shop-product-examples:
+  temporary-rank:
+    buy-rank: true
+    rank: iron
+    temp: 3d
+  crate-key:
+    buy-key: true
+    key-id: commonkey
+
+categories:
+  end:
+    slot: 10
+    name: '&a&lEND'
+    lore:
+    - '&fClick to view the shop shop'
+    title: Shop - End
+    icon: END_STONE
+    locked: false
+    page1:
+      size: 27
+      back-slot: 18
+      items:
+      - material: ENDER_CHEST
+        type: MONEY
+        slot: 9
+        name: Ender Chest
+        price: 2500
+        amount: 1
+      - material: ENDER_PEARL
+        type: MONEY
+        slot: 10
+        name: Ender Pearl
+        price: 75
+        amount: 1
+      - material: END_STONE
+        type: MONEY
+        slot: 11
+        name: End Stone
+        price: 128
+        amount: 16
+      - material: DRAGON_BREATH
+        type: MONEY
+        slot: 12
+        name: Dragon Breath
+        price: 1000
+        amount: 1
+      - material: END_ROD
+        type: MONEY
+        slot: 13
+        name: End Rod
+        price: 100
+        amount: 1
+    page2:
+      size: 54
+      back-slot: 45
+      items:
+      - material: CHORUS_FRUIT
+        type: MONEY
+        slot: 14
+        name: Chorus Fruit
+        price: 108
+        amount: 1
+      - material: POPPED_CHORUS_FRUIT
+        type: MONEY
+        slot: 15
+        name: Popped Chorus Fruit
+        price: 24
+        amount: 1
+      - material: SHULKER_SHELL
+        type: MONEY
+        slot: 16
+        name: Shulker Shell
+        price: 350
+        amount: 1
+      - material: SHULKER_BOX
+        type: MONEY
+        slot: 17
+        name: Shulker Box
+        price: 800
+        amount: 1
+  nether:
+    slot: 11
+    name: '&a&lNETHER'
+    lore:
+    - '&fClick to view the end shop'
+    title: Shop - Nether
+    icon: NETHERRACK
+    locked: false
+    page1:
+      size: 27
+      back-slot: 18
+      items:
+      - material: BLAZE_ROD
+        type: MONEY
+        slot: 9
+        name: Blaze Rod
+        price: 150
+        amount: 1
+      - material: NETHER_WART
+        type: MONEY
+        slot: 10
+        name: Nether Wart
+        price: 96
+        amount: 1
+      - material: GLOWSTONE_DUST
+        type: MONEY
+        slot: 11
+        name: Glowstone Dust
+        price: 15
+        amount: 1
+      - material: MAGMA_CREAM
+        type: MONEY
+        slot: 12
+        name: Magma Cream
+        price: 96
+        amount: 1
+      - material: GHAST_TEAR
+        type: MONEY
+        slot: 13
+        name: Ghast Tear
+        price: 350
+        amount: 1
+      - material: QUARTZ
+        type: MONEY
+        slot: 14
+        name: Nether Quartz
+        price: 30
+        amount: 1
+      - material: SOUL_SAND
+        type: MONEY
+        slot: 15
+        name: Soul Sand
+        price: 50
+        amount: 1
+      - material: MAGMA_BLOCK
+        type: MONEY
+        slot: 16
+        name: Magma Block
+        price: 35
+        amount: 1
+      - material: CRYING_OBSIDIAN
+        type: MONEY
+        slot: 17
+        name: Crying Obsidian
+        price: 150
+        amount: 1
+  gear:
+    slot: 13
+    name: '&a&lGEAR'
+    lore:
+    - '&fClick to view the nether shop'
+    title: Shop - Gear
+    icon: TOTEM_OF_UNDYING
+    locked: false
+    page1:
+      size: 27
+      back-slot: 18
+      items:
+      - material: OBSIDIAN
+        type: MONEY
+        slot: 9
+        name: Obsidian
+        price: 100
+        amount: 1
+      - material: END_CRYSTAL
+        type: MONEY
+        slot: 10
+        name: End Crystal
+        price: 350
+        amount: 1
+      - material: RESPAWN_ANCHOR
+        type: MONEY
+        slot: 11
+        name: Respawn Anchor
+        price: 1000
+        amount: 1
+      - material: GLOWSTONE
+        type: MONEY
+        slot: 12
+        name: Glowstone
+        price: 100
+        amount: 1
+      - material: TOTEM_OF_UNDYING
+        type: MONEY
+        slot: 13
+        name: Totem of Undying
+        price: 1500
+        amount: 1
+      - material: ENDER_PEARL
+        type: MONEY
+        slot: 14
+        name: Ender Pearl
+        price: 75
+        amount: 1
+      - material: GOLDEN_APPLE
+        type: MONEY
+        slot: 15
+        name: Golden Apple
+        price: 250
+        amount: 1
+      - material: EXPERIENCE_BOTTLE
+        type: MONEY
+        slot: 16
+        name: Bottle o' Enchanting
+        price: 100
+        amount: 1
+      - material: TIPPED_ARROW
+        type: MONEY
+        slot: 17
+        name: Arrow of Slow Falling
+        price: 500
+        amount: 1
+  food:
+    slot: 14
+    name: '&a&lFOOD'
+    lore:
+    - '&fClick to view the gear shop'
+    title: Shop - Food
+    icon: COOKED_BEEF
+    locked: false
+    page1:
+      size: 27
+      back-slot: 18
+      items:
+      - material: POTATO
+        type: MONEY
+        slot: 9
+        name: Potato
+        price: 96
+        amount: 1
+      - material: SWEET_BERRIES
+        type: MONEY
+        slot: 10
+        name: Sweet Berries
+        price: 50
+        amount: 1
+      - material: MELON_SLICE
+        type: MONEY
+        slot: 11
+        name: Melon Slice
+        price: 36
+        amount: 1
+      - material: CARROT
+        type: MONEY
+        slot: 12
+        name: Carrot
+        price: 96
+        amount: 1
+      - material: APPLE
+        type: MONEY
+        slot: 13
+        name: Apple
+        price: 25
+        amount: 1
+      - material: COOKED_CHICKEN
+        type: MONEY
+        slot: 14
+        name: Cooked Chicken
+        price: 48
+        amount: 1
+      - material: COOKED_BEEF
+        type: MONEY
+        slot: 15
+        name: Steak
+        price: 35
+        amount: 1
+      - material: GOLDEN_CARROT
+        type: MONEY
+        slot: 16
+        name: Golden Carrot
+        price: 120
+        amount: 1
+      - material: GOLDEN_APPLE
+        type: MONEY
+        slot: 17
+        name: Golden Apple
+        price: 250
+        amount: 1
+  redstone:
+    slot: 16
+    name: '&c&lREDSTONE'
+    lore:
+    - '&fClick to view the Redstone shop'
+    title: Shop - Redstone
+    icon: REDSTONE
+    locked: false
+    page1:
+      size: 36
+      back-slot: 27
+      items:
+      - material: REDSTONE
+        type: MONEY
+        slot: 10
+        name: Redstone Dust
+        price: 200
+        amount: 1
+      - material: LEVER
+        type: MONEY
+        slot: 11
+        name: Lever
+        price: 50
+        amount: 1
+      - material: REPEATER
+        type: MONEY
+        slot: 12
+        name: Repeater
+        price: 80
+        amount: 1
+      - material: COMPARATOR
+        type: MONEY
+        slot: 13
+        name: Comparator
+        price: 120
+        amount: 1
+      - material: HOPPER
+        type: MONEY
+        slot: 14
+        name: Hopper
+        price: 1500
+        amount: 1
+      - material: DISPENSER
+        type: MONEY
+        slot: 15
+        name: Dispenser
+        price: 100
+        amount: 1
+      - material: DROPPER
+        type: MONEY
+        slot: 16
+        name: Dropper
+        price: 80
+        amount: 1
+      - material: CRAFTER
+        type: MONEY
+        slot: 17
+        name: Crafter
+        price: 500
+        amount: 1
+      - material: PISTON
+        type: MONEY
+        slot: 19
+        name: Piston
+        price: 100
+        amount: 1
+      - material: STICKY_PISTON
+        type: MONEY
+        slot: 20
+        name: Sticky Piston
+        price: 150
+        amount: 1
+      - material: SLIME_BLOCK
+        type: MONEY
+        slot: 21
+        name: Slime Block
+        price: 500
+        amount: 1
+  armor:
+    slot: 12
+    name: '&a&lARMOR'
+    lore:
+    - '&fClick to view the Armor shop'
+    title: Shop - Armor
+    icon: DIAMOND_CHESTPLATE
+    locked: false
+    require-permission: armor-access
+    page1:
+      size: 54
+      back-slot: 45
+      items:
+      - material: DIAMOND_HELMET
+        type: MONEY
+        slot: 10
+        name: Diamond Helmet
+        price: 2500000
+        amount: 1
+        enchantments:
+          mending: 1
+          protection: 4
+          unbreaking: 3
+      - material: DIAMOND_CHESTPLATE
+        type: MONEY
+        slot: 19
+        name: Diamond Chestplate
+        price: 2900000
+        amount: 1
+        enchantments:
+          mending: 1
+          protection: 4
+          unbreaking: 3
+      - material: DIAMOND_LEGGINGS
+        type: MONEY
+        slot: 28
+        name: Diamond Leggings
+        price: 2750000
+        amount: 1
+        enchantments:
+          mending: 1
+          protection: 4
+          unbreaking: 3
+      - material: DIAMOND_BOOTS
+        type: MONEY
+        slot: 37
+        name: Diamond Boots
+        price: 2250000
+        amount: 1
+        enchantments:
+          mending: 1
+          protection: 4
+          unbreaking: 3
+      - material: DIAMOND_SWORD
+        type: MONEY
+        slot: 11
+        name: Diamond Sword
+        price: 2000000
+        amount: 1
+        enchantments:
+          mending: 1
+          sharpness: 5
+          unbreaking: 3
+          fire_aspect: 2
+          sweeping_edge: 3
+      - material: DIAMOND_PICKAXE
+        type: MONEY
+        slot: 20
+        name: Diamond Pickaxe
+        price: 2100000
+        amount: 1
+        enchantments:
+          mending: 1
+          efficiency: 5
+          unbreaking: 3
+      - material: DIAMOND_AXE
+        type: MONEY
+        slot: 29
+        name: Diamond Axe
+        price: 2100000
+        amount: 1
+        enchantments:
+          mending: 1
+          efficiency: 5
+          unbreaking: 3
+      - material: DIAMOND_SHOVEL
+        type: MONEY
+        slot: 38
+        name: Diamond Shovel
+        price: 1950000
+        amount: 1
+        enchantments:
+          mending: 1
+          efficiency: 5
+          unbreaking: 3
+      - material: NETHERITE_HELMET
+        type: MONEY
+        slot: 13
+        name: Netherite Helmet
+        price: 25000000
+        amount: 1
+        enchantments:
+          mending: 1
+          protection: 4
+          unbreaking: 3
+  shard:
+    slot: 15
+    name: '&#AA55FF&lSHARDS'
+    lore:
+    - '&fClick to view the Shard shop'
+    title: Shop - Shard
+    icon: AMETHYST_SHARD
+    locked: false
+    page1:
+      size: 36
+      back-slot: 27
+      items:
+      - material: SPAWNER
+        type: SHARD
+        slot: 19
+        entity: PIG
+        name: Pig Spawner
+        item_name: '&#AA55FFPig Spawner'
+        price: 150
+        amount: 1
+        lore: '&#999999Pig
+
+          &#AA55FF{price}'
+      - material: SPAWNER
+        type: SHARD
+        slot: 20
+        entity: COW
+        name: Cow Spawner
+        item_name: '&#AA55FFCow Spawner'
+        price: 250
+        amount: 1
+        lore: '&#999999Cow
+
+          &#AA55FF{price}'
+      - material: SPAWNER
+        type: SHARD
+        slot: 21
+        entity: SPIDER
+        name: Spider Spawner
+        item_name: '&#AA55FFSpider Spawner'
+        price: 400
+        amount: 1
+        lore: '&#999999Spider
+
+          &#AA55FF{price}'
+      - material: SPAWNER
+        type: SHARD
+        slot: 22
+        entity: SKELETON
+        name: Skeleton Spawner
+        item_name: '&#AA55FFSkeleton Spawner'
+        price: 500
+        amount: 1
+        lore: '&#999999Skeleton
+
+          &#AA55FF{price}'
+      - material: SPAWNER
+        type: SHARD
+        slot: 23
+        entity: CREEPER
+        name: Creeper Spawner
+        item_name: '&#AA55FFCreeper Spawner'
+        price: 550
+        amount: 1
+        lore: '&#999999Creeper
+
+          &#AA55FF{price}'
+      - material: SPAWNER
+        type: SHARD
+        slot: 24
+        entity: BLAZE
+        name: Blaze Spawner
+        item_name: '&#AA55FFBlaze Spawner'
+        price: 600
+        amount: 1
+        lore: '&#999999Blaze
+
+          &#AA55FF{price}'
+      - material: SPAWNER
+        type: SHARD
+        slot: 25
+        entity: IRON_GOLEM
+        name: Iron Spawner
+        item_name: '&#AA55FFIron Golem Spawner'
+        price: 700
+        amount: 1
+        lore: '&#999999Iron Golem
+
+          &#AA55FF{price}'
+      - material: NETHERITE_PICKAXE
+        type: SHARD
+        slot: 10
+        name: Shard Pickaxe
+        shard-item: PICKAXE_SILK
+        price: 500
+        amount: 1
+        lore:
+        - '&#AA55FF{price}'
+      - material: NETHERITE_PICKAXE
+        type: SHARD
+        slot: 11
+        name: Shard Pickaxe
+        shard-item: PICKAXE_FORTUNE
+        price: 500
+        amount: 1
+        lore:
+        - '&#AA55FF{price}'
+      - material: NETHERITE_AXE
+        type: SHARD
+        slot: 12
+        name: Shard Axe
+        shard-item: AXE
+        price: 450
+        amount: 1
+        lore:
+        - '&#AA55FF{price}'
+      - material: NETHERITE_AXE
+        type: SHARD
+        slot: 13
+        name: Shard Sell Axe
+        shard-item: SELL_AXE
+        price: 450
+        amount: 1
+        lore:
+        - '&#AA55FF{price}'
+      - material: NETHERITE_SHOVEL
+        type: SHARD
+        slot: 14
+        name: Shard Shovel
+        shard-item: SHOVEL_SILK
+        price: 450
+        amount: 1
+        lore:
+        - '&#AA55FF{price}'
+      - material: NETHERITE_SHOVEL
+        type: SHARD
+        slot: 15
+        name: Shard Shovel
+        shard-item: SHOVEL_FORTUNE
+        price: 450
+        amount: 1
+        lore:
+        - '&#AA55FF{price}'
+      - material: POTION
+        type: SHARD
+        slot: 16
+        name: Shard Potion of Haste
+        shard-item: HASTE
+        price: 250
+        amount: 1
+        lore:
+        - '&#AA55FF{price}'
+messages:
+  purchase-success: '&aPurchased {count}x {item} for {cost}.'
+  purchase-failed: '&cPurchase failed. Please try again.'
+  purchase-recovery-failed: '&cPurchase failed and the refund could not be completed. Contact staff.'
+  insufficient-funds: '&cYou do not have enough currency for {item}.'
+  inventory-full: '&cYour inventory is full.'
+
+sounds:
+  purchase-success:
+    enabled: true
+    sound: entity.experience_orb.pickup
+    volume: 1.0
+    pitch: 1.0
+  purchase-failed:
+    enabled: true
+    sound: entity.villager.no
+    volume: 1.0
+    pitch: 1.0
+  menu-click:
+    enabled: true
+    sound: ui.button.click
+    volume: 0.8
+    pitch: 1.0

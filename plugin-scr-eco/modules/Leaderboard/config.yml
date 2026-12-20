@@ -1,0 +1,314 @@
+leaderboard:
+  dialog:
+    usage: '&cUsage: /leaderboards'
+    player-only: '&cOnly players can open the leaderboard.'
+    title: Leaderboard
+    choose-category: Choose a leaderboard category.
+    view-full: View Full Leaderboard
+    back: Back
+    close: Close
+    previous-page: Previous Page
+    next-page: Next Page
+    top-ten-title: Top 10 - {metric}
+    top-hundred-title: Top 100 - {metric} ({page}/{pages})
+    empty: No recorded stats yet.
+    unknown-player: Unknown
+    loading: '&7Loading leaderboard...'
+    partial-load-warning: '&eSome player statistics could not be read; see the server log.'
+    load-failed: '&cCould not load this leaderboard.'
+    score-separator: ' - '
+    score-line: '&e#{rank} &f{player}&f{separator}{value}'
+    value-formats:
+      money: ${value}
+      shards: '{value}'
+      playtime: '{value}'
+      count: '{value}'
+    playtime:
+      days-hours: '{days}d {hours}h'
+      hours-minutes: '{hours}h {minutes}m'
+    metrics:
+      money: Money
+      shards: Shards
+      kills: Kills
+      deaths: Deaths
+      playtime: Playtime
+      blocks_placed: Blocks Placed
+      blocks_broken: Blocks Broken
+      mobs_killed: Mobs Killed
+      money_made: Money Made
+  legacy:
+    metrics:
+      money:
+        title: Money - {page}/{pages}
+        item-name: '{player}'
+        lore:
+        - 'Money: {value} (#{rank})'
+      shards:
+        title: Shard - {page}/{pages}
+        item-name: '{player}'
+        lore:
+        - 'Shard: {value} (#{rank})'
+      kills:
+        title: Kill - {page}/{pages}
+        item-name: '{player}'
+        lore:
+        - 'Kill: {value} (#{rank})'
+      deaths:
+        title: Death - {page}/{pages}
+        item-name: '{player}'
+        lore:
+        - 'Death: {value} (#{rank})'
+      playtime:
+        title: Playtime - {page}/{pages}
+        item-name: '{player}'
+        lore:
+        - 'Playtime: {value} (#{rank})'
+      blocks_placed:
+        title: Place Block - {page}/{pages}
+        item-name: '{player}'
+        lore:
+        - 'Place Block: {value} (#{rank})'
+      blocks_broken:
+        title: Break Block - {page}/{pages}
+        item-name: '{player}'
+        lore:
+        - 'Break Block: {value} (#{rank})'
+      money_made:
+        title: Money Made - {page}/{pages}
+        item-name: '{player}'
+        lore:
+        - 'Money Made: {value} (#{rank})'
+  placeholders:
+    empty: '&#777777-----------'
+    money:
+      format: '&#00ff00#{rank} &#FFFFFF{player} &#545454| &#00ff00$ {value}'
+    shard:
+      format: '&#FF0DF3#{rank} &#FFFFFF{player} &#545454| &#FF0DF3★ {value}'
+    kill:
+      format: '&#00fbff#{rank} &#FFFFFF{player} &#545454| &#00fbff🗡 {value}'
+    death:
+      format: '&#FF0000#{rank} &#FFFFFF{player} &#545454| &#FF0000☠ {value}'
+    playtime:
+      format: '&#ffff75#{rank} &#FFFFFF{player} &#545454| &#ffff75⌚ {value}'
+    moneymade:
+      format: '&#7d99f5#{rank} &#FFFFFF{player} &#545454| &#7d99f5🔥 {value}'
+    mobkill:
+      format: '&#00fbff#{rank} {player} &#545454| &#00fbffMob Kills: {value}'
+    blockplace:
+      format: '&#00fbff#{rank} {player} &#545454| &#00fbffBlocks Placed: {value}'
+    blockbroken:
+      format: '&#00fbff#{rank} {player} &#545454| &#00fbffBlocks Broken: {value}'
+legacy-gui:
+  defaults:
+    size-gui: 54
+    content-slots:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+    filler:
+      enabled: true
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+      lore: []
+      slots:
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+    body:
+      slot: 49
+      material: BOOK
+      name: '&eDetails'
+    previous:
+      slot: 45
+      material: ARROW
+      name: '&bPrevious page'
+    next:
+      slot: 53
+      material: ARROW
+      name: '&bNext page'
+    close:
+      slot: 49
+      material: BARRIER
+      name: '&cClose'
+    input:
+      prompt: '&7Type your response in chat, or type cancel to stop.'
+      timeout-seconds: 60
+      current-value: '&7Current value: {value}'
+      cancelled: '&7Input cancelled.'
+      expired: '&cInput expired.'
+      too-long: '&cThat input is too long. Maximum: {maximum}.'
+  screens:
+    categories:
+      gui-title: Leaderboards
+      size-gui: 36
+      body:
+        enabled: false
+      filler:
+        enabled: false
+      items:
+        0:
+          slot: 10
+          material: EMERALD
+          name: '&fTop Money'
+          lore:
+          - '&#888888Click to view Money leaderboard'
+        1:
+          slot: 11
+          material: AMETHYST_SHARD
+          name: '&fTop Shard'
+          lore:
+          - '&#888888Click to view Shards leaderboard'
+        2:
+          slot: 12
+          material: DIAMOND_SWORD
+          name: '&fTop Kill'
+          lore:
+          - '&#888888Click to view Kills leaderboard'
+        3:
+          slot: 13
+          material: SKELETON_SKULL
+          name: '&fTop Death'
+          lore:
+          - '&#888888Click to view Deaths leaderboard'
+        4:
+          slot: 14
+          material: CLOCK
+          name: '&fTop Playtime'
+          lore:
+          - '&#888888Click to view Playtime leaderboard'
+        5:
+          slot: 15
+          material: STONE
+          name: '&fTop Place Block'
+          lore:
+          - '&#888888Click to view Blocks Placed leaderboard'
+        6:
+          slot: 16
+          material: COBBLESTONE
+          name: '&fTop Break Block'
+          lore:
+          - '&#888888Click to view Blocks Broken leaderboard'
+        7:
+          slot: 20
+          material: ZOMBIE_HEAD
+          name: '&fMobs Kill Leaderboard'
+          lore:
+          - '&#888888Click to view Mobs Killed leaderboard'
+        8:
+          slot: 21
+          material: IRON_NUGGET
+          name: '&fMoney Made On /sell'
+          lore:
+          - '&#888888Click to view Money Made On /sell leaderboard'
+    top-ten:
+      gui-title: ''
+      size-gui: 54
+    top-hundred:
+      gui-title: ''
+      size-gui: 54
+      content-slots:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 35
+      - 36
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 44
+      previous:
+        slot: 48
+        material: ARROW
+        name: Previous Page
+        lore: []
+      player:
+        slot: 49
+      next:
+        slot: 50
+        material: ARROW
+        name: Next Page
+        lore: []

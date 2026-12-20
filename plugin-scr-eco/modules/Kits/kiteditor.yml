@@ -1,0 +1,36 @@
+defaults:
+  displayname: '&a{kit}'
+  cooldown: 0s
+  icon: AUTO
+  slot: -1
+  lore:
+    - ''
+    - 'Status: %status%'
+    - 'Cooldown: %cooldown%'
+    - 'Price: %kit_price%'
+    - ''
+    - 'store.icemc.pro'
+  show-price: true
+  require-permission: true
+  inventory_replace: false
+  currency: money
+  price: 100
+kits:
+  starter:
+    displayname: '&aAutomatic Starter Kit'
+    cooldown: 0s
+    icon: CHEST
+    slot: -1
+    lore:
+    - '&7Automatically given to new players and after respawn.'
+    require-permission: false
+    inventory_replace: true
+    currency: money
+    price: 0
+items:
+  item:
+    material: PAPER
+    item_name: '&eDecoration'
+    lore:
+      - '&7Customize this item in kiteditor.yml'
+    slot: 4
