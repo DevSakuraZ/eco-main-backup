@@ -88,7 +88,7 @@
       <artifactId>sakura-main-economy-base</artifactId>
       <version>1.0.285</version>
       <scope>system</scope>
-      <systemPath>${project.basedir}/SakuraMainEconomy-1.0.285.jar</systemPath>
+      <systemPath>${project.basedir}/lib/SakuraMainEconomy-1.0.285.jar</systemPath>
     </dependency>
     <dependency>
       <groupId>me.neznamy</groupId>
@@ -102,17 +102,17 @@
   <build>
     <directory>${project.basedir}/../Builds/${project.version}</directory>
     <finalName>SakuraMainEconomy-${project.version}</finalName>
-    <sourceDirectory>${project.basedir}</sourceDirectory>
+    <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
     <resources>
       <resource>
-        <directory>${project.basedir}</directory>
+        <directory>${project.basedir}/src/main/resources</directory>
         <filtering>true</filtering>
         <includes>
           <include>plugin.yml</include>
         </includes>
       </resource>
       <resource>
-        <directory>${project.basedir}</directory>
+        <directory>${project.basedir}/src/main/resources</directory>
         <includes>
           <include>modules/**</include>
         </includes>
@@ -130,47 +130,47 @@
             <arg>${project.build.directory}</arg>
           </compilerArgs>
           <includes>
-            <include>IceShop.java</include>
-            <include>SecretShopStock.java</include>
-            <include>IceCurrencies.java</include>
-            <include>MediaRank.java</include>
-            <include>SakuraZRanks.java</include>
-            <include>RankExpansion.java</include>
-            <include>SakuraZManager.java</include>
-            <include>CompactAmount.java</include>
-            <include>CandyAmountFormat.java</include>
-            <include>CandyStore.java</include>
-            <include>AdminBalanceTransaction.java</include>
-            <include>PaymentTransfer.java</include>
-            <include>SaleTransaction.java</include>
-            <include>Leaderboards.java</include>
-            <include>SakuraZRTPQueue.java</include>
-            <include>IceOrders.java</include>
-            <include>OrderBook.java</include>
-            <include>OrderDialogs.java</include>
-            <include>DialogClientSupport.java</include>
-            <include>DialogInventoryFallback.java</include>
-            <include>BlockBreakable.java</include>
-            <include>Conflips.java</include>
-            <include>ShardMine.java</include>
-            <include>IceHomes.java</include>
-            <include>PlaytimeShards.java</include>
-            <include>JoinMessage.java</include>
-            <include>SakuraZVanish.java</include>
-            <include>ChatMentions.java</include>
-            <include>StatsValueFormat.java</include>
-            <include>ShopLayout.java</include>
-            <include>SuiteModuleConfig.java</include>
-            <include>SakuraZSuiteModule.java</include>
-            <include>SakuraZRedeem.java</include>
-            <include>ShardItems.java</include>
-            <include>IceCombat.java</include>
-            <include>IceBounty.java</include>
-            <include>SakuraZBan.java</include>
-            <include>BanWebhook.java</include>
-            <include>SakuraZWorldRules.java</include>
-            <include>SakuraZSuite.java</include>
-            <include>IceRTP.java</include>
+            <include>**/IceShop.java</include>
+            <include>**/SecretShopStock.java</include>
+            <include>**/IceCurrencies.java</include>
+            <include>**/MediaRank.java</include>
+            <include>**/SakuraZRanks.java</include>
+            <include>**/RankExpansion.java</include>
+            <include>**/SakuraZManager.java</include>
+            <include>**/CompactAmount.java</include>
+            <include>**/CandyAmountFormat.java</include>
+            <include>**/CandyStore.java</include>
+            <include>**/AdminBalanceTransaction.java</include>
+            <include>**/PaymentTransfer.java</include>
+            <include>**/SaleTransaction.java</include>
+            <include>**/Leaderboards.java</include>
+            <include>**/SakuraZRTPQueue.java</include>
+            <include>**/IceOrders.java</include>
+            <include>**/OrderBook.java</include>
+            <include>**/OrderDialogs.java</include>
+            <include>**/DialogClientSupport.java</include>
+            <include>**/DialogInventoryFallback.java</include>
+            <include>**/BlockBreakable.java</include>
+            <include>**/Conflips.java</include>
+            <include>**/ShardMine.java</include>
+            <include>**/IceHomes.java</include>
+            <include>**/PlaytimeShards.java</include>
+            <include>**/JoinMessage.java</include>
+            <include>**/SakuraZVanish.java</include>
+            <include>**/ChatMentions.java</include>
+            <include>**/StatsValueFormat.java</include>
+            <include>**/ShopLayout.java</include>
+            <include>**/SuiteModuleConfig.java</include>
+            <include>**/SakuraZSuiteModule.java</include>
+            <include>**/SakuraZRedeem.java</include>
+            <include>**/ShardItems.java</include>
+            <include>**/IceCombat.java</include>
+            <include>**/IceBounty.java</include>
+            <include>**/SakuraZBan.java</include>
+            <include>**/BanWebhook.java</include>
+            <include>**/SakuraZWorldRules.java</include>
+            <include>**/SakuraZSuite.java</include>
+            <include>**/IceRTP.java</include>
           </includes>
         </configuration>
       </plugin>
@@ -188,7 +188,7 @@
             <configuration>
               <target>
                 <copy
-                  file="${project.basedir}/SakuraMainEconomy-1.0.285.jar"
+                  file="${project.basedir}/lib/SakuraMainEconomy-1.0.285.jar"
                   tofile="${project.build.directory}/${project.build.finalName}.jar"
                   overwrite="true"
                 />
