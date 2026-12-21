@@ -336,6 +336,12 @@ final class Leaderboards implements CommandExecutor, Listener {
                }
 
                var25 = (Leaderboards.PlaceholderPlayer)var24.next();
+               if ((var21 == Leaderboards.Metric.MONEY || var21 == Leaderboards.Metric.SHARDS)
+                  && (CompactAmount.isInfiniteBalance(var5.get(var25.id()))
+                     || CompactAmount.isInfiniteBalance(var6.get(var25.id())))) {
+                  continue;
+               }
+
                if (var22.containsKey(var25.id())) {
                   var26 = (BigDecimal)var22.get(var25.id());
                   break;

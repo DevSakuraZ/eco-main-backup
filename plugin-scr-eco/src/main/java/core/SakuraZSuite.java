@@ -519,6 +519,10 @@ public final class SakuraZSuite extends JavaPlugin implements Listener {
       return var4.equalsIgnoreCase("ON") || var4.equalsIgnoreCase("TRUE");
    }
 
+   boolean isPlayerVanished(Player player) {
+      return this.vanish != null && this.vanish.isVanished(player);
+   }
+
    boolean managesSettingsPreference(String var1, String var2) {
       return var1.equals("privacy") && Set.of("teleport-requests", "teleport-here-requests", "allow-payments").contains(var2)
          || var1.equals("general") && var2.equals("tp-auto");
@@ -743,7 +747,7 @@ public final class SakuraZSuite extends JavaPlugin implements Listener {
 
    String configFolderName(String var1) {
       return switch (var1) {
-         case "SakuraZBan" -> "Staff";
+         case "SakuraZBan", "SakuraZVanish" -> "Staff";
          case "SakuraZChristmas" -> "Christmas";
          case "SakuraZCurrencies" -> "Currency";
          case "Conflips" -> "Coinflip";

@@ -67,12 +67,17 @@ import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.scheduler.BukkitTask;
 
 public final class IceCurrencies extends SakuraZSuiteModule implements Listener {
    private final Map<UUID, BigDecimal[]> balances = new HashMap<>();
+   private final Map<UUID, PlayerDataStore.CurrencyBalance> dirtyCurrencyBalances = new HashMap<>();
+   private final Map<UUID, PlayerDataStore.CurrencyBalance> observedCurrencyBalances = new HashMap<>();
+   private final Object currencyFlushLock = new Object();
    private final Map<UUID, List<IceCurrencies.PendingPayment>> pendingPayments = new HashMap<>();
    private final Set<UUID> disabledPayRecipients = new HashSet<>();
    private File data;
+   private BukkitTask currencyFlushTask;
    private IceShop shop;
    private IceShop secretShop;
    private IceSell sell;
@@ -158,17 +163,20 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
       this.getCommand("shardpay").setExecutor(this);
       this.getCommand("shardpay").setTabCompleter(this);
       this.getCommand("paytoggle").setExecutor(this);
-      this.data = new File(this.getDataFolder(), "balances.yml");
+      File legacyBalanceFile = new File(this.getDataFolder(), "balances.yml");
+      this.data = new File(this.getDataFolder(), "economy-state.yml");
+      File stateFile = this.data.isFile() ? this.data : legacyBalanceFile;
       YamlConfiguration var3 = new YamlConfiguration();
 
       try {
-         if (this.data.exists()) {
-            var3.load(this.data);
+         if (stateFile.exists()) {
+            var3.load(stateFile);
          }
       } catch (Exception var10) {
-         throw new IllegalStateException("Cannot load balances.yml; refusing to reset player data", var10);
+         throw new IllegalStateException("Cannot load economy state; refusing to reset player data", var10);
       }
 
+      HashMap<UUID, PlayerDataStore.CurrencyBalance> legacyBalances = new HashMap<>();
       for (String var5 : var3.getKeys(false)) {
          if (!var5.equals("_auction")
             && !var5.equals("_orders")
@@ -183,12 +191,23 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
                   throw new IllegalArgumentException();
                }
 
-               this.balances.put(UUID.fromString(var5), new BigDecimal[]{var6, var7});
+               legacyBalances.put(UUID.fromString(var5), new PlayerDataStore.CurrencyBalance(var6, var7));
             } catch (Exception var9) {
                throw new IllegalStateException("Invalid balance data for " + var5, var9);
             }
          }
       }
+
+      Map<UUID, PlayerDataStore.CurrencyBalance> loadedBalances;
+      try {
+         loadedBalances = this.suite.playerDataStore().loadOrImportCurrencyBalances(legacyBalances);
+      } catch (SQLException exception) {
+         throw new IllegalStateException("Could not load or migrate Money and Shards in Modules/Data/data.db.", exception);
+      }
+      loadedBalances.forEach((uuid, balance) -> {
+         this.balances.put(uuid, new BigDecimal[]{balance.money(), balance.shards()});
+         this.observedCurrencyBalances.put(uuid, balance);
+      });
 
       this.loadPendingPayments(var3);
       this.loadDisabledPayRecipients(var3);
@@ -269,6 +288,9 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
       }
 
       this.vaultMoneyReady = true;
+      this.currencyFlushTask = this.getServer().getScheduler().runTaskTimerAsynchronously(
+         this.suite, () -> this.flushCurrencyBalances(), 20L, 20L
+      );
       this.getLogger().info("Money and Shard ready. Data: " + this.data);
    }
 
@@ -478,7 +500,7 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
       this.balances.put(var1, var5);
 
       try {
-         this.save();
+         this.saveCurrencyBalance(var1);
       } catch (IOException | RuntimeException var7) {
          if (var4 == null) {
             this.balances.remove(var1);
@@ -520,7 +542,7 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
       this.balances.put(var1, var2);
 
       try {
-         this.save();
+         this.saveCurrencyBalance(var1);
       } catch (IOException | RuntimeException var5) {
          if (var3 == null) {
             this.balances.remove(var1);
@@ -533,7 +555,7 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
    }
 
    public synchronized BigDecimal adjustManagerBalance(UUID var1, int var2, String var3, BigDecimal var4) throws IOException {
-      return AdminBalanceTransaction.adjust(this.balances, var1, var2, var3, var4, this::save);
+      return AdminBalanceTransaction.adjust(this.balances, var1, var2, var3, var4, () -> this.saveCurrencyBalance(var1));
    }
 
    void openInputSign(Player player, List<String> lines, String tooLongMessage, Consumer<String> submit, Runnable cancel) {
@@ -593,7 +615,10 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
       }
 
       try {
-         this.save();
+         this.saveCurrencyBalance(challenger);
+         if (!winner.equals(challenger)) {
+            this.saveCurrencyBalance(winner);
+         }
       } catch (IOException | RuntimeException exception) {
          restoreBalance(this.balances, challenger, oldChallenger);
          if (!winner.equals(challenger)) {
@@ -667,11 +692,6 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
    private void save() throws IOException {
       YamlConfiguration var1 = new YamlConfiguration();
 
-      for (Entry<UUID, BigDecimal[]> var3 : this.balances.entrySet()) {
-         var1.set(var3.getKey() + ".money", var3.getValue()[0].toPlainString());
-         var1.set(var3.getKey() + ".shard", var3.getValue()[1].toPlainString());
-      }
-
       if (!this.pendingPayments.isEmpty()) {
          ConfigurationSection pendingSection = var1.createSection("_pending-payments");
          for (Entry<UUID, List<IceCurrencies.PendingPayment>> var19 : this.pendingPayments.entrySet()) {
@@ -725,11 +745,73 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
       } finally {
          Files.deleteIfExists(var18);
       }
+      this.markAllCurrencyChanges();
+   }
 
-      try {
-         this.suite.playerDataStore().syncCurrencyBalances(this.dataBalanceSnapshot());
-      } catch (SQLException var12) {
-         this.getLogger().log(Level.SEVERE, "Could not mirror Money and Shards into Modules/Data/data.db.", var12);
+   private synchronized void saveCurrencyBalance(UUID playerId) throws IOException {
+      this.markCurrencyDirty(playerId);
+   }
+
+   private synchronized void markCurrencyDirty(UUID playerId) {
+      BigDecimal[] balance = this.balances.getOrDefault(
+         playerId, new BigDecimal[]{BigDecimal.ZERO, BigDecimal.ZERO}
+      );
+      PlayerDataStore.CurrencyBalance snapshot = new PlayerDataStore.CurrencyBalance(balance[0], balance[1]);
+      synchronized (this.dirtyCurrencyBalances) {
+         this.observedCurrencyBalances.put(playerId, snapshot);
+         this.dirtyCurrencyBalances.put(playerId, snapshot);
+      }
+   }
+
+   private synchronized void markAllCurrencyChanges() {
+      for (Map.Entry<UUID, BigDecimal[]> entry : this.balances.entrySet()) {
+         UUID playerId = entry.getKey();
+         BigDecimal[] balance = entry.getValue();
+         PlayerDataStore.CurrencyBalance observed = this.observedCurrencyBalances.get(playerId);
+         if (observed == null || !balance[0].equals(observed.money()) || !balance[1].equals(observed.shards())) {
+            PlayerDataStore.CurrencyBalance snapshot = new PlayerDataStore.CurrencyBalance(balance[0], balance[1]);
+            synchronized (this.dirtyCurrencyBalances) {
+               this.observedCurrencyBalances.put(playerId, snapshot);
+               this.dirtyCurrencyBalances.put(playerId, snapshot);
+            }
+         }
+      }
+
+      Iterator<Map.Entry<UUID, PlayerDataStore.CurrencyBalance>> observedEntries = this.observedCurrencyBalances.entrySet().iterator();
+      while (observedEntries.hasNext()) {
+         UUID playerId = observedEntries.next().getKey();
+         if (!this.balances.containsKey(playerId)) {
+            observedEntries.remove();
+            synchronized (this.dirtyCurrencyBalances) {
+               this.dirtyCurrencyBalances.put(
+                  playerId, new PlayerDataStore.CurrencyBalance(BigDecimal.ZERO, BigDecimal.ZERO)
+               );
+            }
+         }
+      }
+   }
+
+   private boolean flushCurrencyBalances() {
+      synchronized (this.currencyFlushLock) {
+         Map<UUID, PlayerDataStore.CurrencyBalance> batch;
+         synchronized (this.dirtyCurrencyBalances) {
+            if (this.dirtyCurrencyBalances.isEmpty()) {
+               return true;
+            }
+            batch = new HashMap<>(this.dirtyCurrencyBalances);
+            this.dirtyCurrencyBalances.clear();
+         }
+
+         try {
+            this.suite.playerDataStore().syncCurrencyBalances(batch);
+            return true;
+         } catch (SQLException | RuntimeException exception) {
+            synchronized (this.dirtyCurrencyBalances) {
+               batch.forEach(this.dirtyCurrencyBalances::putIfAbsent);
+            }
+            this.getLogger().log(Level.SEVERE, "Could not persist a batch of Money and Shard balances to SQLite.", exception);
+            return false;
+         }
       }
    }
 
@@ -809,7 +891,11 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
             }
 
             try {
-               this.save();
+               if (var5 != null) {
+                  this.save();
+               } else {
+                  this.markAllCurrencyChanges();
+               }
             } catch (IOException var4x) {
                if (var5 != null) {
                   this.removePendingPayment(var2, var5);
@@ -1520,7 +1606,7 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
             this.balances.put(var21, var14);
 
             try {
-               this.save();
+               this.saveCurrencyBalance(var21);
             } catch (IOException | RuntimeException var19) {
                if (var13 == null) {
                   this.balances.remove(var21);
@@ -1529,7 +1615,7 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
                }
 
                try {
-                  this.save();
+                  this.saveCurrencyBalance(var21);
                } catch (IOException | RuntimeException var17) {
                   var19.addSuppressed(var17);
                }
@@ -1593,7 +1679,7 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
       }
 
       try {
-         this.save();
+         this.saveCurrencyBalance(var1);
          return true;
       } catch (IOException | RuntimeException var4) {
          this.getLogger().log(Level.SEVERE, "Could not refund a failed Shop reward.", var4);
@@ -1714,7 +1800,7 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
 
          try {
             var1.getInventory().setStorageContents(var11);
-            this.save();
+            this.saveCurrencyBalance(var8);
          } catch (Exception var18) {
             if (var13 == null) {
                this.balances.remove(var8);
@@ -1827,7 +1913,7 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
       this.balances.put(var1, var4);
 
       try {
-         this.save();
+         this.saveCurrencyBalance(var1);
       } catch (IOException | RuntimeException var6) {
          if (var3 == null) {
             this.balances.remove(var1);
@@ -1850,7 +1936,7 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
       this.balances.put(var1, var4);
 
       try {
-         this.save();
+         this.saveCurrencyBalance(var1);
       } catch (IOException | RuntimeException var6) {
          if (var3 == null) {
             this.balances.remove(var1);
@@ -1875,7 +1961,7 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
          this.balances.put(var1, var5);
 
          try {
-            this.save();
+            this.saveCurrencyBalance(var1);
          } catch (IOException | RuntimeException var7) {
             if (var4 == null) {
                this.balances.remove(var1);
@@ -1984,6 +2070,10 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
    @Override
    public void onDisable() {
       this.vaultMoneyReady = false;
+      if (this.currencyFlushTask != null) {
+         this.currencyFlushTask.cancel();
+         this.currencyFlushTask = null;
+      }
       if (this.expandedEnderChest != null) {
          this.expandedEnderChest.stop();
       }
@@ -2027,6 +2117,28 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
       if (this.priceLore != null) {
          this.priceLore.stop();
       }
+
+      try {
+         this.save();
+      } catch (IOException | RuntimeException exception) {
+         this.getLogger().log(Level.SEVERE, "Could not persist economy state during shutdown.", exception);
+      }
+
+      for (int attempt = 1; attempt <= 3; attempt++) {
+         if (this.flushCurrencyBalances()) {
+            return;
+         }
+         if (attempt < 3) {
+            try {
+               Thread.sleep(100L);
+            } catch (InterruptedException exception) {
+               Thread.currentThread().interrupt();
+               this.getLogger().log(Level.SEVERE, "Interrupted while flushing pending currency balances during shutdown.", exception);
+               return;
+            }
+         }
+      }
+      this.getLogger().severe("Pending currency balance updates remain unpersisted after shutdown retries.");
    }
 
    private String shopItemName(ItemStack var1) {

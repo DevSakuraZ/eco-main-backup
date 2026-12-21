@@ -29,19 +29,35 @@ commands:
   sunban:
     description: Unban a player or IP address
     usage: /sunban <player|ip> [reason]
-    permission: staff.unban
+    permission: staff.ban
   skick:
     description: Kick a player with a custom message
     usage: /skick <player> [reason]
     permission: staff.kick
-  smute:
+  stempmute:
     description: Mute a player's global chat
-    usage: /smute <player> <dur> <reason>
+    usage: /stempmute <player> <dur> <reason>
+    permission: staff.mute
+  stempipmute:
+    description: Mute a player's IP address
+    usage: /stempipmute <player> <dur> <reason>
     permission: staff.mute
   sunmute:
     description: Unmute a player
     usage: /sunmute <player> [reason]
-    permission: staff.unmute
+    permission: staff.mute
+  sunmuteip:
+    description: Remove an IP mute
+    usage: /sunmuteip <player|ip> [reason]
+    permission: staff.mute
+  swarn:
+    description: Add a timed warning to a player
+    usage: /swarn <player> <dur> <reason>
+    permission: staff.warn
+  swarncheck:
+    description: Show a player's active warnings
+    usage: /swarncheck <player>
+    permission: staff.warn
   stp:
     description: Teleport to an online player as staff
     usage: /stp <player>
@@ -288,23 +304,19 @@ permissions:
       staff.ban: true
       staff.kick: true
       staff.mute: true
-      staff.unban: true
-      staff.unmute: true
+      staff.warn: true
       staff.stp: true
   staff.ban:
-    description: Use /sban and /sipban
+    description: Use /sban, /sunban, and /sipban
     default: false
   staff.kick:
     description: Use /skick
     default: false
   staff.mute:
-    description: Use /smute
+    description: Use /stempmute, /stempipmute, /sunmute, and /sunmuteip
     default: false
-  staff.unban:
-    description: Use /sunban
-    default: false
-  staff.unmute:
-    description: Use /sunmute
+  staff.warn:
+    description: Use /swarn and /swarncheck
     default: false
   staff.stp:
     description: Use /stp
@@ -433,6 +445,9 @@ permissions:
     description: Announce this player when they join the server
     default: false
   devjoin:
+    description: Announce this player when they join the server
+    default: false
+  managerjoin:
     description: Announce this player when they join the server
     default: false
   worth-manager:

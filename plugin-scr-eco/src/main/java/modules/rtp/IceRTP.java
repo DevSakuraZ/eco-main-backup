@@ -443,7 +443,7 @@ public final class IceRTP extends SakuraZSuiteModule implements Listener, Comman
 
    private void tickZone() {
       long var1 = System.currentTimeMillis();
-      if (var1 >= this.nextZoneMembershipScanAtMillis) {
+      if (var1 >= this.nextZoneMembershipScanAtMillis && (!this.rtpZones.isEmpty() || !this.pvpZones.isEmpty())) {
          for (Player var4 : this.getServer().getOnlinePlayers()) {
             this.updateZoneMembership(var4, var4.getLocation());
             this.updatePvpZoneMembership(var4, var4.getLocation());
@@ -1529,7 +1529,14 @@ public final class IceRTP extends SakuraZSuiteModule implements Listener, Comman
    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
    public void enterPvpZone(PlayerMoveEvent var1) {
       if (!(var1 instanceof PlayerTeleportEvent) && var1.getTo() != null) {
-         this.updatePvpZoneMembership(var1.getPlayer(), var1.getTo());
+         Location from = var1.getFrom();
+         Location to = var1.getTo();
+         if (from.getWorld() != to.getWorld()
+            || from.getBlockX() != to.getBlockX()
+            || from.getBlockY() != to.getBlockY()
+            || from.getBlockZ() != to.getBlockZ()) {
+            this.updatePvpZoneMembership(var1.getPlayer(), to);
+         }
       }
    }
 

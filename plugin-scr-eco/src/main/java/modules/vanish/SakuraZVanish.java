@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.logging.Level;
 import java.io.File;
+import java.nio.file.Files;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -33,17 +34,19 @@ import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 final class SakuraZVanish extends SakuraZSuiteModule implements Listener, CommandExecutor {
-   private static final String SETTING_KEY = "preferences.staff.vanish";
+   private static final String SETTING_KEY = "staff.vanish";
+   private static final String SETTING_STORAGE_KEY = "preferences." + SETTING_KEY;
    private final Set<UUID> vanished = ConcurrentHashMap.newKeySet();
    private final Map<UUID, BukkitTask> actionbarTasks = new ConcurrentHashMap<>();
    private VanishWebhook vanishWebhook;
 
    SakuraZVanish(SakuraZSuite suite) {
-      super(suite, "Vanish");
+      super(suite, "SakuraZVanish");
    }
 
    @Override
    public void onEnable() {
+      this.migrateLegacyMessages();
       this.saveDefaultConfig();
       PluginCommand vanishCommand = this.getCommand("vanish");
       PluginCommand vCommand = this.getCommand("v");
@@ -57,16 +60,17 @@ final class SakuraZVanish extends SakuraZSuiteModule implements Listener, Comman
          vCommand.setPermission("staff.vanish");
          vCommand.setAliases(java.util.List.of());
       }
-      File webhookFile = new File(this.getDataFolder(), "webhook.yml");
-      this.ensureResource("webhook.yml", webhookFile);
+      File webhookFile = new File(this.getDataFolder(), "vanish-webhook.yml");
+      this.migrateWebhook(webhookFile);
+      this.ensureResource("vanish-webhook.yml", webhookFile);
       this.vanishWebhook = new VanishWebhook(webhookFile, this.getLogger());
       this.vanishWebhook.reload();
       this.getCommand("vanish").setExecutor(this);
       this.getCommand("vanish").setPermission("staff.vanish");
-      this.getCommand("vanish").setPermissionMessage(this.message("no-permission", "&cYou do not have permission."));
+      this.getCommand("vanish").setPermissionMessage(this.message("vanish-no-permission", "&cYou do not have permission."));
       this.getCommand("v").setExecutor(this);
       this.getCommand("v").setPermission("staff.vanish");
-      this.getCommand("v").setPermissionMessage(this.message("no-permission", "&cYou do not have permission."));
+      this.getCommand("v").setPermissionMessage(this.message("vanish-no-permission", "&cYou do not have permission."));
       this.getServer().getPluginManager().registerEvents(this, this.suite);
 
       for (Player player : this.getServer().getOnlinePlayers()) {
@@ -83,7 +87,10 @@ final class SakuraZVanish extends SakuraZSuiteModule implements Listener, Comman
       for (UUID playerId : Set.copyOf(this.vanished)) {
          Player player = this.getServer().getPlayer(playerId);
          if (player != null) {
-            this.setVanished(player, false);
+            for (Player other : this.getServer().getOnlinePlayers()) {
+               other.showPlayer(this.suite, player);
+            }
+            player.setCanPickupItems(true);
          }
       }
       this.vanished.clear();
@@ -92,15 +99,15 @@ final class SakuraZVanish extends SakuraZSuiteModule implements Listener, Comman
    @Override
    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
       if (!(sender instanceof Player player)) {
-         sender.sendMessage(this.message("player-only", "&cOnly players can use vanish."));
+         sender.sendMessage(this.message("vanish-player-only", "&cOnly players can use vanish."));
          return true;
       }
       if (!player.hasPermission("staff.vanish")) {
-         sender.sendMessage(this.message("no-permission", "&cYou do not have permission."));
+         sender.sendMessage(this.message("vanish-no-permission", "&cYou do not have permission."));
          return true;
       }
       if (args.length != 0) {
-         sender.sendMessage(this.message("usage", "&cUsage: /vanish"));
+         sender.sendMessage(this.message("vanish-usage", "&cUsage: /vanish"));
          return true;
       }
 
@@ -112,13 +119,19 @@ final class SakuraZVanish extends SakuraZSuiteModule implements Listener, Comman
    }
 
    private boolean setVanished(Player player, boolean enabled) {
+      return this.applyVanishState(player, enabled, true, true);
+   }
+
+   private boolean applyVanishState(Player player, boolean enabled, boolean persist, boolean notifyWebhook) {
       UUID playerId = player.getUniqueId();
-      try {
-         this.suite.playerSettings().set(playerId, SETTING_KEY, enabled ? "ON" : "OFF");
-      } catch (IOException exception) {
-         this.getLogger().log(Level.SEVERE, "Could not save vanish state for " + player.getName(), exception);
-         player.sendMessage(this.message("save-failed", "&cCould not save vanish state."));
-         return false;
+      if (persist) {
+         try {
+            this.suite.playerSettings().set(playerId, SETTING_STORAGE_KEY, enabled ? "ON" : "OFF");
+         } catch (IOException exception) {
+            this.getLogger().log(Level.SEVERE, "Could not save vanish state for " + player.getName(), exception);
+            player.sendMessage(this.message("vanish-save-failed", "&cCould not save vanish state."));
+            return false;
+         }
       }
 
       if (enabled) {
@@ -138,7 +151,7 @@ final class SakuraZVanish extends SakuraZSuiteModule implements Listener, Comman
          player.setCanPickupItems(true);
          this.showDisabledActionbar(player);
       }
-      if (this.vanishWebhook != null) {
+      if (notifyWebhook && this.vanishWebhook != null) {
          this.vanishWebhook.send(enabled ? "vanish-enabled" : "vanish-disabled", player.getName());
       }
       return true;
@@ -150,7 +163,7 @@ final class SakuraZVanish extends SakuraZSuiteModule implements Listener, Comman
          old.cancel();
       }
       Component enabled = LegacyComponentSerializer.legacyAmpersand().deserialize(
-         this.message("actionbar-enabled", "&aVanish Mode: Enabled")
+         this.message("vanish-actionbar-enabled", "&aVanish Mode: Enabled")
       );
       player.sendActionBar(enabled);
       BukkitTask task = this.getServer().getScheduler().runTaskTimer(this.suite, () -> {
@@ -167,7 +180,7 @@ final class SakuraZVanish extends SakuraZSuiteModule implements Listener, Comman
          old.cancel();
       }
       Component disabled = LegacyComponentSerializer.legacyAmpersand().deserialize(
-         this.message("actionbar-disabled", "&cVanish Mode: Disabled")
+         this.message("vanish-actionbar-disabled", "&cVanish Mode: Disabled")
       );
       this.getServer().getScheduler().runTask(this.suite, () -> {
          if (player.isOnline()) {
@@ -185,17 +198,27 @@ final class SakuraZVanish extends SakuraZSuiteModule implements Listener, Comman
 
    private void restorePlayer(Player player) {
       if (this.suite.playerSettingEnabled(player.getUniqueId(), SETTING_KEY, false)) {
-         this.setVanished(player, true);
+         this.applyVanishState(player, true, false, false);
       }
    }
 
-   @EventHandler(priority = EventPriority.MONITOR)
+   boolean isVanished(Player player) {
+      return this.vanished.contains(player.getUniqueId())
+         || this.suite.playerSettingEnabled(player.getUniqueId(), SETTING_KEY, false);
+   }
+
+   @EventHandler(priority = EventPriority.HIGHEST)
    public void onPlayerJoin(PlayerJoinEvent event) {
       Player joining = event.getPlayer();
+      if (this.suite.playerSettingEnabled(joining.getUniqueId(), SETTING_KEY, false)) {
+         event.setJoinMessage(null);
+      }
       this.restorePlayer(joining);
       for (UUID playerId : this.vanished) {
          Player vanished = this.getServer().getPlayer(playerId);
-         if (vanished != null && vanished.isOnline() && !joining.hasPermission("staff.vanish")) {
+         if (vanished != null && vanished.isOnline()
+            && !vanished.getUniqueId().equals(joining.getUniqueId())
+            && !joining.hasPermission("staff.vanish")) {
             joining.hidePlayer(this.suite, vanished);
          }
       }
@@ -203,7 +226,12 @@ final class SakuraZVanish extends SakuraZSuiteModule implements Listener, Comman
 
    @EventHandler
    public void onPlayerQuit(PlayerQuitEvent event) {
-      this.vanished.remove(event.getPlayer().getUniqueId());
+      UUID playerId = event.getPlayer().getUniqueId();
+      this.vanished.remove(playerId);
+      BukkitTask task = this.actionbarTasks.remove(playerId);
+      if (task != null) {
+         task.cancel();
+      }
    }
 
    private String message(String key, String fallback) {
@@ -215,6 +243,81 @@ final class SakuraZVanish extends SakuraZSuiteModule implements Listener, Comman
          return;
       }
       this.saveResource(resourceName, false);
+   }
+
+   private void migrateWebhook(File target) {
+      if (target.exists()) {
+         return;
+      }
+      File legacyFile = new File(new File(this.getDataFolder().getParentFile(), "Vanish"), "webhook.yml");
+      if (!legacyFile.isFile()) {
+         return;
+      }
+      try {
+         Files.copy(legacyFile.toPath(), target.toPath());
+      } catch (IOException exception) {
+         throw new IllegalStateException("Could not migrate Modules/Vanish/webhook.yml to Modules/Staff/vanish-webhook.yml.", exception);
+      }
+   }
+
+   private void migrateLegacyMessages() {
+      File legacyFolder = new File(this.getDataFolder().getParentFile(), "Vanish");
+      File legacyConfig = new File(legacyFolder, "config.yml");
+      File legacyMessages = new File(legacyFolder, "message.yml");
+      if (!legacyConfig.isFile() && !legacyMessages.isFile()) {
+         return;
+      }
+
+      YamlConfiguration legacy = new YamlConfiguration();
+      try {
+         if (legacyConfig.isFile()) {
+            legacy.load(legacyConfig);
+         }
+         if (legacyMessages.isFile()) {
+            YamlConfiguration separateMessages = new YamlConfiguration();
+            separateMessages.load(legacyMessages);
+            for (String key : separateMessages.getKeys(true)) {
+               if (!separateMessages.isConfigurationSection(key)) {
+                  legacy.set(key, separateMessages.get(key));
+               }
+            }
+         }
+      } catch (IOException | InvalidConfigurationException exception) {
+         throw new IllegalStateException("Could not migrate Modules/Vanish messages to Modules/Staff/message.yml.", exception);
+      }
+
+      File target = new File(this.getDataFolder(), "message.yml");
+      YamlConfiguration staffMessages = new YamlConfiguration();
+      if (target.isFile()) {
+         try {
+            staffMessages.load(target);
+         } catch (IOException | InvalidConfigurationException exception) {
+            throw new IllegalStateException("Could not load Modules/Staff/message.yml for Vanish message migration.", exception);
+         }
+      }
+      Map<String, String> paths = Map.of(
+         "messages.no-permission", "messages.vanish-no-permission",
+         "messages.usage", "messages.vanish-usage",
+         "messages.player-only", "messages.vanish-player-only",
+         "messages.save-failed", "messages.vanish-save-failed",
+         "actionbar-enabled", "messages.vanish-actionbar-enabled",
+         "actionbar-disabled", "messages.vanish-actionbar-disabled"
+      );
+      boolean changed = false;
+      for (Map.Entry<String, String> entry : paths.entrySet()) {
+         String value = legacy.getString(entry.getKey());
+         if (value != null && !staffMessages.contains(entry.getValue())) {
+            staffMessages.set(entry.getValue(), value);
+            changed = true;
+         }
+      }
+      if (changed) {
+         try {
+            staffMessages.save(target);
+         } catch (IOException exception) {
+            throw new IllegalStateException("Could not save migrated Vanish messages to Modules/Staff/message.yml.", exception);
+         }
+      }
    }
 }
 

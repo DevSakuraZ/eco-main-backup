@@ -26,6 +26,10 @@ final class JoinMessage extends SakuraZSuiteModule implements Listener {
    @EventHandler(priority = EventPriority.HIGHEST)
    public void onPlayerJoin(PlayerJoinEvent event) {
       Player player = event.getPlayer();
+      if (this.suite.isPlayerVanished(player)) {
+         event.setJoinMessage(null);
+         return;
+      }
       boolean firstJoin = !player.hasPlayedBefore() && this.getConfig().getBoolean("first-join.enabled", true);
       if (this.getConfig().getBoolean("join-leave.enabled", true) && !firstJoin) {
          event.setJoinMessage(null);
@@ -55,6 +59,10 @@ final class JoinMessage extends SakuraZSuiteModule implements Listener {
 
    @EventHandler(priority = EventPriority.HIGHEST)
    public void onPlayerQuit(PlayerQuitEvent event) {
+      if (this.suite.isPlayerVanished(event.getPlayer())) {
+         event.setQuitMessage(null);
+         return;
+      }
       if (this.getConfig().getBoolean("join-leave.enabled", true)) {
          event.setQuitMessage(null);
          String quitMessage = this.formatMessage(this.getConfig().getString("messages.leave", "- %player%"), event.getPlayer());

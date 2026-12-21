@@ -117,7 +117,9 @@ abstract class SakuraZSuiteModule implements CommandExecutor, TabCompleter {
 
    final InputStream getResource(String var1) {
       if (var1 != null && !var1.isBlank() && !var1.contains("..") && !var1.startsWith("/") && !var1.startsWith("\\")) {
-         String var2 = !var1.equals("config.yml") && !var1.equals("message.yml") && !(this.moduleName.equals("SakuraZBan") && var1.equals("webhook.yml"))
+         String var2 = !var1.equals("config.yml") && !var1.equals("message.yml")
+            && !(this.moduleName.equals("SakuraZBan") && var1.equals("webhook.yml"))
+            && !(this.moduleName.equals("SakuraZVanish") && var1.equals("vanish-webhook.yml"))
             ? this.moduleName
             : this.suite.configFolderName(this.moduleName);
          return this.suite.getResource("modules/" + var2 + "/" + var1);

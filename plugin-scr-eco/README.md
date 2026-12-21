@@ -13,6 +13,11 @@ names compatible with the base plugin JAR.
 - `src/main/resources/modules/<feature>/` contains module configuration and messages.
 - `lib/` contains local JAR dependencies required by the build.
 - `scripts/build.ps1` runs the Maven package build.
+- Money and Shards are cached in memory and persisted to `Modules/Data/data.db`;
+  legacy balances in `Modules/Currency/balances.yml` are imported on first startup.
+  Changed balances are batch-written asynchronously once per second, with pending
+  updates flushed during shutdown. Other economy state is stored separately in
+  `Modules/Currency/economy-state.yml`.
 
 Most feature classes intentionally remain in Java's default package because
 the build patches them into the existing base JAR. Their source folders provide

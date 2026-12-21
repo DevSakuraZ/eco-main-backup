@@ -125,10 +125,14 @@ final class NightVision extends SakuraZSuiteModule implements Listener {
          this.refreshTask.cancel();
       }
 
-      this.refreshTask = this.getServer().getScheduler().runTaskTimer(this.suite, this::refreshOnlinePlayers, 1L, 1L);
+      this.refreshTask = this.getServer().getScheduler().runTaskTimer(this.suite, this::refreshOnlinePlayers, 20L, 20L);
    }
 
    private void refreshOnlinePlayers() {
+      if (this.enabledPlayers.isEmpty()) {
+         return;
+      }
+
       for (UUID var2 : this.enabledPlayers) {
          Player var3 = this.getServer().getPlayer(var2);
          if (var3 != null) {

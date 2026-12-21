@@ -5,7 +5,7 @@
 
   <groupId>net.sakuraz</groupId>
   <artifactId>sakura-main-economy</artifactId>
-  <version>1.0.468</version>
+  <version>1.0.477</version>
   <packaging>jar</packaging>
 
   <properties>
@@ -156,11 +156,13 @@
             <include>**/IceHomes.java</include>
             <include>**/PlaytimeShards.java</include>
             <include>**/JoinMessage.java</include>
+            <include>**/NightVision.java</include>
             <include>**/SakuraZVanish.java</include>
             <include>**/ChatMentions.java</include>
             <include>**/StatsValueFormat.java</include>
             <include>**/ShopLayout.java</include>
             <include>**/SuiteModuleConfig.java</include>
+            <include>**/PlayerDataStore.java</include>
             <include>**/SakuraZSuiteModule.java</include>
             <include>**/SakuraZRedeem.java</include>
             <include>**/ShardItems.java</include>
@@ -220,12 +222,14 @@
                     <include name="IceHomes*.class"/>
                     <include name="PlaytimeShards*.class"/>
                     <include name="JoinMessage*.class"/>
+                    <include name="NightVision*.class"/>
                     <include name="SakuraZVanish*.class"/>
                     <include name="VanishWebhook*.class"/>
                     <include name="ChatMentions*.class"/>
                     <include name="StatsValueFormat*.class"/>
                     <include name="ShopLayout.class"/>
                     <include name="SuiteModuleConfig*.class"/>
+                    <include name="PlayerDataStore*.class"/>
                     <include name="SakuraZSuiteModule.class"/>
                     <include name="SakuraZRedeem*.class"/>
                     <include name="ShardItems*.class"/>
@@ -242,9 +246,6 @@
                     <include name="modules/PlaytimeShards/message.yml"/>
                     <include name="modules/JoinMessage/config.yml"/>
                     <include name="modules/JoinMessage/message.yml"/>
-                    <include name="modules/Vanish/config.yml"/>
-                    <include name="modules/Vanish/message.yml"/>
-                    <include name="modules/Vanish/webhook.yml"/>
                     <include name="modules/Shop/config.yml"/>
                     <include name="modules/SecretShop/config.yml"/>
                     <include name="modules/SecretShop/message.yml"/>
@@ -274,6 +275,8 @@
                     <include name="modules/Staff/config.yml"/>
                     <include name="modules/Staff/message.yml"/>
                     <include name="modules/Staff/webhook.yml"/>
+                    <include name="modules/Staff/vanish-webhook.yml"/>
+                    <include name="modules/SakuraZBan/warn-list.yml"/>
                     <include name="modules/WorldRules/config.yml"/>
                     <include name="modules/WorldRules/message.yml"/>
                   </fileset>

@@ -19,10 +19,10 @@ permission-editor:
   - staff.ban
   - staff.kick
   - staff.mute
-  - staff.unban
-  - staff.unmute
+  - staff.warn
   - staff.stp
   - staff.vanish
+  - managerjoin
 ranks:
   default:
     name: '&7Default'

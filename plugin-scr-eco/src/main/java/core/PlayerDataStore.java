@@ -37,6 +37,9 @@ final class PlayerDataStore implements AutoCloseable {
                "CREATE TABLE IF NOT EXISTS players(\n uuid TEXT PRIMARY KEY NOT NULL,\n username TEXT,\n money TEXT NOT NULL DEFAULT '0',\n shards TEXT NOT NULL DEFAULT '0',\n candies INTEGER NOT NULL DEFAULT 0\n)\n"
             );
             var3.execute(
+               "CREATE TABLE IF NOT EXISTS storage_metadata(\n key TEXT PRIMARY KEY NOT NULL,\n value TEXT NOT NULL\n)\n"
+            );
+            var3.execute(
                "CREATE TABLE IF NOT EXISTS homes(\n player_uuid TEXT NOT NULL,\n slot INTEGER NOT NULL,\n x REAL NOT NULL,\n y REAL NOT NULL,\n z REAL NOT NULL,\n PRIMARY KEY(player_uuid,slot),\n FOREIGN KEY(player_uuid) REFERENCES players(uuid) ON DELETE CASCADE\n)\n"
             );
          }
@@ -46,9 +49,58 @@ final class PlayerDataStore implements AutoCloseable {
          } catch (SQLException var6) {
             var10.addSuppressed(var6);
          }
-
          throw var10;
       }
+   }
+
+   synchronized Map<UUID, PlayerDataStore.CurrencyBalance> loadOrImportCurrencyBalances(
+      Map<UUID, PlayerDataStore.CurrencyBalance> legacyBalances
+   ) throws SQLException {
+      boolean migrated;
+      try (PreparedStatement statement = this.connection.prepareStatement("SELECT value FROM storage_metadata WHERE key=?")) {
+         statement.setString(1, "currency-balances-sqlite-v1");
+         try (var result = statement.executeQuery()) {
+            migrated = result.next();
+         }
+      }
+
+      if (!migrated) {
+         this.transaction(() -> {
+            this.writeCurrencyBalanceBatch(legacyBalances);
+            try (PreparedStatement statement = this.connection.prepareStatement(
+               "INSERT INTO storage_metadata(key,value) VALUES(?,?)"
+            )) {
+               statement.setString(1, "currency-balances-sqlite-v1");
+               statement.setString(2, "complete");
+               statement.executeUpdate();
+            }
+         });
+      }
+
+      HashMap<UUID, PlayerDataStore.CurrencyBalance> loaded = new HashMap<>();
+      try (Statement statement = this.connection.createStatement();
+           var result = statement.executeQuery("SELECT uuid,money,shards FROM players")) {
+         while (result.next()) {
+            UUID uuid;
+            PlayerDataStore.CurrencyBalance balance;
+            try {
+               uuid = UUID.fromString(result.getString("uuid"));
+               balance = new PlayerDataStore.CurrencyBalance(
+                  new BigDecimal(result.getString("money")),
+                  new BigDecimal(result.getString("shards"))
+               );
+            } catch (IllegalArgumentException exception) {
+               throw new SQLException("Invalid currency balance row for UUID " + result.getString("uuid"), exception);
+            }
+            if (balance.money().signum() < 0 || balance.shards().signum() < 0) {
+               throw new SQLException("Negative currency balance stored for UUID " + uuid);
+            }
+            loaded.put(uuid, balance);
+         }
+      }
+      this.currencyCache.clear();
+      this.currencyCache.putAll(loaded);
+      return Map.copyOf(loaded);
    }
 
    synchronized void updateUsername(UUID var1, String var2) throws SQLException {
@@ -70,7 +122,7 @@ final class PlayerDataStore implements AutoCloseable {
    }
 
    synchronized void syncCurrencyBalances(Map<UUID, PlayerDataStore.CurrencyBalance> var1) throws SQLException {
-      HashMap var2 = new HashMap();
+      HashMap<UUID, PlayerDataStore.CurrencyBalance> var2 = new HashMap<>();
       var1.forEach((var2x, var3) -> {
          Objects.requireNonNull(var2x, "Player UUID is required.");
          Objects.requireNonNull(var3, "Currency balance is required.");
@@ -80,23 +132,28 @@ final class PlayerDataStore implements AutoCloseable {
       });
       if (!var2.isEmpty()) {
          this.transaction(
-            () -> {
-               try (PreparedStatement var2x = this.connection
-                     .prepareStatement(
-                        "INSERT INTO players(uuid,money,shards) VALUES(?,?,?)\nON CONFLICT(uuid) DO UPDATE SET money=excluded.money,shards=excluded.shards\n"
-                     )) {
-                  for (Entry var4 : var2.entrySet()) {
-                     var2x.setString(1, ((UUID)var4.getKey()).toString());
-                     var2x.setString(2, ((PlayerDataStore.CurrencyBalance)var4.getValue()).money().toPlainString());
-                     var2x.setString(3, ((PlayerDataStore.CurrencyBalance)var4.getValue()).shards().toPlainString());
-                     var2x.addBatch();
-                  }
-
-                  var2x.executeBatch();
-               }
-            }
+            () -> this.writeCurrencyBalanceBatch(var2)
          );
          this.currencyCache.putAll(var2);
+      }
+   }
+
+   private void writeCurrencyBalanceBatch(Map<UUID, PlayerDataStore.CurrencyBalance> balances) throws SQLException {
+      try (PreparedStatement statement = this.connection.prepareStatement(
+         "INSERT INTO players(uuid,money,shards) VALUES(?,?,?)\n"
+            + "ON CONFLICT(uuid) DO UPDATE SET money=excluded.money,shards=excluded.shards\n"
+      )) {
+         for (Entry<UUID, PlayerDataStore.CurrencyBalance> entry : balances.entrySet()) {
+            PlayerDataStore.CurrencyBalance balance = Objects.requireNonNull(entry.getValue(), "Currency balance is required.");
+            if (balance.money().signum() < 0 || balance.shards().signum() < 0) {
+               throw new IllegalArgumentException("Currency balances cannot be negative.");
+            }
+            statement.setString(1, Objects.requireNonNull(entry.getKey(), "Player UUID is required.").toString());
+            statement.setString(2, balance.money().toPlainString());
+            statement.setString(3, balance.shards().toPlainString());
+            statement.addBatch();
+         }
+         statement.executeBatch();
       }
    }
 
@@ -105,7 +162,7 @@ final class PlayerDataStore implements AutoCloseable {
    }
 
    synchronized void syncCandyBalances(Map<UUID, Long> var1) throws SQLException {
-      HashMap var2 = new HashMap();
+      HashMap<UUID, Long> var2 = new HashMap<>();
       var1.forEach((var2x, var3) -> {
          Objects.requireNonNull(var2x, "Player UUID is required.");
          if (var3 < 0L) {
@@ -121,9 +178,9 @@ final class PlayerDataStore implements AutoCloseable {
             () -> {
                try (PreparedStatement var2x = this.connection
                      .prepareStatement("INSERT INTO players(uuid,candies) VALUES(?,?)\nON CONFLICT(uuid) DO UPDATE SET candies=excluded.candies\n")) {
-                  for (Entry var4 : var2.entrySet()) {
-                     var2x.setString(1, ((UUID)var4.getKey()).toString());
-                     var2x.setLong(2, (Long)var4.getValue());
+                  for (Entry<UUID, Long> var4 : var2.entrySet()) {
+                     var2x.setString(1, var4.getKey().toString());
+                     var2x.setLong(2, var4.getValue());
                      var2x.addBatch();
                   }
 

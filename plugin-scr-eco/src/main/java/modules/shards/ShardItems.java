@@ -78,6 +78,7 @@ import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitTask;
 
 final class ShardItems implements Listener {
+   private static final int EXPIRY_SCAN_INTERVAL_TICKS = 20;
    static final NamespacedKey KIND = new NamespacedKey("icecurrencies", "shard_kind");
    static final NamespacedKey DEADLINE = new NamespacedKey("icecurrencies", "shard_expires");
    static final NamespacedKey TOKEN = new NamespacedKey("icecurrencies", "shard_instance");
@@ -96,6 +97,8 @@ final class ShardItems implements Listener {
    private final Map<UUID, String> heldInstances = new HashMap<>();
    private ShardCrateRewards crateRewards;
    private BukkitTask expiry;
+   private List<Player> expiryPlayers = List.of();
+   private int expiryTick;
 
    static String text(String var0, String var1) {
       return CurrencyMessages.colors(textConfig == null ? var1 : textConfig.getString("shard-items." + var0, var1));
@@ -121,12 +124,33 @@ final class ShardItems implements Listener {
    void start() {
       this.loadExpiryClockState();
       this.plugin.getServer().getPluginManager().registerEvents(this, this.plugin.suite());
-      this.expiry = Bukkit.getScheduler().runTaskTimer(this.plugin.suite(), () -> {
-         for (Player var2 : Bukkit.getOnlinePlayers()) {
-            this.cleanPlayer(var2);
-            this.heldSound(var2, System.currentTimeMillis());
+      this.expiryPlayers = List.of();
+      this.expiryTick = 0;
+      this.expiry = Bukkit.getScheduler().runTaskTimer(this.plugin.suite(), this::tickExpiry, 1L, 1L);
+   }
+
+   private void tickExpiry() {
+      if (this.expiryTick == 0) {
+         this.expiryPlayers = new ArrayList<>(Bukkit.getOnlinePlayers());
+      }
+
+      int var1 = this.expiryPlayers.size() * this.expiryTick / EXPIRY_SCAN_INTERVAL_TICKS;
+      int var2 = this.expiryPlayers.size() * (this.expiryTick + 1) / EXPIRY_SCAN_INTERVAL_TICKS;
+      long var3 = System.currentTimeMillis();
+
+      for (int var5 = var1; var5 < var2; var5++) {
+         Player var6 = this.expiryPlayers.get(var5);
+         if (var6.isOnline()) {
+            this.cleanPlayer(var6);
+            this.heldSound(var6, var3);
          }
-      }, 20L, 20L);
+      }
+
+      this.expiryTick++;
+      if (this.expiryTick == EXPIRY_SCAN_INTERVAL_TICKS) {
+         this.expiryTick = 0;
+         this.expiryPlayers = List.of();
+      }
    }
 
    private File expiryClockFile() {
@@ -218,6 +242,8 @@ final class ShardItems implements Listener {
          this.expiry.cancel();
       }
 
+      this.expiryPlayers = List.of();
+      this.expiryTick = 0;
       this.working.clear();
       this.breaking.clear();
       this.heldInstances.clear();
@@ -263,22 +289,26 @@ final class ShardItems implements Listener {
 
    static ShardItems.Kind kind(ItemStack var0) {
       if (var0 != null && var0.hasItemMeta()) {
-         PersistentDataContainer var1 = var0.getItemMeta().getPersistentDataContainer();
-         if (var1 == null) {
-            return null;
-         }
-
-         String var2 = (String)var1.get(KIND, PersistentDataType.STRING);
-         if (var2 == null) {
-            return null;
-         }
-
-         try {
-            return ShardItems.Kind.valueOf(var2);
-         } catch (IllegalArgumentException var4) {
-            return null;
-         }
+         return kind(var0.getItemMeta());
       } else {
+         return null;
+      }
+   }
+
+   private static ShardItems.Kind kind(ItemMeta var0) {
+      PersistentDataContainer var1 = var0.getPersistentDataContainer();
+      if (var1 == null) {
+         return null;
+      }
+
+      String var2 = (String)var1.get(KIND, PersistentDataType.STRING);
+      if (var2 == null) {
+         return null;
+      }
+
+      try {
+         return ShardItems.Kind.valueOf(var2);
+      } catch (IllegalArgumentException var4) {
          return null;
       }
    }
@@ -877,16 +907,13 @@ final class ShardItems implements Listener {
    }
 
    private static boolean needsCleanupScan(ItemStack var0) {
-      if (kind(var0) != null) {
-         return true;
-      }
-
       if (var0 == null || !var0.hasItemMeta()) {
          return false;
       }
 
       ItemMeta var1 = var0.getItemMeta();
-      return var1 instanceof BundleMeta
+      return kind(var1) != null
+         || var1 instanceof BundleMeta
          || var1 instanceof BlockStateMeta var2 && var2.hasBlockState() && var2.getBlockState() instanceof Container;
    }
 

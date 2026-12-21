@@ -40,14 +40,19 @@ import org.bukkit.scheduler.BukkitTask;
 public final class SakuraZBan extends SakuraZSuiteModule implements Listener, CommandExecutor {
    private static final String DEFAULT_REASON = "No reason specified";
    private static final String ID_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
-   private static final Set<String> PLAYER_TARGET_COMMANDS = Set.of("sban", "sipban", "skick", "smute", "sunban", "sunmute", "sbaninfo", "stp");
-   private static final Set<String> DURATION_COMMANDS = Set.of("sban", "sipban", "smute");
+   private static final Set<String> PLAYER_TARGET_COMMANDS = Set.of(
+      "sban", "sipban", "skick", "stempmute", "stempipmute", "sunban", "sunmute", "sunmuteip",
+      "sbaninfo", "stp", "swarn", "swarncheck"
+   );
+   private static final Set<String> DURATION_COMMANDS = Set.of("sban", "sipban", "stempmute", "stempipmute", "swarn");
    private final SecureRandom random = new SecureRandom();
    private final LegacyComponentSerializer serializer = LegacyComponentSerializer.builder().character('&').hexColors().build();
    private final CopyOnWriteArrayList<SakuraZBan.BanEntry> bans = new CopyOnWriteArrayList<>();
    private final CopyOnWriteArrayList<SakuraZBan.MuteEntry> mutes = new CopyOnWriteArrayList<>();
+   private final CopyOnWriteArrayList<SakuraZBan.WarningEntry> warnings = new CopyOnWriteArrayList<>();
    private File banFile;
    private File muteFile;
+   private File warnFile;
    private long defaultBanSeconds;
    private long defaultMuteSeconds;
    private BukkitTask expiryTask;
@@ -63,14 +68,17 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
       this.loadSettings();
       this.banFile = new File(this.getDataFolder(), "ban-list.yml");
       this.muteFile = new File(this.getDataFolder(), "mute-list.yml");
+      this.warnFile = new File(this.getDataFolder(), "warn-list.yml");
       this.ensureResource("ban-list.yml", this.banFile);
       this.ensureResource("mute-list.yml", this.muteFile);
+      this.ensureResource("warn-list.yml", this.warnFile);
       File var1 = new File(this.getDataFolder(), "webhook.yml");
       this.ensureResource("webhook.yml", var1);
       this.webhook = new BanWebhook(var1, this.getLogger());
       this.webhook.reload();
       this.loadBanList();
       this.loadMuteList();
+      this.loadWarnList();
       this.registerCommands();
       this.getServer().getPluginManager().registerEvents(this, this.suite);
       this.cleanupExpired();
@@ -119,7 +127,10 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
    }
 
    private void registerCommands() {
-      for (String var2 : List.of("sban", "sipban", "sunban", "skick", "smute", "sunmute", "sbaninfo", "sbanlist", "smutelist", "sakuraban", "stp")) {
+      for (String var2 : List.of(
+         "sban", "sipban", "sunban", "skick", "stempmute", "stempipmute", "sunmute", "sunmuteip",
+         "swarn", "swarncheck", "sbaninfo", "sbanlist", "smutelist", "sakuraban", "stp"
+      )) {
          PluginCommand var3 = this.getCommand(var2);
          if (var3 == null) {
             throw new IllegalStateException("Missing command in plugin.yml: " + var2);
@@ -199,17 +210,52 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
          }
 
          String var5 = this.string(var3.get("expires"), "permanent");
+         String type = this.string(var3.get("type"), "player").toLowerCase(Locale.ROOT);
+         String ip = this.string(var3.get("ip"), "");
+         if (!type.equals("player") && !type.equals("ip")) {
+            throw new IllegalArgumentException("Invalid mute type in mute-list.yml entry " + var2);
+         }
+         if (type.equals("ip")) {
+            ip = this.normalizeIpLiteral(ip);
+            if (ip == null) {
+               throw new IllegalArgumentException("Invalid IP in mute-list.yml entry " + var2);
+            }
+         }
          this.mutes
             .add(
                new SakuraZBan.MuteEntry(
                   var4,
                   this.string(var3.get("uuid"), ""),
+                  type,
+                  ip,
                   this.string(var3.get("reason"), this.getConfig().getString("defaults.reason", "No reason specified")),
                   this.string(var3.get("duration"), "permanent"),
                   this.longValue(var3.get("expires-at"), this.parseExpiry(var5)),
                   this.string(var3.get("author"), this.getConfig().getString("labels.console-author", "Console"))
                )
             );
+      }
+   }
+
+   private void loadWarnList() {
+      this.warnings.clear();
+      List var1 = this.loadYaml(this.warnFile, "warnings").getMapList("warnings");
+
+      for (int var2 = 0; var2 < var1.size(); var2++) {
+         Map var3 = (Map)var1.get(var2);
+         String username = this.string(var3.get("username"), "");
+         String expires = this.string(var3.get("expires"), "permanent");
+         if (username.isBlank()) {
+            throw new IllegalArgumentException("Invalid warn-list.yml entry at index " + var2);
+         }
+         this.warnings.add(new SakuraZBan.WarningEntry(
+            username,
+            this.string(var3.get("uuid"), ""),
+            this.string(var3.get("reason"), this.getConfig().getString("defaults.reason", "No reason specified")),
+            this.string(var3.get("duration"), "permanent"),
+            this.longValue(var3.get("expires-at"), this.parseExpiry(expires)),
+            this.string(var3.get("author"), this.getConfig().getString("labels.console-author", "Console"))
+         ));
       }
    }
 
@@ -288,8 +334,12 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
       for (SakuraZBan.MuteEntry var4 : this.mutes) {
          LinkedHashMap var5 = new LinkedHashMap();
          var5.put("username", var4.username());
+         var5.put("type", var4.type());
          if (!var4.uuid().isBlank()) {
             var5.put("uuid", var4.uuid());
+         }
+         if (var4.type().equals("ip")) {
+            var5.put("ip", var4.ip());
          }
 
          var5.put("reason", var4.reason());
@@ -307,6 +357,34 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
          return true;
       } catch (IOException var6) {
          this.getLogger().log(Level.SEVERE, "Could not save mute-list.yml", var6);
+         return false;
+      }
+   }
+
+   private boolean saveWarnList() {
+      YamlConfiguration config = new YamlConfiguration();
+      ArrayList<Map<String, Object>> entries = new ArrayList<>();
+
+      for (SakuraZBan.WarningEntry warning : this.warnings) {
+         LinkedHashMap<String, Object> entry = new LinkedHashMap<>();
+         entry.put("username", warning.username());
+         if (!warning.uuid().isBlank()) {
+            entry.put("uuid", warning.uuid());
+         }
+         entry.put("reason", warning.reason());
+         entry.put("duration", warning.duration());
+         entry.put("expires", this.expiryDate(warning.expiresAt()));
+         entry.put("expires-at", warning.expiresAt());
+         entry.put("author", warning.author());
+         entries.add(entry);
+      }
+
+      config.set("warnings", entries);
+      try {
+         config.save(this.warnFile);
+         return true;
+      } catch (IOException exception) {
+         this.getLogger().log(Level.SEVERE, "Could not save warn-list.yml", exception);
          return false;
       }
    }
@@ -334,6 +412,16 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
             this.getLogger().severe("Expired mutes remain in memory because saving failed.");
          }
       }
+
+      List<SakuraZBan.WarningEntry> expiredWarnings =
+         this.warnings.stream().filter(warning -> this.expired(warning.expiresAt(), var1)).toList();
+      if (!expiredWarnings.isEmpty()) {
+         this.warnings.removeAll(expiredWarnings);
+         if (!this.saveWarnList()) {
+            this.warnings.addAll(expiredWarnings);
+            this.getLogger().severe("Expired warnings remain in memory because saving failed.");
+         }
+      }
    }
 
    private boolean expired(long var1, long var3) {
@@ -342,11 +430,10 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
 
    static String commandPermission(String var0) {
       return switch (var0.toLowerCase(Locale.ROOT)) {
-         case "sban", "sipban" -> "staff.ban";
+         case "sban", "sipban", "sunban" -> "staff.ban";
          case "skick" -> "staff.kick";
-         case "smute" -> "staff.mute";
-         case "sunban" -> "staff.unban";
-         case "sunmute" -> "staff.unmute";
+         case "stempmute", "stempipmute", "sunmute", "sunmuteip" -> "staff.mute";
+         case "swarn", "swarncheck" -> "staff.warn";
          case "stp" -> "staff.stp";
          default -> "sakurazban.admin";
       };
@@ -365,10 +452,11 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
                .filter(var1x -> var1x.toLowerCase(Locale.ROOT).startsWith(var6))
                .sorted(String.CASE_INSENSITIVE_ORDER)
                .toList();
+         } else if (var4.length == 2 && DURATION_COMMANDS.contains(var5)) {
+            List<String> durations = var5.equals("swarn") ? List.of("1m", "1h", "1d") : List.of("1h", "1d", "permanent");
+            return durations.stream().filter(value -> value.startsWith(var6)).toList();
          } else {
-            return var4.length == 2 && DURATION_COMMANDS.contains(var5)
-               ? List.of("1h", "1d", "permanent").stream().filter(var1x -> var1x.startsWith(var6)).toList()
-               : List.of();
+            return List.of();
          }
       } else {
          return List.of();
@@ -389,8 +477,12 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
          case "sipban" -> this.ban(var1, var4, true);
          case "sunban" -> this.unban(var1, var4);
          case "skick" -> this.kick(var1, var4);
-         case "smute" -> this.mute(var1, var4);
+         case "stempmute" -> this.mute(var1, var4);
+         case "stempipmute" -> this.ipMute(var1, var4);
          case "sunmute" -> this.unmute(var1, var4);
+         case "sunmuteip" -> this.unmuteIp(var1, var4);
+         case "swarn" -> this.warn(var1, var4);
+         case "swarncheck" -> this.warnCheck(var1, var4);
          case "stp" -> this.staffTeleport(var1, var4);
          case "sbaninfo" -> this.banInfo(var1, var4);
          case "sbanlist" -> this.banList(var1, var4);
@@ -709,9 +801,9 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
       OfflinePlayer var6 = var12 == null ? Bukkit.getOfflinePlayerIfCached(var3) : var12;
       String var7 = var12 != null ? var12.getName() : (var6 != null ? Objects.requireNonNullElse(var6.getName(), var3) : var3);
       String var8 = var12 != null ? var12.getUniqueId().toString() : (var6 != null ? var6.getUniqueId().toString() : "");
-      SakuraZBan.MuteEntry var9 = new SakuraZBan.MuteEntry(var7, var8, var4.reason(), var4.duration(), var4.expiresAt(), var1.getName());
+      SakuraZBan.MuteEntry var9 = new SakuraZBan.MuteEntry(var7, var8, "player", "", var4.reason(), var4.duration(), var4.expiresAt(), var1.getName());
       ArrayList var10 = new ArrayList<>(this.mutes);
-      this.mutes.removeIf(var3x -> this.matchesIdentity(var3x.username(), var3x.uuid(), var7, var8));
+      this.mutes.removeIf(var3x -> var3x.type().equals("player") && this.matchesIdentity(var3x.username(), var3x.uuid(), var7, var8));
       this.mutes.add(0, var9);
       if (!this.saveMuteList()) {
          this.mutes.clear();
@@ -749,6 +841,57 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
       return true;
    }
 
+   private boolean ipMute(CommandSender sender, String[] args) {
+      if (args.length < 3) {
+         this.send(sender, "usage-ipmute");
+         return true;
+      }
+
+      Player target = this.findOnline(args[0]);
+      if (target == null) {
+         this.send(sender, "ip-target-online", "player", args[0]);
+         return true;
+      }
+      InetSocketAddress address = target.getAddress();
+      if (address == null || address.getAddress() == null) {
+         this.send(sender, "ip-unavailable", "player", target.getName());
+         return true;
+      }
+
+      SakuraZBan.ParsedPunishment punishment;
+      try {
+         SakuraZBan.TimedPunishmentArguments parsed = parseTimedPunishmentArguments(args);
+         punishment = this.createPunishment(parsed.reason(), parsed.durationSeconds());
+      } catch (IllegalArgumentException | ArithmeticException exception) {
+         this.send(sender, "invalid-duration");
+         return true;
+      }
+
+      String ip = address.getAddress().getHostAddress().toLowerCase(Locale.ROOT);
+      SakuraZBan.MuteEntry mute = new SakuraZBan.MuteEntry(
+         target.getName(), target.getUniqueId().toString(), "ip", ip, punishment.reason(),
+         punishment.duration(), punishment.expiresAt(), sender.getName()
+      );
+      ArrayList<SakuraZBan.MuteEntry> previous = new ArrayList<>(this.mutes);
+      this.mutes.removeIf(entry -> entry.type().equals("ip") && entry.ip().equals(ip));
+      this.mutes.add(0, mute);
+      if (!this.saveMuteList()) {
+         this.mutes.clear();
+         this.mutes.addAll(previous);
+         this.send(sender, "save-failed");
+         return true;
+      }
+
+      this.broadcastMute(target, mute);
+      this.webhook.send("mute", this.values(
+         "player", mute.username(), "uuid", mute.uuid(), "ip", mute.ip(), "type", "ip",
+         "reason", mute.reason(), "duration", mute.duration(), "expires", this.expiryDate(mute.expiresAt()),
+         "actor", mute.author()
+      ));
+      this.send(sender, "ip-mute-success", this.muteTokens(mute));
+      return true;
+   }
+
    private boolean unmute(CommandSender var1, String[] var2) {
       if (var2.length < 1) {
          this.send(var1, "usage-unmute");
@@ -760,7 +903,9 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
          ? String.join(" ", Arrays.copyOfRange(var2, 1, var2.length))
          : this.getConfig().getString("defaults.empty-action-reason", "No extra reason provided");
       String var5 = this.knownUuid(var3);
-      List<SakuraZBan.MuteEntry> var6 = this.mutes.stream().filter(var3x -> this.matchesIdentity(var3x.username(), var3x.uuid(), var3, var5)).toList();
+      List<SakuraZBan.MuteEntry> var6 = this.mutes.stream()
+         .filter(var3x -> var3x.type().equals("player") && this.matchesIdentity(var3x.username(), var3x.uuid(), var3, var5))
+         .toList();
       if (var6.isEmpty()) {
          this.send(var1, "unmute-not-found", "target", var3);
          return true;
@@ -799,6 +944,136 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
       }
 
       this.send(var1, "unmute-success", "target", var3, "reason", var4);
+      return true;
+   }
+
+   private boolean unmuteIp(CommandSender sender, String[] args) {
+      if (args.length < 1) {
+         this.send(sender, "usage-unmuteip");
+         return true;
+      }
+
+      String target = args[0];
+      String reason = args.length > 1
+         ? String.join(" ", Arrays.copyOfRange(args, 1, args.length))
+         : this.getConfig().getString("defaults.empty-action-reason", "No extra reason provided");
+      String normalizedIp = this.normalizeIpLiteral(target);
+      if (this.looksLikeIp(target) && normalizedIp == null) {
+         this.send(sender, "invalid-ip", "target", target);
+         return true;
+      }
+      String uuid = normalizedIp == null ? this.knownUuid(target) : "";
+      List<SakuraZBan.MuteEntry> matches = this.mutes.stream()
+         .filter(entry -> entry.type().equals("ip") && (normalizedIp != null
+            ? entry.ip().equals(normalizedIp)
+            : this.matchesIdentity(entry.username(), entry.uuid(), target, uuid)))
+         .toList();
+      if (matches.isEmpty()) {
+         this.send(sender, "unmuteip-not-found", "target", target);
+         return true;
+      }
+
+      this.mutes.removeAll(matches);
+      if (!this.saveMuteList()) {
+         this.mutes.addAll(matches);
+         this.send(sender, "save-failed");
+         return true;
+      }
+      this.send(sender, "unmuteip-success", "target", target, "reason", reason);
+      for (SakuraZBan.MuteEntry mute : matches) {
+         this.webhook.send("unmute", this.values(
+            "target", target, "player", mute.username(), "ip", mute.ip(), "type", "ip",
+            "actor", sender.getName(), "reason", reason, "duration", mute.duration(),
+            "expires", this.expiryDate(mute.expiresAt())
+         ));
+      }
+      return true;
+   }
+
+   private boolean warn(CommandSender sender, String[] args) {
+      if (args.length < 3) {
+         this.send(sender, "usage-warn");
+         return true;
+      }
+
+      long durationSeconds;
+      String reason = String.join(" ", Arrays.copyOfRange(args, 2, args.length)).strip();
+      try {
+         durationSeconds = BanDuration.parseSeconds(args[1]);
+         if (durationSeconds <= 0L) {
+            throw new IllegalArgumentException("Warnings must expire after a finite duration.");
+         }
+      } catch (IllegalArgumentException | ArithmeticException exception) {
+         this.send(sender, "invalid-duration");
+         return true;
+      }
+      if (reason.isBlank()) {
+         this.send(sender, "usage-warn");
+         return true;
+      }
+
+      Player online = this.findOnline(args[0]);
+      OfflinePlayer cached = online == null ? Bukkit.getOfflinePlayerIfCached(args[0]) : online;
+      String username = online != null ? online.getName()
+         : cached != null ? Objects.requireNonNullElse(cached.getName(), args[0]) : args[0];
+      String uuid = online != null ? online.getUniqueId().toString()
+         : cached != null ? cached.getUniqueId().toString() : "";
+      SakuraZBan.ParsedPunishment punishment;
+      try {
+         punishment = this.createPunishment(reason, durationSeconds);
+      } catch (ArithmeticException exception) {
+         this.send(sender, "invalid-duration");
+         return true;
+      }
+
+      SakuraZBan.WarningEntry warning = new SakuraZBan.WarningEntry(
+         username, uuid, reason, punishment.duration(), punishment.expiresAt(), sender.getName()
+      );
+      this.warnings.add(0, warning);
+      if (!this.saveWarnList()) {
+         this.warnings.remove(warning);
+         this.send(sender, "save-failed");
+         return true;
+      }
+      this.send(sender, "warn-success", "player", username, "duration", warning.duration(), "reason", reason);
+      return true;
+   }
+
+   private boolean warnCheck(CommandSender sender, String[] args) {
+      if (args.length != 1) {
+         this.send(sender, "usage-warncheck");
+         return true;
+      }
+      this.cleanupExpired();
+
+      String target = args[0];
+      Player online = this.findOnline(target);
+      OfflinePlayer cached = online == null ? Bukkit.getOfflinePlayerIfCached(target) : online;
+      String uuid = online != null ? online.getUniqueId().toString()
+         : cached != null ? cached.getUniqueId().toString() : "";
+      String displayName = online != null ? online.getName()
+         : cached != null ? Objects.requireNonNullElse(cached.getName(), target) : target;
+      List<SakuraZBan.WarningEntry> matches = this.warnings.stream()
+         .filter(warning -> this.matchesIdentity(warning.username(), warning.uuid(), target, uuid))
+         .toList();
+      if (!matches.isEmpty()) {
+         displayName = matches.get(0).username();
+      }
+
+      this.send(sender, "warn-check-blank");
+      this.send(sender, "warn-check-separator");
+      this.send(sender, "warn-check-header", "player", displayName);
+      this.send(sender, "warn-check-separator");
+      if (matches.isEmpty()) {
+         this.send(sender, "warn-check-empty");
+      } else {
+         for (int index = 0; index < matches.size(); index++) {
+            this.send(sender, "warn-check-entry",
+               "number", Integer.toString(index + 1), "reason", matches.get(index).reason());
+         }
+      }
+      this.send(sender, "warn-check-separator");
+      this.send(sender, "warn-check-blank");
       return true;
    }
 
@@ -996,7 +1271,10 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
          "expires_in",
          this.timeLeft(var1.expiresAt()),
          "expires",
-         this.expiryDate(var1.expiresAt())
+         this.expiryDate(var1.expiresAt()),
+         "mute_type",
+         this.getConfig().getString(var1.type().equals("ip") ? "labels.ban-type-ip" : "labels.ban-type-player",
+            var1.type().equals("ip") ? "IP" : "Player")
       );
    }
 
@@ -1228,10 +1506,16 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
          var2.sendMessage(CurrencyMessages.colors("&cPublic chat is disabled in your Settings."));
       } else {
          long var3 = System.currentTimeMillis();
+         InetSocketAddress address = var2.getAddress();
+         String playerIp = address == null || address.getAddress() == null
+            ? ""
+            : address.getAddress().getHostAddress().toLowerCase(Locale.ROOT);
          SakuraZBan.MuteEntry var5 = this.mutes
             .stream()
             .filter(
-               var4 -> this.matchesIdentity(var4.username(), var4.uuid(), var2.getName(), var2.getUniqueId().toString())
+               var4 -> (var4.type().equals("player")
+                     ? this.matchesIdentity(var4.username(), var4.uuid(), var2.getName(), var2.getUniqueId().toString())
+                     : !playerIp.isBlank() && var4.ip().equals(playerIp))
                   && !this.expired(var4.expiresAt(), var3)
             )
             .findFirst()
@@ -1246,7 +1530,10 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
    private record BanEntry(String username, String uuid, String banId, String type, String ip, String reason, String duration, long expiresAt, String author) {
    }
 
-   private record MuteEntry(String username, String uuid, String reason, String duration, long expiresAt, String author) {
+   private record MuteEntry(String username, String uuid, String type, String ip, String reason, String duration, long expiresAt, String author) {
+   }
+
+   private record WarningEntry(String username, String uuid, String reason, String duration, long expiresAt, String author) {
    }
 
    private record ParsedPunishment(String reason, String duration, long expiresAt) {

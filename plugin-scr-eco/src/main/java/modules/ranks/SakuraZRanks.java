@@ -75,6 +75,7 @@ public final class SakuraZRanks extends SakuraZSuiteModule implements Listener {
       var2 |= addMissingRankStackSettings(this.getConfig());
       var2 |= addMissingRankNameColors(this.getConfig());
       var2 |= addMissingRankSuffixes(this.getConfig());
+      var2 |= migrateStaffPermissions(this.getConfig());
       if (var2) {
          try {
             this.getConfig().save(var1);
@@ -119,6 +120,45 @@ public final class SakuraZRanks extends SakuraZSuiteModule implements Listener {
       } else {
          this.getLogger().warning("PlaceholderAPI is not installed; rank prefixes cannot be displayed in TAB or chat.");
       }
+   }
+
+   private static boolean migrateStaffPermissions(FileConfiguration config) {
+      boolean changed = false;
+      List<String> configured = new ArrayList<>(permissionOptions(config));
+      changed |= configured.removeIf(permission -> permission.equalsIgnoreCase("staff.unban")
+         || permission.equalsIgnoreCase("staff.unmute"));
+      if (configured.stream().noneMatch(permission -> permission.equalsIgnoreCase("staff.warn"))) {
+         configured.add("staff.warn");
+         changed = true;
+      }
+      if (changed) {
+         config.set("permission-editor.permissions", configured);
+      }
+
+      ConfigurationSection ranks = config.getConfigurationSection("ranks");
+      if (ranks == null) {
+         return changed;
+      }
+      for (String rankId : ranks.getKeys(false)) {
+         ConfigurationSection rank = ranks.getConfigurationSection(rankId);
+         if (rank == null) {
+            continue;
+         }
+         List<String> permissions = new ArrayList<>(rank.getStringList("permissions"));
+         boolean hadUnban = permissions.removeIf(permission -> permission.equalsIgnoreCase("staff.unban"));
+         boolean hadUnmute = permissions.removeIf(permission -> permission.equalsIgnoreCase("staff.unmute"));
+         if (hadUnban && permissions.stream().noneMatch(permission -> permission.equalsIgnoreCase("staff.ban"))) {
+            permissions.add("staff.ban");
+         }
+         if (hadUnmute && permissions.stream().noneMatch(permission -> permission.equalsIgnoreCase("staff.mute"))) {
+            permissions.add("staff.mute");
+         }
+         if (hadUnban || hadUnmute) {
+            rank.set("permissions", permissions);
+            changed = true;
+         }
+      }
+      return changed;
    }
 
    @Override
