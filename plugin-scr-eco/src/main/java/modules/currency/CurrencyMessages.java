@@ -4,6 +4,8 @@ import java.util.regex.Pattern;
 import org.bukkit.ChatColor;
 
 final class CurrencyMessages {
+   private static final Pattern HEX_COLOR = Pattern.compile("&#([a-fA-F0-9]{6})");
+
    static String admin(String var0, String var1, String var2, BigDecimal var3, String var4, String var5) {
       var0 = var0.replace("{user}", var1)
          .replace("{currencry}", var2)
@@ -18,7 +20,7 @@ final class CurrencyMessages {
    }
 
    static String colors(String var0) {
-      Matcher var1 = Pattern.compile("&#([a-fA-F0-9]{6})").matcher(var0);
+      Matcher var1 = HEX_COLOR.matcher(var0);
       StringBuffer var2 = new StringBuffer();
 
       while (var1.find()) {

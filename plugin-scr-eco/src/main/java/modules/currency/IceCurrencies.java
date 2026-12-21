@@ -672,22 +672,28 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
          var1.set(var3.getKey() + ".shard", var3.getValue()[1].toPlainString());
       }
 
-      for (Entry<UUID, List<IceCurrencies.PendingPayment>> var19 : this.pendingPayments.entrySet()) {
-         ArrayList<Map<String, Object>> var4 = new ArrayList<>();
+      if (!this.pendingPayments.isEmpty()) {
+         ConfigurationSection pendingSection = var1.createSection("_pending-payments");
+         for (Entry<UUID, List<IceCurrencies.PendingPayment>> var19 : this.pendingPayments.entrySet()) {
+            ArrayList<Map<String, Object>> var4 = new ArrayList<>();
 
-         for (IceCurrencies.PendingPayment var6 : var19.getValue()) {
-            LinkedHashMap<String, Object> var7 = new LinkedHashMap<>();
-            var7.put("currency", var6.currency());
-            var7.put("sender", var6.sender());
-            var7.put("amount", var6.amount().toPlainString());
-            var4.add(var7);
+            for (IceCurrencies.PendingPayment var6 : var19.getValue()) {
+               LinkedHashMap<String, Object> var7 = new LinkedHashMap<>();
+               var7.put("currency", var6.currency());
+               var7.put("sender", var6.sender());
+               var7.put("amount", var6.amount().toPlainString());
+               var4.add(var7);
+            }
+
+            pendingSection.set(var19.getKey().toString(), var4);
          }
-
-         var1.set("_pending-payments." + var19.getKey(), var4);
       }
 
-      for (UUID var20 : this.disabledPayRecipients) {
-         var1.set("_pay-disabled." + var20, true);
+      if (!this.disabledPayRecipients.isEmpty()) {
+         ConfigurationSection disabledSection = var1.createSection("_pay-disabled");
+         for (UUID playerId : this.disabledPayRecipients) {
+            disabledSection.set(playerId.toString(), true);
+         }
       }
 
       if (this.auction != null) {
@@ -698,8 +704,11 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
          this.orders.write(var1);
       }
 
-      for (Entry var21 : this.moneyMade.entrySet()) {
-         var1.set("_leaderboard.money-made." + var21.getKey(), ((BigDecimal)var21.getValue()).toPlainString());
+      if (!this.moneyMade.isEmpty()) {
+         ConfigurationSection moneyMadeSection = var1.createSection("_leaderboard.money-made");
+         for (Entry<UUID, BigDecimal> entry : this.moneyMade.entrySet()) {
+            moneyMadeSection.set(entry.getKey().toString(), entry.getValue().toPlainString());
+         }
       }
 
       Files.createDirectories(this.getDataFolder().toPath());

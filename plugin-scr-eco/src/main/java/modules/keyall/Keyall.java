@@ -279,27 +279,47 @@ final class Keyall implements Listener {
 
    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
    public void command(PlayerCommandPreprocessEvent var1) {
-      String[] var2 = var1.getMessage().substring(1).trim().split("\\s+");
-      if (var2.length != 0) {
-         String var3 = var2[0].toLowerCase(Locale.ROOT);
-         int var4 = var3.indexOf(58);
-         if (var4 >= 0) {
-            if (!var3.substring(0, var4).equalsIgnoreCase("sakurazcurrencies")) {
-               return;
-            }
+      String message = var1.getMessage();
+      int start = 1;
+      int length = message.length();
+      while (start < length && message.charAt(start) <= ' ') {
+         start++;
+      }
 
-            var3 = var3.substring(var4 + 1);
+      int commandEnd = start;
+      while (commandEnd < length && message.charAt(commandEnd) > ' ') {
+         commandEnd++;
+      }
+
+      if (commandEnd == start) {
+         return;
+      }
+
+      String command = message.substring(start, commandEnd).toLowerCase(Locale.ROOT);
+      int namespaceSeparator = command.indexOf(':');
+      if (namespaceSeparator >= 0) {
+         if (!command.substring(0, namespaceSeparator).equals("sakurazcurrencies")) {
+            return;
          }
 
-         if (var3.equals("crates")) {
-            var1.setCancelled(true);
-            Player var5 = var1.getPlayer();
-            if (var2.length != 1) {
-               var5.sendMessage(colored(this.plugin.getConfig().getString("keyall.messages.usage", "&cUsage: /crates")));
-            } else {
-               this.beginTeleport(var5);
-            }
-         }
+         command = command.substring(namespaceSeparator + 1);
+      }
+
+      if (!command.equals("crates")) {
+         return;
+      }
+
+      var1.setCancelled(true);
+      Player player = var1.getPlayer();
+      int argumentsStart = commandEnd;
+      while (argumentsStart < length && message.charAt(argumentsStart) <= ' ') {
+         argumentsStart++;
+      }
+
+      if (argumentsStart < length) {
+         player.sendMessage(colored(this.plugin.getConfig().getString("keyall.messages.usage", "&cUsage: /crates")));
+      } else {
+         this.beginTeleport(player);
       }
    }
 

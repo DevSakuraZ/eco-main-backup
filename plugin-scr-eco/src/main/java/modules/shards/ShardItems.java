@@ -876,11 +876,29 @@ final class ShardItems implements Listener {
       this.cleanInventory(var1, var2, false);
    }
 
+   private static boolean needsCleanupScan(ItemStack var0) {
+      if (kind(var0) != null) {
+         return true;
+      }
+
+      if (var0 == null || !var0.hasItemMeta()) {
+         return false;
+      }
+
+      ItemMeta var1 = var0.getItemMeta();
+      return var1 instanceof BundleMeta
+         || var1 instanceof BlockStateMeta var2 && var2.hasBlockState() && var2.getBlockState() instanceof Container;
+   }
+
    private void cleanInventory(Inventory var1, boolean var2, boolean var3) {
       long var4 = System.currentTimeMillis();
 
       for (int var6 = 0; var6 < var1.getSize(); var6++) {
          ItemStack var7 = var1.getItem(var6);
+         if (!needsCleanupScan(var7)) {
+            continue;
+         }
+
          ItemStack var8 = var3 ? resumeRedeemReward(var7, var4) : var7;
          ItemStack var9 = clean(var8, var4, 0, var2);
          if (!Objects.equals(var7, var9)) {
@@ -950,6 +968,10 @@ final class ShardItems implements Listener {
 
       for (int var5 = 0; var5 < var1.getSize(); var5++) {
          ItemStack var6 = var1.getItem(var5);
+         if (!needsCleanupScan(var6)) {
+            continue;
+         }
+
          ItemStack var7 = clean(resumeRedeemReward(var6, var3), var3, 0, var2);
          if (!Objects.equals(var6, var7)) {
             var1.setItem(var5, var7);
