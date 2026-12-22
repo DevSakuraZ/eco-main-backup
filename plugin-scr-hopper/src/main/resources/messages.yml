@@ -1,0 +1,6 @@
+prefix: "&8[&dSakura Hopper Optimize&8] "
+reload-success: "&aSakura Hopper Optimize configuration reloaded."
+info-lines:
+  - "&eSakura Hopper Optimize v{version} | Speed multiplier: {multiplier}x"
+no-permission: "&cYou do not have permission to use that command."
+unknown-subcommand: "&cUnknown subcommand. Use /hoppers reload or /hoppers info."

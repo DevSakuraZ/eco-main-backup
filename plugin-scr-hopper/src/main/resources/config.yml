@@ -1,0 +1,5 @@
+hopper-speed-multiplier: 12.0
+# Pull and transfer up to 12 items per hopper every 3 server ticks.
+hopper-process-interval-ticks: 3
+# Enable debug diagnostics logging
+debug: false

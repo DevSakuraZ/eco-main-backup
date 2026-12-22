@@ -1,0 +1,78 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.donuthoppers</groupId>
+    <artifactId>donut-hoppers-patch</artifactId>
+    <version>2.2.29</version>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <paper.version>1.21.11-R0.1-SNAPSHOT</paper.version>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>${paper.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.donuthoppers</groupId>
+            <artifactId>donut-hoppers-original</artifactId>
+            <version>2.2.3-debug</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../donut-hoppers-2.2.3-debug.jar</systemPath>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>assemble-sakura-hopper-optimize</id>
+                        <phase>package</phase>
+                        <configuration>
+                            <target>
+                                <property name="assembled.jar.dir"
+                                          value="${project.basedir}/../DonutHoppers-Build/${project.version}"/>
+                                <property name="assembled.jar.name"
+                                          value="SakuraHopperOptimize-${project.version}.jar"/>
+                                <property name="assembled.jar.temp"
+                                          value="${project.build.directory}/full-plugin"/>
+                                <mkdir dir="${assembled.jar.dir}"/>
+                                <delete dir="${assembled.jar.temp}"/>
+                                <unzip src="${project.basedir}/../donut-hoppers-2.2.3-debug.jar"
+                                       dest="${assembled.jar.temp}"/>
+                                <copy todir="${assembled.jar.temp}" overwrite="true">
+                                    <fileset dir="${project.build.outputDirectory}"/>
+                                </copy>
+                                <delete file="${assembled.jar.temp}/com/donuthoppers/listeners/ChunkLimitListener.class"/>
+                                <zip destfile="${assembled.jar.dir}/${assembled.jar.name}"
+                                     basedir="${assembled.jar.temp}"/>
+                                <delete dir="${assembled.jar.temp}"/>
+                            </target>
+                        </configuration>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
