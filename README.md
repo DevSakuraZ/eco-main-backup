@@ -1,25 +1,29 @@
 <div align="center">
 
-# SakuraMainEconomy
+# Sakura Server Plugins
 
-### A complete economy ecosystem for modern Paper servers
+### Modular plugins for modern Paper servers
 
 [![Java](https://img.shields.io/badge/Java-25-orange?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
 [![Paper](https://img.shields.io/badge/Paper-1.21.11-blue?style=for-the-badge&logo=minecraft&logoColor=white)](https://papermc.io/)
 [![Maven](https://img.shields.io/badge/Maven-3.9+-red?style=for-the-badge&logo=apachemaven&logoColor=white)](https://maven.apache.org/)
-[![Version](https://img.shields.io/badge/Version-1.0.477-brightgreen?style=for-the-badge)](./plugin-scr-eco/pom.xml)
 
-**One plugin JAR. A modular server economy. Built for performance.**
+**Two focused projects for the Sakura server experience.**
 
 </div>
 
 ---
 
-## What is SakuraMainEconomy?
+## Projects
 
-SakuraMainEconomy is a feature-rich Minecraft server suite for Paper. Its modules cover economy, shops, ranks, teams, homes, orders, auctions, kits, statistics, moderation, and much more while remaining packaged as one plugin JAR.
+| Project | Description | Java |
+|:---|:---|:---:|
+| [SakuraMainEconomy](./plugin-scr-eco/) | Modular economy and server suite: shops, ranks, teams, homes, orders, auctions, kits, moderation, and more. | 25 |
+| [SakuraHopperOptimize](./plugin-scr-hopper/) | DonutHoppers patch project for the Sakura server. | 17 bytecode |
 
-## Highlights
+Each project has its own Maven configuration and build requirements.
+
+### SakuraMainEconomy highlights
 
 | Feature | Description |
 |:---|:---|
@@ -47,6 +51,10 @@ eco-main-backup/
 │   ├── lib/                          # Local build dependencies
 │   ├── scripts/build.ps1             # Maven build script
 │   └── pom.xml                       # Maven build configuration
+├── plugin-scr-hopper/
+│   ├── src/main/java/                # Hopper plugin sources
+│   ├── src/main/resources/           # Plugin descriptor and config
+│   └── pom.xml                       # Maven build configuration
 └── README.md
 ```
 
@@ -54,11 +62,11 @@ eco-main-backup/
 
 ### Requirements
 
-- JDK 25
+- JDK 25 for SakuraMainEconomy; JDK 21+ for the hopper build (which targets Java 17 bytecode)
 - Apache Maven 3.9+
 - Paper 1.21.11 or a compatible server build
 
-### Build
+### Build SakuraMainEconomy
 
 From the repository root:
 
@@ -79,9 +87,24 @@ The generated JAR is written to:
 SakuraMainEco/Builds/1.0.477/SakuraMainEconomy-1.0.477.jar
 ```
 
-## Project structure
+### Build SakuraHopperOptimize
 
-The plugin keeps runtime class names compatible with the existing base plugin JAR while organizing source code by module. Feature resources are stored alongside the Java implementation under `src/main/resources/modules/<feature>/`.
+The hopper project is a Maven project:
+
+```powershell
+Set-Location .\plugin-scr-hopper
+mvn package
+```
+
+Its build expects the original `donut-hoppers-2.2.3-debug.jar` at the repository root. That dependency is not included; provide it locally before building. The resulting plugin JAR is written to:
+
+```text
+DonutHoppers-Build/2.2.29/SakuraHopperOptimize-2.2.29.jar
+```
+
+## SakuraMainEconomy structure
+
+The economy plugin keeps runtime class names compatible with its existing base plugin JAR while organizing source code by module. Feature resources are stored alongside the Java implementation under `src/main/resources/modules/<feature>/`.
 
 ## Configuration
 
@@ -107,14 +130,15 @@ The URL is read from GitHub Actions secrets and is not stored in the repository.
 
 ## Documentation
 
-- [Plugin README](./plugin-scr-eco/README.md)
-- [Maven configuration](./plugin-scr-eco/pom.xml)
-- [PowerShell build script](./plugin-scr-eco/scripts/build.ps1)
+- [SakuraMainEconomy README](./plugin-scr-eco/README.md)
+- [SakuraMainEconomy Maven configuration](./plugin-scr-eco/pom.xml)
+- [SakuraMainEconomy build script](./plugin-scr-eco/scripts/build.ps1)
+- [SakuraHopperOptimize Maven configuration](./plugin-scr-hopper/pom.xml)
 
 ---
 
 <div align="center">
 
-**SakuraMainEconomy** - built for the Sakura server experience.
+**Sakura Server Plugins** - built for the Sakura server experience.
 
 </div>
