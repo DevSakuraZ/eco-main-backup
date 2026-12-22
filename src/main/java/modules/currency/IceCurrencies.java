@@ -95,6 +95,7 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
    private final Map<UUID, BigDecimal> moneyMade = new HashMap<>();
    private PacketListenerAbstract spawnerMessageListener;
    private volatile boolean vaultMoneyReady;
+   private volatile boolean shuttingDown;
 
    public IceCurrencies(SakuraZSuite var1) {
       super(var1, "SakuraZCurrencies");
@@ -131,6 +132,7 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
    public void onEnable() {
       this.saveDefaultConfig();
       CompactAmount.configure(this.getConfig());
+      this.shuttingDown = false;
       this.searchSignGui = new SearchSignGui(this);
       this.searchSignGui.start();
       MediaRank var1 = new MediaRank(this);
@@ -288,8 +290,10 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
       }
 
       this.vaultMoneyReady = true;
+      long balanceFlushTicks = this.getConfig().getLong("persistence.balance-flush-ticks", 20L);
+      balanceFlushTicks = Math.max(1L, Math.min(balanceFlushTicks, 1200L));
       this.currencyFlushTask = this.getServer().getScheduler().runTaskTimerAsynchronously(
-         this.suite, () -> this.flushCurrencyBalances(), 20L, 20L
+         this.suite, () -> this.flushCurrencyBalances(), balanceFlushTicks, balanceFlushTicks
       );
       this.getLogger().info("Money and Shard ready. Data: " + this.data);
    }
@@ -2069,6 +2073,7 @@ public final class IceCurrencies extends SakuraZSuiteModule implements Listener 
 
    @Override
    public void onDisable() {
+      this.shuttingDown = true;
       this.vaultMoneyReady = false;
       if (this.currencyFlushTask != null) {
          this.currencyFlushTask.cancel();

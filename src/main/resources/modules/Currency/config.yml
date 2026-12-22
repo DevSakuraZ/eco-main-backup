@@ -11,6 +11,10 @@ currency-labels:
   shards: Shards
   candy: Candy
   unavailable: Unavailable
+persistence:
+  # Number of server ticks between batched SQLite balance writes.
+  # 20 ticks = 1 second. Allowed range: 1-1200 ticks.
+  balance-flush-ticks: 20
 payment-confirmation:
   gui-title: '&8Confirm Payment'
   size-gui: 27
