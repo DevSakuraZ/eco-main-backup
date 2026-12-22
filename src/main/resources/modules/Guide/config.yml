@@ -1,0 +1,75 @@
+guide:
+  menu:
+    title: Server Info
+    size: 27
+    items:
+      server:
+        slot: 10
+        material: LANTERN
+        name: '&#00BFFF&lExampleSMP'
+        lore:
+        - '&7Build a base, fight players,'
+        - '&7and become the richest.'
+        - ''
+        - '&bPVP: &cEnabled'
+        - '&bDifficulty: &cHard'
+        - '&bKeepInventory: &cFalse'
+      economy:
+        slot: 11
+        material: GOLD_INGOT
+        name: '&#00BFFF&lEconomy'
+        lore:
+        - '&7You can earn server money by selling items in game.'
+        - '&7This allows you to buy better things like armor and pvp gear.'
+        - ''
+        - '&bCommands: &f/sell and /auction'
+      rules:
+        slot: 12
+        material: KNOWLEDGE_BOOK
+        name: '&#00BFFF&lRules'
+        action: rules
+        lore:
+        - '&7To keep the community safe, everyone must'
+        - '&7follow the rules or be subject to punishment.'
+        - ''
+        - '&bCommand: &f/rules'
+      leaderboards:
+        slot: 13
+        material: CLOCK
+        name: '&#00BFFF&lLeaderboards'
+        lore:
+        - '&7Look at the top players and'
+        - '&7compete for the top spots.'
+        - ''
+        - '&bCommand: &f/leaderboards'
+      afk-shards:
+        slot: 14
+        material: AMETHYST_SHARD
+        name: '&#00BFFF&lAFK Shards'
+        lore:
+        - '&7You can earn shards by sitting idle, then'
+        - '&7buy things like spawners, keys, and more.'
+        - ''
+        - '&bCommand: &f/afk'
+      settings:
+        slot: 15
+        material: GRAY_DYE
+        name: '&#00BFFF&lSettings'
+        lore:
+        - '&7You can change certain settings'
+        - '&7based on your preferences.'
+        - ''
+        - '&bCommand: &f/settings'
+      random-teleport:
+        slot: 16
+        material: OAK_SAPLING
+        name: '&#00BFFF&lRandom Teleport'
+        lore:
+        - '&7Use the random teleport to'
+        - '&7get far away from spawn.'
+        - ''
+        - '&bOverworld: &f175k x 175k'
+        - '&bNether: &f7.5k x 7.5k'
+        - '&bEnd: &f225k x 225k'
+        - ''
+        - '&bCommand: &f/rtp'

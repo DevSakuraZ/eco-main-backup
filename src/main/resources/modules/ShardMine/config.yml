@@ -1,0 +1,12 @@
+shardmine:
+  enabled: true
+  reset-interval-seconds: 120
+  reset-blocks-per-tick: 2000
+  rewards:
+    money:
+      amount: 500
+      chance-percent: 70
+    shard:
+      min: 1
+      max: 5
+      chance-percent: 20

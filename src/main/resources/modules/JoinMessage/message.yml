@@ -1,0 +1,26 @@
+messages:
+  join: '+ %player%'
+  leave: '- %player%'
+  # A <role>-join entry uses the <role>join permission, e.g. dev-join requires devjoin.
+  # When multiple role permissions match, only the first matching message is sent.
+  owner-join: |-
+    ■■■■■■■■■■■■■■■■■■■■■■■■■■■
+                Owner %player%
+             Owner %player% is now online
+    ■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  manager-join: |-
+    &#FFFFFF
+    &#777777&l⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻
+          &#FD2D2D&l⚡ MANAGER &f%player% &#FD2D2D&l&l⚡
+       &fManager %player% is now online
+    &#777777&l⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻⁻
+    &#FFFFFF
+  dev-join: |-
+    &bDeveloper %player% is now online.
+sounds:
+  # Sound IDs apply only to the matching permission join message. Use '' to disable one.
+  owner-join: block.beacon.activate
+  manager-join: block.beacon.activate
+  dev-join: entity.player.levelup
+first-join:
+  message: '&#55AAFF[Ice&#55FFFFEconomy&#55AAFF] &#55FFFF{player}&#AAAAAA joined for the first time (&#FFFF00#{count}{ordinal} player)'

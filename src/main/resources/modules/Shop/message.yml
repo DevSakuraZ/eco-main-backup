@@ -1,0 +1,12 @@
+messages:
+  usage: '&cUsage: /{command}'
+  shardshop-unavailable: '&cThe Shard shop is not configured.'
+  no-permission: '&cYou do not have permission to do this.'
+  player-only: Only players can open the shop.
+  category-locked: '&cThe {category} shop is currently locked.'
+  category-permission-required: '&cYou need {permission} to access the {category} shop.'
+  insufficient-funds: '&cYou do not have enough {currency}.'
+  inventory-full: '&cYou do not have enough inventory space.'
+  purchase-failed: '&cPurchase failed. Your balance has not changed.'
+  purchase-recovery-failed: '&cPurchase recovery failed. Please contact an administrator.'
+  purchase-success: ''

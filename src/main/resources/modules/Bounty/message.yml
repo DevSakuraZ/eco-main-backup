@@ -1,0 +1,17 @@
+prefix: "Bounty &#888888\u00BB"
+messages:
+  player-only: '{prefix} &cOnly players can open the menu or add a bounty.'
+  usage: '{prefix} &e/bounty | /bounty <player> | /bounty add <player> <amount>'
+  player-not-found: '{prefix} &cThat player has not joined before.'
+  self-bounty: '{prefix} &cYou cannot place a bounty on yourself.'
+  invalid-amount: '{prefix} &cEnter a valid Money amount with at most two decimals.'
+  insufficient-funds: '{prefix} &cYou do not have enough Money.'
+  transaction-failed: '{prefix} &cCould not update your Money balance; no bounty was added.'
+  add-failed: '{prefix} &cCould not save the bounty. Your Money was returned.'
+  refund-failed: '{prefix} &cCould not save the bounty or return your Money. Contact an administrator.'
+  add-confirm: '{prefix} &aYou added ${amount} to {target}''s bounty. Total: ${total}.'
+  announcement: '{prefix} &e{target} &fnow has a bounty of &a${total}&f!'
+  no-bounty: '{prefix} &e{target} &chas no active bounty.'
+  check: '{prefix} &e{target}&f''s bounty is &a${amount}&f.'
+  claimed: '{prefix} &e{killer} &cdefeated &e{target} &cand received &a${amount}&c!'
+  payout-failed: '{prefix} &cBounty payout failed. Administrators have been notified.'

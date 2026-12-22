@@ -1,0 +1,75 @@
+multipliers:
+  COW: 1.0
+  SPIDER: 1.0
+  ZOMBIFIED_PIGLIN: 1.0
+  SKELETON: 1.0
+  BLAZE: 1.0
+  CREEPER: 1.0
+  IRON_GOLEM: 1.0
+isolated_bonus: 0.0
+item_name: '&#FF0DF3{type} Spawner'
+settings:
+  require_silk_touch: true
+  natural_spawners_virtual: false
+  # When enabled, only the owner or an admin can open/manage spawner storage.
+  require_owner_to_use: false
+  # When enabled, only the owner or an admin can mine a spawner.
+  require_owner_to_break: false
+  disable-vanilla-spawning: true
+  auto_save_interval: 6000
+  production_interval: 600
+  isolation_radius: 5
+  max_stack: 1000000000
+  max_storage_per_item: 1000000000000
+drop-yields:
+  COW:
+    BEEF: 1.5
+    LEATHER: 0.75
+  SPIDER:
+    STRING: 1.0
+    SPIDER_EYE: 0.1
+  ZOMBIFIED_PIGLIN:
+    GOLD_NUGGET: 1.0
+    ROTTEN_FLESH: 0.1
+  SKELETON:
+    ARROW: 1.0
+    BONE: 1.0
+  BLAZE:
+    BLAZE_ROD: 0.5
+  CREEPER:
+    GUNPOWDER: 1.0
+  IRON_GOLEM:
+    IRON_INGOT: 4.0
+    POPPY: 1.0
+gui:
+  storage:
+    title: '&8Spawner Storage {stack}'
+    size: 54
+    previous_slot: 45
+    previous_material: ARROW
+    booster_slot: 49
+    booster_material: CHEST
+    booster_name: '&#AA55FFSpawner Booster'
+    booster_lore:
+    - '&7Place a Nether Star booster here'
+    - '&d20x Cooldown and Drop Rate'
+    booster_slot: 49
+    booster_material: CHEST
+    booster_name: '&#AA55FFSpawner Booster'
+    booster_lore:
+    - '&7Place a Nether Star booster here'
+    - '&d20x Cooldown and Drop Rate'
+    filter_slot: 50
+    filter_material: HOPPER
+    filter_lore:
+      none:
+        selected: '&eAll'
+        other: '&7All'
+      selected: '&e{item}'
+      other: '&7{item}'
+    sell_slot: 51
+    sell_material: EMERALD
+    drop_all_slot: 52
+    drop_all_material: DISPENSER
+    next_slot: 53
+    next_material: ARROW

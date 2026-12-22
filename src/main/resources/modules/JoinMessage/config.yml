@@ -1,0 +1,6 @@
+enabled: true
+sound: block.beacon.activate
+join-leave:
+  enabled: true
+first-join:
+  enabled: true

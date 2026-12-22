@@ -1,0 +1,67 @@
+gui:
+  title: '&8Item Prices (Page: {page}/{pages})'
+  size-gui: 54
+  price-editor:
+    dialog-title: '&8Edit Worth: {item}'
+    input-label: '&7Price per item'
+    input-width: 200
+    input-max-length: 40
+    save-button: '&aSave'
+    cancel-button: '&cCancel'
+    sign-too-long-message: '&cPrice input is too long.'
+    sign-lines:
+    - '&8Edit Worth'
+    - '&f{query}'
+    - '&7Enter a new price'
+    - '&8'
+  item:
+    name: '&f{item}'
+    price-lore: 'Worth: &a${price}'
+  option-lore:
+    selected: '&a• {option}'
+    other: '&f• {option}'
+  options:
+    highest-price: Highest Price
+    lowest-price: Lowest Price
+    name-a-z: Name A-Z
+    name-z-a: Name Z-A
+    all: All
+    blocks: Blocks
+    tools: Tools
+    food: Food
+    combat: Combat
+    potions: Potions
+    books: Books
+    ingredients: Ingredients
+    utilities: Utilities
+  controls:
+    previous:
+      slot: -9
+      material: ARROW
+      name: '&ePrevious Page'
+      disabled-material: GRAY_DYE
+      disabled-name: '&7Previous Page'
+      lore:
+      - '&7Go to the previous page.'
+    sort:
+      slot: -7
+      material: HOPPER
+      name: '&bSort'
+    refresh:
+      slot: -5
+      material: CLOCK
+      name: '&aRefresh'
+      lore:
+      - '&7Click to reload item prices.'
+    filter:
+      slot: -3
+      material: HOPPER
+      name: '&bFilter'
+    next:
+      slot: -1
+      material: ARROW
+      name: '&eNext Page'
+      disabled-material: GRAY_DYE
+      disabled-name: '&7Next Page'
+      lore:
+      - '&7Go to the next page.'

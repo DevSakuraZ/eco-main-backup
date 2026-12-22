@@ -1,0 +1,110 @@
+countdown-seconds: 5
+cooldown-seconds: 60
+search:
+  max-attempts: 80
+  timeout-seconds: 30
+pvp:
+  destination:
+    world: pvp
+    use-world-spawn: true
+    x: 0.5
+    y: 64.0
+    z: 0.5
+    yaw: 0.0
+    pitch: 0.0
+  protection:
+    seconds: 3
+  death:
+    sound:
+      enabled: true
+      sound: minecraft:entity.wither.spawn
+      volume: 1.0
+      pitch: 1.0
+  countdown:
+    seconds: 5
+    sound:
+      enabled: true
+      sound: item.flintandsteel.use
+      volume: 1.0
+      pitch: 1.0
+  arrival:
+    sound:
+      enabled: true
+      sound: minecraft:entity.wither.shoot
+      volume: 1.0
+      pitch: 1.0
+    title: '&#FF0000PVP ZONE'
+    subtitle: ''
+    fade-in-ticks: 0
+    stay-ticks: 60
+    fade-out-ticks: 10
+death-message:
+  enabled: true
+  format: '{message}'
+rtp-zone:
+  enabled: false
+  interval-seconds: 30
+  destination: overworld
+  title: '&#FF0000ʀᴛᴘ ᴢᴏɴᴇ'
+  subtitle: Teleporting in &#FF0000%rtp_zone_time%s
+  sounds:
+    enter:
+      enabled: true
+      sound: block.beacon.activate
+      volume: 1.0
+      pitch: 1.0
+    exit:
+      enabled: true
+      sound: block.beacon.deactivate
+      volume: 1.0
+      pitch: 1.0
+    teleport:
+      enabled: true
+      sound: entity.generic.explode
+      volume: 1.0
+      pitch: 1.0
+menu:
+  title: Random Teleport
+  item-lore:
+  - '&eClick to teleport'
+destinations:
+  overworld:
+    world: world
+    name: '&aOverworld'
+    icon: GRASS_BLOCK
+    slot: 11
+    size-x: 1250
+    size-z: 1250
+    center-x: 0
+    center-z: 0
+  nether:
+    world: world_nether
+    name: '&cNether'
+    icon: NETHERRACK
+    slot: 13
+    size-x: 156
+    size-z: 156
+    center-x: 0
+    center-z: 0
+    nether-min-y: 32
+    nether-max-y: 110
+  end:
+    world: world_the_end
+    name: '&eThe End'
+    icon: END_STONE
+    slot: 15
+    size-x: 2500
+    size-z: 2500
+    center-x: 0
+    center-z: 0
+sounds:
+  teleport-success:
+    enabled: true
+    sound: entity.enderman.teleport
+    volume: 1.0
+    pitch: 1.0
+  countdown:
+    enabled: true
+    sound: block.note_block.hat
+    volume: 1.0
+    pitch: 1.0

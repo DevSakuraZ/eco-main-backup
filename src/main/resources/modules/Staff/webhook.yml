@@ -1,0 +1,50 @@
+# Discord-compatible webhook settings. Set enabled to true and provide the webhook API URL.
+# Messages accept %player%, %target%, %uuid%, %ip%, %reason%, %duration%, %expires%,
+# %actor%, %ban_id%, and %type% where applicable.
+# Set color to -1 for Discord's default embed color, or use a decimal RGB value from 0 to 16777215.
+enabled: false
+api: ''
+username: SakuraZBan
+avatar-url: ''
+timeout-seconds: 5
+events:
+  banned:
+    enabled: true
+    title: Banned
+    color: -1
+    description: "%player% has been banned!\n\u2022 Banned by: %actor%\n\u2022 Duration: %duration%\n\u2022 Reason: %reason% (%ban_id%)"
+  ip-banned:
+    enabled: true
+    title: IP-Banned
+    color: -1
+    description: "%player% has been IP-banned!\n\u2022 Banned by: %actor%\n\u2022 Duration: %duration%\n\u2022 Reason: %reason% (%ban_id%)"
+  kick:
+    enabled: true
+    title: Kicked
+    color: -1
+    description: "%player% has been kicked!\n\u2022 Kicked by: %actor%\n\u2022 Reason: %reason%"
+  mute:
+    enabled: true
+    title: Muted
+    color: -1
+    description: "%player% has been muted!\n\u2022 Muted by: %actor%\n\u2022 Duration: %duration%\n\u2022 Reason: %reason%"
+  unban:
+    enabled: true
+    title: Unbanned
+    color: -1
+    description: "%target% has been unbanned!\n\u2022 Unbanned by: %actor%\n\u2022 Reason: %reason%"
+  unmute:
+    enabled: true
+    title: Unmuted
+    color: -1
+    description: "%target% has been unmuted!\n\u2022 Unmuted by: %actor%\n\u2022 Reason: %reason%"
+  stp:
+    enabled: true
+    title: Staff Teleport
+    color: -1
+    description: "%actor% teleported to %target%."
+  stp-bring:
+    enabled: true
+    title: Staff Teleport
+    color: -1
+    description: "%actor% brought %target% to themselves."

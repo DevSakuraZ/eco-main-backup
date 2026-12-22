@@ -1,0 +1,6 @@
+messages:
+  authentication-world-unavailable: '&cCould not place you in the authentication area. Please reconnect later.'
+  zone-selection-missing: '&cSelect both WorldEdit positions in your current world first.'
+  zone-selection-error: '&cCould not read the WorldEdit selection. Check the server console.'
+  usage-set-zone: 'Usage: /setafkzone pos1 pos2 [name] or /setafkzone <x1,y1,z1> <x2,y2,z2> [name]'
+  usage-remove-zone: 'Usage: /removeafkzone pos1 pos2, /removeafkzone <x1,y1,z1> <x2,y2,z2>, or /removeafkzone <name>'

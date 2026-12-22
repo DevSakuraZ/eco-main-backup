@@ -1,0 +1,292 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>net.sakuraz</groupId>
+  <artifactId>sakura-main-economy</artifactId>
+  <version>1.0.494</version>
+  <packaging>jar</packaging>
+
+  <properties>
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <repositories>
+    <repository>
+      <id>papermc</id>
+      <url>https://repo.papermc.io/repository/maven-public/</url>
+    </repository>
+    <repository>
+      <id>enginehub</id>
+      <url>https://maven.enginehub.org/repo/</url>
+    </repository>
+    <repository>
+      <id>codemc</id>
+      <url>https://repo.codemc.io/repository/maven-releases/</url>
+    </repository>
+    <repository>
+      <id>placeholderapi</id>
+      <url>https://repo.extendedclip.com/content/repositories/placeholderapi/</url>
+    </repository>
+    <repository>
+      <id>essentialsx</id>
+      <url>https://repo.essentialsx.net/releases/</url>
+    </repository>
+    <repository>
+      <id>jitpack</id>
+      <url>https://jitpack.io</url>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.papermc.paper</groupId>
+      <artifactId>paper-api</artifactId>
+      <version>1.21.11-R0.1-SNAPSHOT</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.sk89q.worldedit</groupId>
+      <artifactId>worldedit-bukkit</artifactId>
+      <version>7.4.6</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.sk89q.worldguard</groupId>
+      <artifactId>worldguard-bukkit</artifactId>
+      <version>7.0.22</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.github.retrooper</groupId>
+      <artifactId>packetevents-spigot</artifactId>
+      <version>2.15.1</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>me.clip</groupId>
+      <artifactId>placeholderapi</artifactId>
+      <version>2.12.3</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>net.essentialsx</groupId>
+      <artifactId>EssentialsX</artifactId>
+      <version>2.21.2</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.github.MilkBowl</groupId>
+      <artifactId>VaultAPI</artifactId>
+      <version>1.7.1</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>net.sakuraz</groupId>
+      <artifactId>sakura-main-economy-base</artifactId>
+      <version>1.0.285</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/lib/SakuraMainEconomy-1.0.285.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>me.neznamy</groupId>
+      <artifactId>tab-api</artifactId>
+      <version>6.2.1</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/lib/TAB.v6.2.1.jar</systemPath>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <directory>${project.basedir}/../Builds/${project.version}</directory>
+    <finalName>SakuraMainEconomy-${project.version}</finalName>
+    <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
+    <resources>
+      <resource>
+        <directory>${project.basedir}/src/main/resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>plugin.yml</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>${project.basedir}/src/main/resources</directory>
+        <includes>
+          <include>modules/**</include>
+        </includes>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.14.1</version>
+        <configuration>
+          <release>25</release>
+          <compilerArgs>
+            <arg>-sourcepath</arg>
+            <arg>${project.build.directory}</arg>
+          </compilerArgs>
+          <includes>
+            <include>**/IceShop.java</include>
+            <include>**/SecretShopStock.java</include>
+            <include>**/IceCurrencies.java</include>
+            <include>**/MediaRank.java</include>
+            <include>**/SakuraZRanks.java</include>
+            <include>**/RankExpansion.java</include>
+            <include>**/SakuraZManager.java</include>
+            <include>**/CompactAmount.java</include>
+            <include>**/CandyAmountFormat.java</include>
+            <include>**/CandyStore.java</include>
+            <include>**/AdminBalanceTransaction.java</include>
+            <include>**/PaymentTransfer.java</include>
+            <include>**/SaleTransaction.java</include>
+            <include>**/Leaderboards.java</include>
+            <include>**/SakuraZRTPQueue.java</include>
+            <include>**/IceOrders.java</include>
+            <include>**/OrderBook.java</include>
+            <include>**/OrderDialogs.java</include>
+            <include>**/DialogClientSupport.java</include>
+            <include>**/DialogInventoryFallback.java</include>
+            <include>**/BlockBreakable.java</include>
+            <include>**/Conflips.java</include>
+            <include>**/ShardMine.java</include>
+            <include>**/IceHomes.java</include>
+            <include>**/PlaytimeShards.java</include>
+            <include>**/JoinMessage.java</include>
+            <include>**/NightVision.java</include>
+            <include>**/SakuraZVanish.java</include>
+            <include>**/ChatMentions.java</include>
+            <include>**/StatsValueFormat.java</include>
+            <include>**/ShopLayout.java</include>
+            <include>**/SuiteModuleConfig.java</include>
+            <include>**/PlayerDataStore.java</include>
+            <include>**/SakuraZSuiteModule.java</include>
+            <include>**/SakuraZRedeem.java</include>
+            <include>**/ShardItems.java</include>
+            <include>**/IceCombat.java</include>
+            <include>**/IceBounty.java</include>
+            <include>**/SakuraZBan.java</include>
+            <include>**/BanWebhook.java</include>
+            <include>**/SakuraZWorldRules.java</include>
+            <include>**/SakuraZSuite.java</include>
+            <include>**/IceRTP.java</include>
+          </includes>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <version>3.1.0</version>
+        <executions>
+          <execution>
+            <id>patch-original-plugin-jar</id>
+            <phase>package</phase>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <target>
+                <copy
+                  file="${project.basedir}/lib/SakuraMainEconomy-1.0.285.jar"
+                  tofile="${project.build.directory}/${project.build.finalName}.jar"
+                  overwrite="true"
+                />
+                <zip destfile="${project.build.directory}/${project.build.finalName}.jar" update="true">
+                  <fileset dir="${project.build.outputDirectory}">
+                    <include name="IceShop*.class"/>
+                    <include name="SecretShopStock*.class"/>
+                    <include name="IceCurrencies*.class"/>
+                    <include name="MediaRank*.class"/>
+                    <include name="SakuraZRanks*.class"/>
+                    <include name="RankExpansion*.class"/>
+                    <include name="SakuraZManager*.class"/>
+                    <include name="CompactAmount*.class"/>
+                    <include name="CandyAmountFormat*.class"/>
+                    <include name="CandyStore*.class"/>
+                    <include name="AdminBalanceTransaction*.class"/>
+                    <include name="PaymentTransfer*.class"/>
+                    <include name="SaleTransaction*.class"/>
+                    <include name="Leaderboards*.class"/>
+                    <include name="SakuraZRTPQueue*.class"/>
+                    <include name="IceOrders*.class"/>
+                    <include name="OrderBook*.class"/>
+                    <include name="OrderDialogs*.class"/>
+                    <include name="DialogClientSupport*.class"/>
+                    <include name="DialogInventoryFallback*.class"/>
+                    <include name="BlockBreakable*.class"/>
+                    <include name="Conflips*.class"/>
+                    <include name="ShardMine*.class"/>
+                    <include name="IceHomes*.class"/>
+                    <include name="PlaytimeShards*.class"/>
+                    <include name="JoinMessage*.class"/>
+                    <include name="NightVision*.class"/>
+                    <include name="SakuraZVanish*.class"/>
+                    <include name="VanishWebhook*.class"/>
+                    <include name="ChatMentions*.class"/>
+                    <include name="StatsValueFormat*.class"/>
+                    <include name="ShopLayout.class"/>
+                    <include name="SuiteModuleConfig*.class"/>
+                    <include name="PlayerDataStore*.class"/>
+                    <include name="SakuraZSuiteModule.class"/>
+                    <include name="SakuraZRedeem*.class"/>
+                    <include name="ShardItems*.class"/>
+                    <include name="IceCombat*.class"/>
+                    <include name="IceBounty*.class"/>
+                    <include name="SakuraZBan*.class"/>
+                    <include name="BanWebhook*.class"/>
+                    <include name="SakuraZWorldRules*.class"/>
+                    <include name="SakuraZSuite*.class"/>
+                    <include name="IceRTP*.class"/>
+                    <include name="plugin.yml"/>
+                    <include name="modules/Homes/config.yml"/>
+                    <include name="modules/PlaytimeShards/config.yml"/>
+                    <include name="modules/PlaytimeShards/message.yml"/>
+                    <include name="modules/JoinMessage/config.yml"/>
+                    <include name="modules/JoinMessage/message.yml"/>
+                    <include name="modules/Shop/config.yml"/>
+                    <include name="modules/SecretShop/config.yml"/>
+                    <include name="modules/SecretShop/message.yml"/>
+                    <include name="modules/Redeem/config.yml"/>
+                    <include name="modules/Redeem/message.yml"/>
+                    <include name="modules/Manager/config.yml"/>
+                    <include name="modules/Manager/message.yml"/>
+                    <include name="modules/Order/config.yml"/>
+                    <include name="modules/Leaderboard/config.yml"/>
+                    <include name="modules/Media/config.yml"/>
+                    <include name="modules/Media/message.yml"/>
+                    <include name="modules/Ranks/config.yml"/>
+                    <include name="modules/RTP/message.yml"/>
+                    <include name="modules/RTPQ/config.yml"/>
+                    <include name="modules/Spawner/config.yml"/>
+                    <include name="modules/Spawner/message.yml"/>
+                    <include name="modules/ShardItems/config.yml"/>
+                    <include name="modules/Currency/message.yml"/>
+                    <include name="modules/ShardMine/message.yml"/>
+                    <include name="modules/Coinflip/config.yml"/>
+                    <include name="modules/Coinflip/message.yml"/>
+                    <include name="modules/Combat/config.yml"/>
+                    <include name="modules/BlockBreakable/config.yml"/>
+                    <include name="modules/BlockBreakable/message.yml"/>
+                    <include name="modules/Bounty/config.yml"/>
+                    <include name="modules/Bounty/message.yml"/>
+                    <include name="modules/Staff/config.yml"/>
+                    <include name="modules/Staff/message.yml"/>
+                    <include name="modules/Staff/webhook.yml"/>
+                    <include name="modules/Staff/vanish-webhook.yml"/>
+                    <include name="modules/SakuraZBan/warn-list.yml"/>
+                    <include name="modules/WorldRules/config.yml"/>
+                    <include name="modules/WorldRules/message.yml"/>
+                  </fileset>
+                </zip>
+              </target>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
+

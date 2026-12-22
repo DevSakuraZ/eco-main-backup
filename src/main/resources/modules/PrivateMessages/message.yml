@@ -1,0 +1,4 @@
+messages:
+  # Applied to the message body for both players; Essentials keeps the sender/recipient wrapper.
+  # Supported placeholders: {sender}, {recipient}, {message}
+  body-format: '&#FFFFFF{message}'

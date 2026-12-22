@@ -1,0 +1,5 @@
+messages:
+  usage: '&cUsage: /nightvision'
+  player-only: '&cOnly players can use this command.'
+  enabled: '&aNight vision enabled.'
+  disabled: '&cNight vision disabled.'

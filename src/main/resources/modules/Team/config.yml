@@ -1,0 +1,452 @@
+team:
+  max-members: 45
+  max-name-length: 12
+  invite-timeout-seconds: 60
+  chat-format: '&#55FFFF[TEAM] %player_name%: &#FFFFFF{message}'
+placeholders:
+  no-team: N/A
+gui:
+  search:
+    all-query: All
+  sort-labels:
+    join-date: Join Date
+    permissions: Permissions
+    money: Money
+    selected: '&a• {label}'
+    unselected: '&f• {label}'
+    money-unavailable: '&8• {label}'
+    alphabetically: Alphabetically
+    online-members: Online Members
+  search-dialog:
+    title: '&8Search teammates'
+    input: '&7Player name'
+    search: '&aSearch'
+    cancel: '&cCancel'
+    too-long: '&cSearch query must be 32 characters or fewer.'
+  search-sign:
+    lines:
+    - '&bSearch Team'
+    - '{search/query}'
+    - ''
+    - ''
+  fill:
+    material: GRAY_STAINED_GLASS_PANE
+    name: ' '
+    lore: ''
+  team:
+    size: 54
+    title: ᴛᴇᴀᴍ
+    member-slots:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+    controls:
+      search: 45
+      sort: 46
+      chat: 47
+      home: 50
+      pvp: 53
+  players:
+    size: 54
+    slots:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+    controls:
+      previous: 45
+      back: 49
+      next: 53
+    empty-invite-slot: 22
+    empty-kick-slot: 22
+    invite-title: '&8Invite to &a{team}'
+    kick-title: '&8Kick a team member'
+  permissions:
+    size: 27
+    title: '{player} permission'
+    kick-title: Kick {player}
+    target-slot: 4
+    controls:
+      manage-members: 10
+      edit-home: 11
+      visit-home: 12
+      manage-pvp: 13
+      team-chat: 14
+      kick: 16
+      back: 22
+  member-status:
+    online: '&a⏺ '
+    offline: '&7⏺ '
+  member-actions:
+    leader: '&7Click to manage permissions'
+    manager: '&7Click to kick this member'
+    protected: '&8You cannot kick the leader or a teammate with Manage Teammates'
+    denied: '&8You do not have permission to manage teammates'
+  pvp-status:
+    'on': '&aᴏɴ'
+    'off': '&cᴏꜰꜰ'
+  items:
+    previous:
+      material: ARROW
+      name: '&bPrevious page'
+      lore: '&7Click to view the previous page'
+    previous-disabled:
+      material: GRAY_STAINED_GLASS_PANE
+      name: '&7Previous page'
+      lore: '&8This is the first page'
+    next:
+      material: ARROW
+      name: '&bNext page'
+      lore: '&7Click to view the next page'
+    member:
+      material: PLAYER_HEAD
+      name: '{status}&a{player}'
+      lore: '{action}'
+    leader:
+      material: PLAYER_HEAD
+      name: '{status}&6{player} &e(Leader)'
+      lore: '&7Leader of {team}'
+    next-disabled:
+      material: GRAY_STAINED_GLASS_PANE
+      name: '&7Next page'
+      lore: '&8This is the last page'
+    chat-enabled:
+      material: FEATHER
+      name: '&#55FFFFᴛᴇᴀᴍ ᴄʜᴀᴛ'
+      lore: '&7Click to disable team chat'
+    chat-disabled:
+      material: FEATHER
+      name: '&#55FFFFᴛᴇᴀᴍ ᴄʜᴀᴛ'
+      lore: '&7Click to enable team chat'
+    chat-locked:
+      material: BARRIER
+      name: '&cᴛᴇᴀᴍ ᴄʜᴀᴛ'
+      lore: '&8You do not have permission to use team chat'
+    home:
+      material: WHITE_BANNER
+      name: '&#55FFFFᴛᴇᴀᴍ ʜᴏᴍᴇ'
+      lore: '&7Click to teleport to the shared home'
+    home-unset:
+      material: WHITE_BANNER
+      name: '&#55FFFFᴛᴇᴀᴍ ʜᴏᴍᴇ'
+      lore: '&8No team home has been set'
+    home-locked:
+      material: BARRIER
+      name: '&cᴛᴇᴀᴍ ʜᴏᴍᴇ'
+      lore: '&8You do not have permission to visit the team home'
+    invite:
+      material: GRAY_STAINED_GLASS_PANE
+      name: '&#55FFFFɪɴᴠɪᴛᴇ'
+      lore: '&7Click to invite a new player'
+    search:
+      material: OAK_SIGN
+      name: '&#55FFFFꜱᴇᴀʀᴄʜ'
+      lore: '&7Click to search team members
+
+        &8Current: {query}'
+    sort:
+      material: HOPPER
+      name: '&#55FFFFꜱᴏʀᴛ'
+      lore: '{join-date}
+
+        {permissions}
+
+        {money}
+
+        {alphabetically}
+
+        {online-members}'
+    pvp-on:
+      material: DIAMOND_SWORD
+      name: '&#55FFFFᴘᴠᴘ {status}'
+      lore: '&7Click to disable team PvP'
+    pvp-off:
+      material: DIAMOND_SWORD
+      name: '&#55FFFFᴘᴠᴘ {status}'
+      lore: '&7Click to enable team PvP'
+    pvp-locked:
+      material: DIAMOND_SWORD
+      name: '&#55FFFFᴘᴠᴘ {status}'
+      lore: '&8You cannot change team PvP'
+    permission-manage-members-on:
+      material: WHITE_BANNER
+      name: '&#55FFFFᴍᴀɴᴀɢᴇ ᴛᴇᴀᴍᴍᴀᴛᴇꜱ'
+      lore: '&7Invite and kick teammates
+
+        &7Currently: &aᴏɴ'
+    permission-manage-members-off:
+      material: WHITE_BANNER
+      name: '&#55FFFFᴍᴀɴᴀɢᴇ ᴛᴇᴀᴍᴍᴀᴛᴇꜱ'
+      lore: '&7Invite and kick teammates
+
+        &7Currently: &cᴏꜰꜰ'
+    permission-edit-home-on:
+      material: WHITE_BANNER
+      name: '&#55FFFFᴇᴅɪᴛ ʜᴏᴍᴇ'
+      lore: '&7Set and remove the team home
+
+        &7Currently: &aᴏɴ'
+    permission-edit-home-off:
+      material: WHITE_BANNER
+      name: '&#55FFFFᴇᴅɪᴛ ʜᴏᴍᴇ'
+      lore: '&7Set and remove the team home
+
+        &7Currently: &cᴏꜰꜰ'
+    permission-visit-home-on:
+      material: ENDER_EYE
+      name: '&#55FFFFᴠɪꜱɪᴛ ᴛᴇᴀᴍ ʜᴏᴍᴇ'
+      lore: '&7Visit the shared team home
+
+        &7Currently: &aᴏɴ'
+    permission-visit-home-off:
+      material: ENDER_EYE
+      name: '&#55FFFFᴠɪꜱɪᴛ ᴛᴇᴀᴍ ʜᴏᴍᴇ'
+      lore: '&7Visit the shared team home
+
+        &7Currently: &cᴏꜰꜰ'
+    permission-manage-pvp-on:
+      material: DIAMOND_SWORD
+      name: '&#55FFFFᴘᴠᴘ'
+      lore: '&7Turn team PvP on and off
+
+        &7Currently: {status}'
+    permission-manage-pvp-off:
+      material: DIAMOND_SWORD
+      name: '&#55FFFFᴘᴠᴘ'
+      lore: '&7Turn team PvP on and off
+
+        &7Currently: {status}'
+    permission-team-chat-on:
+      material: FEATHER
+      name: '&#55FFFFᴛᴇᴀᴍ ᴄʜᴀᴛ'
+      lore: '&7Speak in team chat
+
+        &7Currently: &aᴏɴ'
+    permission-team-chat-off:
+      material: FEATHER
+      name: '&#55FFFFᴛᴇᴀᴍ ᴄʜᴀᴛ'
+      lore: '&7Speak in team chat
+
+        &7Currently: &cᴏꜰꜰ'
+    permission-kick:
+      material: OAK_DOOR
+      name: '&#55FFFFᴋɪᴄᴋ'
+      lore: '&7Click to kick {player}'
+    permission-kick-disabled:
+      material: BARRIER
+      name: '&cᴋɪᴄᴋ'
+      lore: '&8You cannot kick this member'
+    kick-target:
+      material: PLAYER_HEAD
+      name: '&c{player}'
+      lore: '&7Selected for removal from {team}'
+    permission-back:
+      material: BARRIER
+      name: '&#55FFFFʙᴀᴄᴋ'
+      lore: '&7Click to return'
+    kick:
+      material: IRON_SWORD
+      name: '&#55FFFFᴋɪᴄᴋ ᴘʟᴀʏᴇʀ'
+      lore: '&7Choose a member to remove'
+    kick-disabled:
+      material: GRAY_STAINED_GLASS_PANE
+      name: '&#55FFFFᴋɪᴄᴋ ᴘʟᴀʏᴇʀ'
+      lore: '&8Only the leader can do this'
+    leave:
+      material: OAK_DOOR
+      name: '&#55FFFFʟᴇᴀᴠᴇ ᴛᴇᴀᴍ'
+      lore: '&7Click to leave this team'
+    back:
+      material: BARRIER
+      name: '&#55FFFFʙᴀᴄᴋ'
+      lore: '&7Return to the team menu'
+    invite-player:
+      material: PLAYER_HEAD
+      name: '&a{player}'
+      lore: '&7Click to invite to {team}'
+    kick-player:
+      material: PLAYER_HEAD
+      name: '&c{player}'
+      lore: '&7Click to remove from {team}'
+    no-invite-players:
+      material: BARRIER
+      name: '&cNo players to invite'
+      lore: '&7No eligible players are online'
+    no-kick-members:
+      material: BARRIER
+      name: '&cNo members to kick'
+      lore: '&7There are no other team members'
+legacy-gui:
+  defaults:
+    size-gui: 54
+    content-slots:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+    filler:
+      enabled: true
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+      lore: []
+      slots:
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+    body:
+      slot: 49
+      material: BOOK
+      name: '&eDetails'
+    previous:
+      slot: 45
+      material: ARROW
+      name: '&bPrevious page'
+    next:
+      slot: 53
+      material: ARROW
+      name: '&bNext page'
+    close:
+      slot: 49
+      material: BARRIER
+      name: '&cClose'
+    input:
+      prompt: '&7Type your response in chat, or type cancel to stop.'
+      timeout-seconds: 60
+      current-value: '&7Current value: {value}'
+      cancelled: '&7Input cancelled.'
+      expired: '&cInput expired.'
+      too-long: '&cThat input is too long. Maximum: {maximum}.'
+  screens:
+    search:
+      gui-title: ''
+      size-gui: 54

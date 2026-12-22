@@ -1,0 +1,455 @@
+name: SakuraMainEconomy
+version: '${project.version}'
+main: SakuraZSuite
+api-version: '1.21.11'
+authors: [SakuraZ, StrixTridentz]
+provides: [SakuraZSuite]
+load: STARTUP
+depend: [WorldEdit, WorldGuard, Multiverse-Core, packetevents]
+softdepend: [Vault, FastLogin, PlaceholderAPI, TAB, Essentials, EssentialsChat, SakuraZCrates, ExcellentCrates, ViaVersion, ViaBackwards, GrimAC]
+loadbefore: [Coinflips]
+libraries:
+  - org.xerial:sqlite-jdbc:3.49.1.0
+commands:
+  sakurazsuite:
+    description: Reload all SakuraMainEconomy module configurations
+    usage: /sakurazsuite reload
+    permission: sakurazsuite.admin
+  settings:
+    description: Open the SakuraMainEconomy settings menu
+    usage: /settings
+  sban:
+    description: Ban a player with a custom reason and duration
+    usage: /sban <player> <dur> <reason>
+    permission: staff.ban
+  sipban:
+    description: Ban a player's IP address
+    usage: /sipban <player> <dur> <reason>
+    permission: staff.ban
+  sunban:
+    description: Unban a player or IP address
+    usage: /sunban <player|ip> [reason]
+    permission: staff.ban
+  skick:
+    description: Kick a player with a custom message
+    usage: /skick <player> [reason]
+    permission: staff.kick
+  stempmute:
+    description: Mute a player's global chat
+    usage: /stempmute <player> <dur> <reason>
+    permission: staff.mute
+  stempipmute:
+    description: Mute a player's IP address
+    usage: /stempipmute <player> <dur> <reason>
+    permission: staff.mute
+  sunmute:
+    description: Unmute a player
+    usage: /sunmute <player> [reason]
+    permission: staff.mute
+  sunmuteip:
+    description: Remove an IP mute
+    usage: /sunmuteip <player|ip> [reason]
+    permission: staff.mute
+  swarn:
+    description: Add a timed warning to a player
+    usage: /swarn <player> <dur> <reason>
+    permission: staff.warn
+  swarncheck:
+    description: Show a player's active warnings
+    usage: /swarncheck <player>
+    permission: staff.warn
+  stp:
+    description: Teleport to an online player or bring them to you
+    usage: /stp <player> [you]
+    permission: staff.stp
+  sbaninfo:
+    description: Show a player's status and SakuraZBan ban information
+    usage: /sbaninfo <player>
+    permission: sakurazban.admin
+  sbanlist:
+    description: List active player and IP bans
+    usage: /sbanlist
+    permission: sakurazban.admin
+  smutelist:
+    description: List active mutes
+    usage: /smutelist
+    permission: sakurazban.admin
+  sakuraban:
+    description: Internal SakuraZBan command
+    permission: sakurazban.admin
+  candy:
+    description: Show your Candy balance
+    usage: /candy
+  order:
+    description: Request and deliver items for Money
+    permission: icecurrencies.order
+  ah:
+    description: Open Auction House or list the held item stack
+  coinflip:
+    description: Open the Conflips game list or create a game
+    usage: /coinflip [create [money|shard] <amount>]
+    aliases: [coinflips, cf]
+  conflips:
+    description: Open the Conflips game list or create a game
+    usage: /conflips [create [money|shard] <amount>]
+  sell:
+    description: Sell items
+    permission: icecurrencies.sell
+  worth:
+    description: View item sell prices
+  nightvision:
+    description: Toggle continuous night vision
+    usage: /nightvision
+    aliases: [nv]
+  vanish:
+    description: Toggle vanish mode
+    usage: /vanish
+    permission: staff.vanish
+  v:
+    description: Toggle vanish mode
+    usage: /v
+    permission: staff.vanish
+  shop:
+    description: Open the server shop
+    permission: icecurrencies.shop
+  shardshop:
+    description: Open the Shard shop
+    permission: icecurrencies.shop
+  secretshop:
+    description: Open the limited SecretShop (FancyNPCs should run it from console)
+    usage: /secretshop
+    permission: secretshop.admin
+  pay:
+    description: Send Money to another player
+    permission: icecurrencies.pay
+  shardpay:
+    description: Send Shards to another online player
+    usage: /shardpay <player> <amount>
+    permission: icecurrencies.pay
+  paytoggle:
+    description: Toggle whether other players can send you Money
+  sharddestruct:
+    description: Pause or resume Shard item timers
+    permission: icecurrencies.admin
+  sharditem:
+    description: Give issued Shard items
+    usage: /sharditem give <online-player|*> <all|pickaxe_silk|pickaxe_fortune|axe|sell_axe|shovel_silk|shovel_fortune|haste|booster_spawner>
+  givespawner:
+    description: Give a SakuraZSpawner item
+    usage: /givespawner <player> <type> [stack]
+    permission: sakurazspawner.admin
+  setshardmine:
+    description: Create a Shard Mine from a WorldEdit selection
+    permission: icecurrencies.admin
+  removeshardmine:
+    description: Remove a Shard Mine matching a WorldEdit selection
+    permission: icecurrencies.admin
+  crates:
+    description: Teleport to the crates zone
+  discord:
+    description: Show the server Discord community link
+  media:
+    description: View the Media Rank requirements
+  live:
+    description: Announce that you are live
+    usage: /live
+    permission: live
+  ecpreview:
+    description: Open a read-only Ender Chest preview
+    usage: /ecpreview <player-uuid>
+  itempreview:
+    description: Open a read-only held item preview
+    usage: /itempreview <player>
+  leaderboards:
+    description: View server leaderboards
+    aliases: [leaderboard]
+  baltop:
+    description: Show the top 10 Money balances
+    usage: /baltop
+  bounty:
+    description: View the bounty board, check a player's bounty, or add a bounty
+    usage: /bounty [<player> | add <player> <amount>]
+  guide:
+    description: Open the server guide
+  rules:
+    description: View server rules
+  money:
+    description: View Money balances
+    aliases: [icemoney, bal]
+  shard:
+    description: View Shard balances
+    aliases: [iceshard]
+  mmanage:
+    description: Give, remove, or set an online player's Money balance
+    usage: /mmanage give <player|*> <1k|1m|1b|1t> | /mmanage <remove|set> <player> <1k|1m|1b|1t>
+    permission: manager-access
+  smanage:
+    description: Give, remove, or set an online player's Shard balance
+    usage: /smanage give <player|*> <1k|1m|1b|1t> | /smanage <remove|set> <player> <1k|1m|1b|1t>
+    permission: rank-manager
+    aliases: [mshard]
+  home:
+    description: List saved homes or teleport by name
+    usage: /home <name>
+    aliases: [homes]
+  sethome:
+    description: Save your current location
+    usage: /sethome <slot>
+  delhome:
+    description: List or delete saved homes
+    usage: /delhome [name]
+  manager:
+    description: Open the SakuraZManager selector
+    usage: /manager
+  srank:
+    description: Give or remove SakuraZ ranks for a player
+    usage: /srank give <player> <permanent|temp> <rank> [1h|1d] | /srank remove <player> <rank>
+    permission: rank-manager
+  redeem:
+    description: Redeem a SakuraZ code
+    usage: /redeem <code>
+  sakurazmanager:
+    description: Reload SakuraZManager configuration
+    usage: /sakurazmanager reload
+    permission: sakurazmanager.admin
+  rtp:
+    description: Open the random teleport menu
+    aliases: [randomteleport]
+  rtpq:
+    description: Queue to randomly teleport with another player
+    usage: /rtpq
+    permission: rtpqueue.use
+  setrtpzone:
+    description: Set the RTP zone from a WorldEdit selection
+    permission: icertp.admin
+  removertpzone:
+    description: Remove the configured RTP zone
+    permission: icertp.admin
+  minepvp:
+    description: Teleport to the configured PvP destination
+    usage: /minepvp
+    permission: icertp.use
+  setpvpzone:
+    description: Add a PvP portal zone
+    usage: /setpvpzone pos1 pos2
+    permission: icertp.admin
+  removezone:
+    description: Remove a PvP portal zone
+    aliases: [removepvpzone]
+    usage: /removepvpzone pos1 pos2
+    permission: icertp.admin
+  spawn:
+    description: Teleport to the spawn world
+    usage: /spawn
+    permission: sakurazspawn.use
+  afk:
+    description: Teleport to an AFK Zone
+    usage: /afk
+    permission: sakurazspawn.afk
+  setafkzone:
+    description: Set an AFK Zone from a WorldEdit selection or coordinates
+    usage: '/setafkzone pos1 pos2 [name] | /setafkzone <x1,y1,z1> <x2,y2,z2> [name]'
+    permission: sakurazspawn.admin
+  removeafkzone:
+    description: Remove an AFK Zone
+    usage: '/removeafkzone pos1 pos2 | /removeafkzone <x1,y1,z1> <x2,y2,z2> | /removeafkzone <name>'
+    permission: sakurazspawn.admin
+  tpa:
+    description: Request to teleport to a player
+  tpahere:
+    description: Ask a player to teleport to you
+  tpaccept:
+    description: Accept a teleport request
+  tpadeny:
+    description: Deny a teleport request
+  tpauto:
+    description: Toggle automatic acceptance of incoming /tpa requests
+    usage: /tpauto
+  tpatoggle:
+    description: Toggle incoming /tpa requests
+    usage: /tpatoggle
+  tpaheretoggle:
+    description: Toggle incoming /tpahere requests
+    usage: /tpaheretoggle
+  team:
+    description: Create and manage a team
+    usage: /team
+  friend:
+    description: Follow players and view relationships
+    usage: /friend <add|remove|list|gui>
+    aliases: [friends]
+    permission: sakurazfriends.use
+  stats:
+    description: View your or another player's statistics
+    usage: /stats [player]
+    permission: sakurazstats.use
+  kit:
+    description: Open the player kits menu
+    usage: /kit
+  kiteditor:
+    description: Create and edit player kits
+    usage: /kiteditor
+    permission: kiteditor-access
+permissions:
+  sakurazsuite.admin:
+    description: Reload all SakuraMainEconomy module configurations
+    default: op
+  live:
+    description: Use /live to announce a livestream
+    default: false
+  sakurazban.admin:
+    description: Manage bans, kicks and mutes
+    default: op
+    children:
+      staff.ban: true
+      staff.kick: true
+      staff.mute: true
+      staff.warn: true
+      staff.stp: true
+  staff.ban:
+    description: Use /sban, /sunban, and /sipban
+    default: false
+  staff.kick:
+    description: Use /skick
+    default: false
+  staff.mute:
+    description: Use /stempmute, /stempipmute, /sunmute, and /sunmuteip
+    default: false
+  staff.warn:
+    description: Use /swarn and /swarncheck
+    default: false
+  staff.stp:
+    description: Use /stp and receive staff teleport notifications
+    default: false
+  icecurrencies.order:
+    default: true
+  order-manager:
+    description: Cancel any active player Order from the public Order menu
+    default: op
+  order.order+:
+    description: Unlocks 27 Order slots
+    default: false
+  order.order++:
+    description: Unlocks 45 Order slots
+    default: false
+  icecurrencies.auction:
+    default: true
+  auction-manager:
+    description: Cancel any active Auction House listing from the public menu
+    default: op
+  auctionhouse.auction+:
+    description: Unlocks 27 Auction House slots
+    default: false
+  auctionhouse.auction++:
+    description: Unlocks 45 Auction House slots
+    default: false
+  icecurrencies.sell:
+    default: true
+  icecurrencies.shop:
+    default: true
+  secretshop.admin:
+    description: Open SecretShop directly or on behalf of a player
+    default: op
+  sakurazfriends.use:
+    description: Use the Friends system
+    default: true
+  sakurazstats.use:
+    description: View player statistics
+    default: true
+  kiteditor-access:
+    description: Create and edit Kits
+    default: false
+  kit-bypass:
+    description: Claim any kit without kit permission or cooldown
+    default: false
+  unlimited-shard-tools:
+    description: Pause Shard tool timers while those tools are in the player's inventory
+    default: false
+  shard-tools:
+    description: Give Shard tools and Haste potions
+    default: op
+  unlimited-shop:
+    description: Buy any accessible shop item without spending currency
+    default: false
+  armor-access:
+    description: Access the Armor category in SakuraZCurrencies
+    default: false
+  icecurrencies.pay:
+    default: true
+  icecurrencies.admin:
+    description: Manage currency features
+    default: op
+  sakurazspawner.admin:
+    description: Manage SakuraZSpawner and give spawners
+    default: op
+  icehomes.use:
+    default: true
+  homes.home+:
+    description: Unlocks 18 personal home slots
+    default: false
+  homes.home++:
+    description: Unlocks 36 personal home slots
+    default: false
+  homes.home+++:
+    description: Unlocks 45 personal home slots
+    default: false
+  manageraccess:
+    description: Legacy permission for SakuraZManager player management
+    default: false
+  manager-access:
+    description: Access SakuraZManager player management
+    default: false
+  code-access:
+    description: Access the Redeem Code Manager
+    default: false
+  rank-manager:
+    description: Manage SakuraZ rank permissions
+    default: false
+  sakurazmanager.admin:
+    description: Open SakuraZManager
+    default: op
+    children:
+      manager-access: true
+      rank-manager: true
+  sakurazranks.rank.owner:
+    description: Rank marker for the Owner rank
+    default: false
+  sakurazranks.rank.admin:
+    description: Rank marker for the Admin rank
+    default: false
+  icertp.use:
+    default: true
+  icertp.admin:
+    default: op
+  rtpqueue.use:
+    description: Use the random teleport queue
+    default: true
+  sakurazspawn.use:
+    default: true
+  sakurazspawn.afk:
+    default: true
+  sakurazspawn.admin:
+    default: op
+  shard+:
+    description: Earn 1 Shard every minute anywhere
+    default: false
+  shard++:
+    description: Earn 3 Shards every minute anywhere
+    default: false
+  shard+++:
+    description: Earn 5 Shards every minute anywhere
+    default: false
+  icetpa.use:
+    default: true
+  ownerjoin:
+    description: Announce this player when they join the server
+    default: false
+  devjoin:
+    description: Announce this player when they join the server
+    default: false
+  managerjoin:
+    description: Announce this player when they join the server
+    default: false
+  worth-manager:
+    description: Edit item worth prices from the Worth GUI
+    default: false

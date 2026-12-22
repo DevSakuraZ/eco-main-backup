@@ -1,0 +1,52 @@
+defaults:
+  ban-duration: 7d
+  mute-duration: 1h
+  reason: No reason specified
+  empty-action-reason: No extra reason provided
+  detector-reason: Cheating
+  appeal-url: discord.gg/xxxxx
+labels:
+  console-author: Console
+  online: Online
+  offline: Offline
+  online-now: Online now
+  never: Never
+  just-now: Just now
+  ago: ago
+  true: 'Yes'
+  false: 'No'
+  ban-type-player: Player
+  ban-type-ip: IP
+time:
+  permanent: Permanent
+  less-than-a-second: less than a second
+  day: day
+  days: days
+  hour: hour
+  hours: hours
+  minute: minute
+  minutes: minutes
+  second: second
+  seconds: seconds
+ban-screen:
+  temporary:
+  - '&#ab0f27You are temporarily banned for %player_reason%'
+  - ''
+  - '&#adadadTime Left:&#ffffff %time_left%'
+  - '&#ab0f27Banned by:&#ffffff %banned_by%'
+  - '&#adadadBan IP:&#ffffff %player_ban_id%'
+  - '&#adadadYou may be able to appeal this ban on'
+  - '&#ffffff%appeal_url%'
+  permanent:
+  - '&#ab0f27You are permanently banned for %player_reason%'
+  - ''
+  - '&#adadadTime Left:&#ffffff %time_left%'
+  - '&#ab0f27Banned by:&#ffffff %banned_by%'
+  - '&#adadadBan IP:&#ffffff %player_ban_id%'
+  - '&#adadadYou may be able to appeal this ban on'
+  - '&#ffffff%appeal_url%'
+kick-screen:
+- '&cYou were kicked from the server.'
+- ''
+- '&7Reason: &f%reason%'
+- '&7Kicked by: &f%banned_by%'

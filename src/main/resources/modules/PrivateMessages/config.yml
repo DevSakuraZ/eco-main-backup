@@ -1,0 +1,7 @@
+enabled: true
+sound:
+  received:
+    enabled: true
+    name: entity.experience_orb.pickup
+    volume: 1.0
+    pitch: 1.0

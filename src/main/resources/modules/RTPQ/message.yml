@@ -1,0 +1,15 @@
+messages:
+  missing: '&cMissing message: {key}'
+  player-only: Use /rtpq in-game.
+  unknown-player: player
+  usage: '&eUsage: /rtpq'
+  no-permission: '&cYou do not have permission to use RTP Queue.'
+  searching: '&7Searching for opponent...'
+  matched-searching: '&7Opponent found! Finding a safe place together...'
+  cancelled: '&cRTP Queue cancelled.'
+  declined: '&7RTP Queue declined.'
+  opponent-left: '&eYour opponent left. Searching for another player...'
+  already-matched: '&eYour match is already teleporting.'
+  not-found: '&cCould not find a safe place. You were removed from the queue.'
+  teleport-failed: '&cTeleport failed. You were removed from the queue.'
+  teleported: '&aTeleported with {player}!'

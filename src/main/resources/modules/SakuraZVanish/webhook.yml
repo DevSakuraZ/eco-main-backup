@@ -1,0 +1,16 @@
+enabled: false
+api: ''
+username: SakuraZVanish
+avatar-url: ''
+timeout-seconds: 5
+events:
+  vanish-enabled:
+    enabled: true
+    title: Vanish Enabled
+    description: '%player% enabled vanish.'
+    color: 16766720
+  vanish-disabled:
+    enabled: true
+    title: Vanish Disabled
+    description: '%player% disabled vanish.'
+    color: 16733525

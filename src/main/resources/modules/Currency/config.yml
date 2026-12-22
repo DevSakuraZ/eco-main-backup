@@ -1,0 +1,41 @@
+amount-format:
+  suffixes:
+  - ''
+  - K
+  - M
+  - B
+  - T
+currency-labels:
+  money: Money
+  shard: Shard
+  shards: Shards
+  candy: Candy
+  unavailable: Unavailable
+payment-confirmation:
+  gui-title: '&8Confirm Payment'
+  size-gui: 27
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    name: ' '
+    lore: []
+  items:
+    cancel:
+      slot: 11
+      material: RED_STAINED_GLASS_PANE
+      name: '&cCancel Payment'
+      lore:
+      - '&7Return without sending payment'
+    details:
+      slot: 13
+      material: PAPER
+      name: '&ePayment Details'
+      lore:
+      - '&7To: &f{receiver}'
+      - '&7Amount: &a{amount} {currency}'
+    confirm:
+      slot: 15
+      material: LIME_STAINED_GLASS_PANE
+      name: '&aConfirm Payment'
+      lore:
+      - '&7Send &a{amount} {currency}'
+      - '&7to &f{receiver}'

@@ -1,0 +1,8 @@
+messages:
+  usage: '&cUsage: /sell'
+  player-only: '&cOnly players can open the sell menu.'
+  axe-empty: '&cThis chest is empty.'
+  axe-sold: '&a$ &f{amount}'
+  axe-failed: '&cSale failed. Your items and balance are unchanged.'
+  sold-actionbar: '&aSold {count} items for &f${amount}'
+  failed: '&cSale failed. Your items and balance are unchanged.'

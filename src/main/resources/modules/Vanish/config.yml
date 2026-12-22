@@ -1,0 +1,10 @@
+enabled: true
+messages:
+  enabled: '&aYou are now vanished.'
+  disabled: '&cYou are no longer vanished.'
+  no-permission: '&cYou do not have permission.'
+  usage: '&cUsage: /vanish'
+  player-only: '&cOnly players can use vanish.'
+  save-failed: '&cCould not save vanish state.'
+actionbar-enabled: '&aVanish Mode: Enabled'
+actionbar-disabled: '&cVanish Mode: Disabled'

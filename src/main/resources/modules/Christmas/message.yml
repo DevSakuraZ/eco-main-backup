@@ -1,0 +1,5 @@
+messages:
+  prefix: '&6[SakuraZChristmas] &r'
+  missing: '&cMissing message: {key}'
+  player-only: '{prefix}&cOnly players can use this command.'
+  candy-balance: '{prefix}&eYou have {amount} {currency}'

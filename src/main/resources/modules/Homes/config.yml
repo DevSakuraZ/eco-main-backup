@@ -1,0 +1,261 @@
+teleport-countdown-seconds: 0
+sounds:
+  click:
+    enabled: true
+    sound: ui.button.click
+    volume: 0.8
+    pitch: 1.0
+  teleport:
+    enabled: true
+    sound: entity.enderman.teleport
+    volume: 1.0
+    pitch: 1.0
+  rename:
+    enabled: true
+    sound: entity.villager.work_cartographer
+    volume: 1.0
+    pitch: 1.0
+defaults:
+  home-name: Home {slot}
+home-slot-limits:
+  default: 6
+  home-plus: 18
+  home-double-plus: 36
+  home-triple-plus: 45
+exclude-spawn-eggs: true
+blocked-materials:
+- BEDROCK
+- BARRIER
+- COMMAND_BLOCK
+- CHAIN_COMMAND_BLOCK
+- REPEATING_COMMAND_BLOCK
+- COMMAND_BLOCK_MINECART
+- STRUCTURE_BLOCK
+- STRUCTURE_VOID
+- JIGSAW
+- LIGHT
+- DEBUG_STICK
+- KNOWLEDGE_BOOK
+- DRAGON_EGG
+- END_PORTAL_FRAME
+- REINFORCED_DEEPSLATE
+- TRIAL_SPAWNER
+- VAULT
+- TEST_BLOCK
+- TEST_INSTANCE_BLOCK
+gui:
+  homes-title: Homes
+  rank-labels:
+    home-plus: Home+
+    home-double-plus: Home++
+    home-triple-plus: Home+++
+  new-home: New Home
+  new-home-tooltip: Click to set new home
+  locked-home: '&cLocked'
+  locked-home-tooltip: '&7Requires {rank}'
+  manage-home-tooltip: '{name}\nClick to manage'
+  legacy-manage-home-tooltip: '&7Left-click to teleport\n&7Right-click to manage'
+  delete-homes-title: Delete Homes
+  delete-home-tooltip: Click to delete {name}
+  close-button: Close
+  teleport-button: Teleport
+  change-icon-button: Change Icon
+  change-icon-tooltip: 'Change icon\nCurrent: {item}'
+  rename-button: Rename
+  delete-button: '&cDelete'
+  back-button: Back
+  cancel-button: Cancel
+  confirm-button: '&cConfirm'
+  delete-confirm-title: Delete {name}?
+  slot-label: '&7Slot {slot}'
+  new-name-label: New Name
+  save-button: Save
+  rename-title: Rename
+  rename-sign:
+    lines:
+    - Rename
+    - '{search/query}'
+    - ''
+    - ''
+  search-button: Search
+  default-icon-button: Default
+  icon-tooltip: '{item}\nClick to use this icon'
+  choose-icon-title: Choose Icon
+  search-label: Search
+  icon-search-sign:
+    lines:
+    - Search icon
+    - '{search/query}'
+    - ''
+    - ''
+  no-items-found: No items found.
+legacy-gui:
+  defaults:
+    size-gui: 54
+    content-slots:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+    filler:
+      enabled: true
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+      lore: []
+      slots:
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+    body:
+      slot: 49
+      material: BOOK
+      name: '&eDetails'
+    previous:
+      slot: 45
+      material: ARROW
+      name: '&bPrevious page'
+    next:
+      slot: 53
+      material: ARROW
+      name: '&bNext page'
+    close:
+      slot: 49
+      material: BARRIER
+      name: '&cClose'
+    input:
+      prompt: '&7Type your response in chat, or type cancel to stop.'
+      timeout-seconds: 60
+      current-value: '&7Current value: {value}'
+      cancelled: '&7Input cancelled.'
+      expired: '&cInput expired.'
+      too-long: '&cThat input is too long. Maximum: {maximum}.'
+  screens:
+    homes:
+      gui-title: ''
+      size-gui: 54
+    delete-homes:
+      gui-title: ''
+      size-gui: 54
+    empty-homes:
+      gui-title: ''
+      size-gui: 54
+    manage-home:
+      gui-title: ''
+      size-gui: 27
+      content-slots:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 18
+      previous:
+        slot: 17
+      body:
+        enabled: false
+      filler:
+        enabled: false
+      items:
+        0:
+          slot: 11
+        1:
+          slot: 13
+        2:
+          slot: 14
+        3:
+          slot: 15
+        4:
+          slot: 18
+    delete-confirm:
+      gui-title: ''
+      size-gui: 27
+      filler:
+        enabled: false
+      body:
+        slot: 13
+        material: WHITE_BED
+        name: '&fHome'
+      items:
+        0:
+          slot: 10
+          material: RED_DYE
+        1:
+          slot: 16
+          material: SLIME_BALL
+    rename-home:
+      gui-title: ''
+      size-gui: 27
+    choose-icon:
+      gui-title: ''
+      size-gui: 54
+      sounds:
+        page-change:
+          enabled: true
+          sound: item.book.page_turn
+          volume: 0.8
+          pitch: 1.0
+      body:
+        enabled: false
+      items:
+        2:
+          slot: 49
+          material: BARRIER
