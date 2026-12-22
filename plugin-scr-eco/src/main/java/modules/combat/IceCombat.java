@@ -4,6 +4,7 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -131,7 +132,7 @@ final class IceCombat implements Listener {
 
    void start() {
       this.ticker = Bukkit.getScheduler().runTaskTimer(this.plugin.suite(), this::tick, 5L, 5L);
-      this.pearlTicker = Bukkit.getScheduler().runTaskTimer(this.plugin.suite(), this::tickPearls, 1L, 1L);
+      this.pearlTicker = Bukkit.getScheduler().runTaskTimer(this.plugin.suite(), this::tickPearls, 3L, 3L);
    }
 
    private Component text(String var1, String... var2) {
@@ -179,14 +180,16 @@ final class IceCombat implements Listener {
 
    private void tick() {
       long var1 = System.currentTimeMillis();
-
-      for (UUID var4 : new ArrayList<>(this.state.tags.keySet())) {
-         Player var5 = Bukkit.getPlayer(var4);
+      Iterator<UUID> iterator = this.state.tags.keySet().iterator();
+      while (iterator.hasNext()) {
+         UUID uuid = iterator.next();
+         Player var5 = Bukkit.getPlayer(uuid);
          if (var5 == null) {
-            this.state.clear(var4);
-         } else if (!var5.isDead() && this.state.remaining(var4, var1) != 0L) {
+            iterator.remove();
+         } else if (!var5.isDead() && this.state.remaining(uuid, var1) != 0L) {
             this.show(var5);
          } else {
+            iterator.remove();
             this.clear(var5, !var5.isDead());
          }
       }
@@ -316,9 +319,11 @@ final class IceCombat implements Listener {
    }
 
    private void tickPearls() {
-      for (Entry var2 : new ArrayList<>(this.trackedPearls.entrySet())) {
-         if (Bukkit.getEntity((UUID)var2.getKey()) instanceof EnderPearl var4 && var4.getShooter() instanceof Player var5 && this.tagged(var5)) {
-            Location var14 = (Location)var2.getValue();
+      Iterator<Entry<UUID, Location>> iterator = this.trackedPearls.entrySet().iterator();
+      while (iterator.hasNext()) {
+         Entry<UUID, Location> entry = iterator.next();
+         if (Bukkit.getEntity(entry.getKey()) instanceof EnderPearl var4 && var4.getShooter() instanceof Player var5 && this.tagged(var5)) {
+            Location var14 = entry.getValue();
             Location var7 = var4.getLocation();
             if (var14.getWorld() == var7.getWorld() && !this.pvpDenied(var14)) {
                Vector var8 = var7.toVector().subtract(var14.toVector());
@@ -331,9 +336,9 @@ final class IceCombat implements Listener {
                      Location var13 = var14.clone().add(var8.clone().multiply((double)(var11 - 1) / var9));
                      if (var4.teleport(var13)) {
                         var4.setVelocity(var4.getVelocity().multiply(-1));
-                        this.trackedPearls.put((UUID)var2.getKey(), var13);
+                        entry.setValue(var13);
                      } else {
-                        this.trackedPearls.remove(var2.getKey());
+                        iterator.remove();
                      }
 
                      var10 = true;
@@ -342,13 +347,13 @@ final class IceCombat implements Listener {
                }
 
                if (!var10) {
-                  this.trackedPearls.put((UUID)var2.getKey(), var7.clone());
+                  entry.setValue(var7.clone());
                }
             } else {
-               this.trackedPearls.put((UUID)var2.getKey(), var7.clone());
+               entry.setValue(var7.clone());
             }
          } else {
-            this.trackedPearls.remove(var2.getKey());
+            iterator.remove();
          }
       }
    }

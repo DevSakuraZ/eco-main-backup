@@ -1,4 +1,7 @@
 leaderboard:
+  # Server ticks between leaderboard placeholder refreshes.
+  # 20 ticks = 1 second. Allowed range: 1200-6000 ticks.
+  refresh-ticks: 1200
   dialog:
     usage: '&cUsage: /leaderboards'
     player-only: '&cOnly players can open the leaderboard.'

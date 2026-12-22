@@ -124,7 +124,11 @@ final class Leaderboards implements CommandExecutor, Listener {
       this.migrateLegacyCategoryItems();
       this.plugin.getServer().getPluginManager().registerEvents(this, this.plugin.suite());
       this.refreshPlaceholders();
-      this.plugin.getServer().getScheduler().runTaskTimer(this.plugin.suite(), this::refreshPlaceholders, 1200L, 1200L);
+      long refreshTicks = this.plugin.getConfig().getLong("leaderboard.refresh-ticks", 1200L);
+      refreshTicks = Math.max(1200L, Math.min(refreshTicks, 6000L));
+      this.plugin.getServer().getScheduler().runTaskTimer(
+         this.plugin.suite(), this::refreshPlaceholders, refreshTicks, refreshTicks
+      );
    }
 
    private void migrateLegacyCategoryItems() {
