@@ -101,4 +101,6 @@ The Maven build uses both downloaded dependencies and the repository's local JAR
 
 ## Back to repository
 
+Push notifications for plugin updates are described in the [repository README](../README.md#discord-push-notifications).
+
 See the [repository README](../README.md) for the complete project overview.
