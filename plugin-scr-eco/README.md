@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Version](https://img.shields.io/badge/Release-1.0.477-brightgreen?style=flat-square)](./pom.xml)
+[![Version](https://img.shields.io/badge/Release-1.0.494-brightgreen?style=flat-square)](./pom.xml)
 [![Java](https://img.shields.io/badge/Java-25-orange?style=flat-square&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
 [![Build](https://img.shields.io/badge/Build-Maven-red?style=flat-square&logo=apachemaven&logoColor=white)](https://maven.apache.org/)
 
@@ -73,13 +73,13 @@ mvn clean package
 The build patches the compiled module classes and resources into the base JAR. The result is written under:
 
 ```text
-SakuraMainEco/Builds/1.0.477/
+SakuraMainEco/Builds/1.0.494/
 ```
 
 The output JAR uses the project name:
 
 ```text
-SakuraMainEconomy-1.0.477.jar
+SakuraMainEconomy-1.0.494.jar
 ```
 
 ## Configuration
@@ -91,6 +91,14 @@ src/main/resources/modules/
 ```
 
 The plugin creates runtime module data inside the server's `Modules/` directory. Money and Shards are cached in memory and persisted through SQLite; changed balances are batch-written asynchronously.
+
+The balance flush interval is configurable in `Modules/Currency/config.yml`:
+
+```yaml
+persistence:
+  # 20 ticks = 1 second
+  balance-flush-ticks: 20
+```
 
 ## Included dependencies
 

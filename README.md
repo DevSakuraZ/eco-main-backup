@@ -84,7 +84,7 @@ Set-Location .\plugin-scr-eco
 The generated JAR is written to:
 
 ```text
-SakuraMainEco/Builds/1.0.477/SakuraMainEconomy-1.0.477.jar
+SakuraMainEco/Builds/1.0.494/SakuraMainEconomy-1.0.494.jar
 ```
 
 ### Build SakuraHopperOptimize
@@ -117,6 +117,14 @@ plugin-scr-eco/src/main/resources/modules/
 ```
 
 The resulting runtime data is stored in the server's `Modules/` directory. Money and Shards use an SQLite database for local state, with pending balance changes written asynchronously.
+
+The balance flush interval can be configured in `Modules/Currency/config.yml`:
+
+```yaml
+persistence:
+  # 20 ticks = 1 second
+  balance-flush-ticks: 20
+```
 
 ## Discord push notifications
 
