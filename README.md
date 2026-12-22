@@ -84,7 +84,7 @@ Set-Location .\plugin-scr-eco
 The generated JAR is written to:
 
 ```text
-SakuraMainEco/Builds/1.0.494/SakuraMainEconomy-1.0.494.jar
+SakuraMainEco/Builds/1.0.495/SakuraMainEconomy-1.0.495.jar
 ```
 
 ### Build SakuraHopperOptimize
