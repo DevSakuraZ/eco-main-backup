@@ -19,7 +19,7 @@
 | Project | Description | Java |
 |:---|:---|:---:|
 | [SakuraMainEconomy](./plugin-scr-eco/) | Modular economy and server suite: shops, ranks, teams, homes, orders, auctions, kits, moderation, and more. | 25 |
-| [SakuraHopperOptimize](./plugin-scr-hopper/) | Optimized hopper processing and inventory transfers for the Sakura server, based on DonutHoppers. | 17 bytecode |
+| [SakuraHopperOptimize](./plugin-scr-hopper/) | Optimized hopper processing and inventory transfers for the Sakura server | 17 bytecode |
 
 Each project has its own Maven configuration and build requirements.
 
