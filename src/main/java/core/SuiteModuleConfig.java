@@ -6,6 +6,7 @@ import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.LinkedHashMap;
+import java.util.logging.Level;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -57,7 +58,8 @@ final class SuiteModuleConfig {
          var1.load(var0);
          return var1;
       } catch (IOException | InvalidConfigurationException var3) {
-         throw new IllegalStateException("Could not load configuration file " + var0, var3);
+         System.err.println("Could not load configuration file " + var0 + ": " + var3.getMessage());
+         return var1;
       }
    }
 
@@ -126,6 +128,16 @@ final class SuiteModuleConfig {
       copySection(var1, var0, "", false);
    }
 
+   private static void logMissingKeys(SakuraZSuite suite, String moduleName, YamlConfiguration runtime,
+                                     YamlConfiguration defaults) {
+      for (String key : defaults.getKeys(true)) {
+         if (!defaults.isConfigurationSection(key) && !runtime.contains(key, true)) {
+            suite.getLogger().log(Level.WARNING,
+               "Missing config key in module " + moduleName + ": " + key + " (using bundled default)");
+         }
+      }
+   }
+
    private static SuiteModuleConfig.Split split(YamlConfiguration var0) {
       YamlConfiguration var1 = new YamlConfiguration();
       YamlConfiguration var2 = new YamlConfiguration();
@@ -186,7 +198,8 @@ final class SuiteModuleConfig {
 
       try (InputStream var4 = var0.getResource(var3)) {
          if (var4 == null) {
-            throw new IllegalStateException("Bundled module resource is missing: " + var3);
+            var0.getLogger().log(Level.SEVERE, "Bundled module resource is missing: " + var3);
+            return new YamlConfiguration();
          }
 
          YamlConfiguration var5 = new YamlConfiguration();
@@ -200,12 +213,16 @@ final class SuiteModuleConfig {
 
    private static void updateWithDefaults(SakuraZSuite var0, String var1, String var2, File var3) {
       YamlConfiguration var4 = loadResource(var0, var1, var2);
+      if (var4.getKeys(true).isEmpty()) {
+         return;
+      }
       if (var3.isFile()) {
          YamlConfiguration var12 = loadFile(var3);
          if (var1.equalsIgnoreCase("Shop") && var2.equalsIgnoreCase("config.yml")) {
             omitAdditionalShopPageDefaults(var4);
          }
 
+         logMissingKeys(var0, var1 + "/" + var2, var12, var4);
          mergeMissing(var12, var4);
          saveYaml(var12, var3);
       } else {
