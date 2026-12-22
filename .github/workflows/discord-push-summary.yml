@@ -1,0 +1,93 @@
+name: Discord push summary
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "plugin-scr-eco/**"
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send push summary to Discord
+        uses: actions/github-script@v7
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        with:
+          script: |
+            const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
+            if (!webhookUrl) {
+              throw new Error("Repository secret DISCORD_WEBHOOK_URL is not configured.");
+            }
+
+            const { owner, repo } = context.repo;
+            const { before, after, ref, compare, commits = [], sender } = context.payload;
+            const branch = ref.replace("refs/heads/", "");
+            const comparison = await github.rest.repos.compareCommits({
+              owner,
+              repo,
+              base: before,
+              head: after,
+            });
+            const data = comparison.data;
+            const files = data.files ?? [];
+            const commitCount = data.total_commits ?? commits.length;
+            const comparisonUrl = compare || `https://github.com/${owner}/${repo}/compare/${before}...${after}`;
+
+            const fileLines = files.slice(0, 8).map(file => `\`${file.filename}\``);
+            if (files.length > fileLines.length) {
+              fileLines.push(`...and ${files.length - fileLines.length} more`);
+            }
+
+            const commitLines = commits.slice(-5).map(commit => {
+              const subject = (commit.message || "").split("\n")[0];
+              return `[\`${commit.id.slice(0, 7)}\`](https://github.com/${owner}/${repo}/commit/${commit.id}) ${subject}`;
+            });
+            if (commitCount > commitLines.length) {
+              commitLines.unshift(`Showing the latest ${commitLines.length} commits`);
+            }
+
+            const embed = {
+              color: 0x2ea043,
+              author: sender?.login
+                ? {
+                    name: sender.login,
+                    url: sender.html_url,
+                    icon_url: sender.avatar_url,
+                  }
+                : undefined,
+              title: `${owner}/${repo}:${branch} | ${commitCount} new commit${commitCount === 1 ? "" : "s"}`,
+              url: comparisonUrl,
+              fields: [
+                { name: "Files", value: `${data.files?.length ?? 0} changed`, inline: true },
+                { name: "Additions", value: `+${data.additions ?? 0}`, inline: true },
+                { name: "Deletions", value: `-${data.deletions ?? 0}`, inline: true },
+                ...(fileLines.length
+                  ? [{ name: "Changed files", value: fileLines.join("\n").slice(0, 1024) }]
+                  : []),
+                ...(commitLines.length
+                  ? [{ name: "Commits", value: commitLines.join("\n").slice(0, 1024) }]
+                  : []),
+              ],
+              footer: { text: "GitHub" },
+              timestamp: context.payload.head_commit?.timestamp || new Date().toISOString(),
+            };
+
+            const response = await fetch(webhookUrl, {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({
+                username: "GitHub",
+                allowed_mentions: { parse: [] },
+                embeds: [embed],
+              }),
+            });
+            if (!response.ok) {
+              const responseBody = await response.text();
+              throw new Error(`Discord webhook returned HTTP ${response.status}: ${responseBody}`);
+            }

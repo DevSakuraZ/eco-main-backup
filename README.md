@@ -93,6 +93,18 @@ plugin-scr-eco/src/main/resources/modules/
 
 The resulting runtime data is stored in the server's `Modules/` directory. Money and Shards use an SQLite database for local state, with pending balance changes written asynchronously.
 
+## Discord push notifications
+
+Pushes to `main` that change files under `plugin-scr-eco/` are summarized in Discord with commit count, changed-file count, additions, deletions, and short lists of changed files and commits.
+
+To enable notifications, add a repository Actions secret named `DISCORD_WEBHOOK_URL` containing the Discord channel webhook URL:
+
+1. Open the repository's **Settings → Secrets and variables → Actions**.
+2. Choose **New repository secret**.
+3. Set the name to `DISCORD_WEBHOOK_URL` and paste the webhook URL as its value.
+
+The URL is read from GitHub Actions secrets and is not stored in the repository.
+
 ## Documentation
 
 - [Plugin README](./plugin-scr-eco/README.md)
