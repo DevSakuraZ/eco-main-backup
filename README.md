@@ -19,7 +19,7 @@
 | Project | Description | Java |
 |:---|:---|:---:|
 | [SakuraMainEconomy](./plugin-scr-eco/) | Modular economy and server suite: shops, ranks, teams, homes, orders, auctions, kits, moderation, and more. | 25 |
-| [SakuraHopperOptimize](./plugin-scr-hopper/) | DonutHoppers patch project for the Sakura server. | 17 bytecode |
+| [SakuraHopperOptimize](./plugin-scr-hopper/) | Optimized hopper processing and inventory transfers for the Sakura server, based on DonutHoppers. | 17 bytecode |
 
 Each project has its own Maven configuration and build requirements.
 
@@ -96,11 +96,13 @@ Set-Location .\plugin-scr-hopper
 mvn package
 ```
 
-Its build expects the original `donut-hoppers-2.2.3-debug.jar` at the repository root. That dependency is not included; provide it locally before building. The resulting plugin JAR is written to:
+The hopper project requires the original `donut-hoppers-2.2.3-debug.jar` beside the plugin folders at the repository root. The dependency JAR is not included in this repository; provide it locally before building. Its Maven build compiles the Sakura replacements and combines them with that original plugin JAR. The result is written to:
 
 ```text
-DonutHoppers-Build/2.2.29/SakuraHopperOptimize-2.2.29.jar
+SakuraHopper-Build/2.2.29/SakuraHopperOptimize-2.2.29.jar
 ```
+
+In game, use `/hoppers info` to see the plugin version and hopper speed multiplier, or `/hoppers reload` to reload the configuration. Reload requires `hoppers.reload`; the info command requires `hoppers.info`.
 
 ## SakuraMainEconomy structure
 
@@ -118,7 +120,7 @@ The resulting runtime data is stored in the server's `Modules/` directory. Money
 
 ## Discord push notifications
 
-Pushes to `main` that change files under `plugin-scr-eco/` are summarized in Discord with commit count, changed-file count, additions, deletions, and short lists of changed files and commits.
+Pushes to `main` that change files under `plugin-scr-eco/` or `plugin-scr-hopper/` are summarized in Discord with commit count, changed-file count, additions, deletions, and short lists of changed files and commits.
 
 To enable notifications, add a repository Actions secret named `DISCORD_WEBHOOK_URL` containing the Discord channel webhook URL:
 
@@ -134,6 +136,7 @@ The URL is read from GitHub Actions secrets and is not stored in the repository.
 - [SakuraMainEconomy Maven configuration](./plugin-scr-eco/pom.xml)
 - [SakuraMainEconomy build script](./plugin-scr-eco/scripts/build.ps1)
 - [SakuraHopperOptimize Maven configuration](./plugin-scr-hopper/pom.xml)
+- [SakuraHopperOptimize README](./plugin-scr-hopper/README.md)
 
 ---
 

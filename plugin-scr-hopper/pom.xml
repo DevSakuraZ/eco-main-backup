@@ -2,8 +2,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.donuthoppers</groupId>
-    <artifactId>donut-hoppers-patch</artifactId>
+    <groupId>com.sakuraz</groupId>
+    <artifactId>sakura-hopper-optimize</artifactId>
     <version>2.2.29</version>
 
     <properties>
@@ -28,8 +28,8 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.donuthoppers</groupId>
-            <artifactId>donut-hoppers-original</artifactId>
+            <groupId>com.sakuraz</groupId>
+            <artifactId>sakura-hopper-base</artifactId>
             <version>2.2.3-debug</version>
             <scope>system</scope>
             <systemPath>${project.basedir}/../donut-hoppers-2.2.3-debug.jar</systemPath>
@@ -49,7 +49,7 @@
                         <configuration>
                             <target>
                                 <property name="assembled.jar.dir"
-                                          value="${project.basedir}/../DonutHoppers-Build/${project.version}"/>
+                                          value="${project.basedir}/../SakuraHopper-Build/${project.version}"/>
                                 <property name="assembled.jar.name"
                                           value="SakuraHopperOptimize-${project.version}.jar"/>
                                 <property name="assembled.jar.temp"
@@ -62,6 +62,14 @@
                                     <fileset dir="${project.build.outputDirectory}"/>
                                 </copy>
                                 <delete file="${assembled.jar.temp}/com/donuthoppers/listeners/ChunkLimitListener.class"/>
+                                <delete file="${assembled.jar.temp}/com/donuthoppers/DonutHoppersPlugin.class"/>
+                                <delete file="${assembled.jar.temp}/com/donuthoppers/commands/HopperCommand.class"/>
+                                <delete file="${assembled.jar.temp}/com/donuthoppers/manager/HopperManager.class"/>
+                                <delete file="${assembled.jar.temp}/com/donuthoppers/manager/HopperManager$1.class"/>
+                                <delete file="${assembled.jar.temp}/com/donuthoppers/manager/HopperManager$2.class"/>
+                                <delete file="${assembled.jar.temp}/META-INF/maven/com.donuthoppers/pom.xml"/>
+                                <delete file="${assembled.jar.temp}/META-INF/maven/com.donuthoppers/pom.properties"/>
+                                <delete dir="${assembled.jar.temp}/META-INF/maven/com.donuthoppers"/>
                                 <zip destfile="${assembled.jar.dir}/${assembled.jar.name}"
                                      basedir="${assembled.jar.temp}"/>
                                 <delete dir="${assembled.jar.temp}"/>

@@ -1,13 +1,13 @@
-package com.donuthoppers;
+package com.sakuraz.hopper;
 
-import com.donuthoppers.commands.HopperCommand;
+import com.sakuraz.hopper.commands.HopperCommand;
 import com.donuthoppers.config.ConfigManager;
 import com.donuthoppers.locale.MessageManager;
-import com.donuthoppers.manager.HopperManager;
+import com.sakuraz.hopper.manager.HopperManager;
 import com.donuthoppers.shadow.org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class DonutHoppersPlugin extends JavaPlugin {
+public final class SakuraHopperOptimizePlugin extends JavaPlugin {
     private ConfigManager configManager;
     private MessageManager messageManager;
     private HopperManager hopperManager;
@@ -26,9 +26,9 @@ public final class DonutHoppersPlugin extends JavaPlugin {
         hopperManager.initialize();
 
         if (getConfig().getBoolean("debug", false)) {
-            getLogger().info("Donut Hoppers running in debug mode");
+            getLogger().info("SakuraHopperOptimize running in debug mode");
         }
-        getLogger().info("Donut Hoppers enabled with multiplier " + configManager.getSpeedMultiplier() + "x.");
+        getLogger().info("SakuraHopperOptimize enabled with multiplier " + configManager.getSpeedMultiplier() + "x.");
     }
 
     private void migrateConfig() {

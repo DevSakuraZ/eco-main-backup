@@ -27,7 +27,7 @@
  *  org.bukkit.scheduler.BukkitRunnable
  *  org.bukkit.scheduler.BukkitTask
  */
-package com.donuthoppers.manager;
+package com.sakuraz.hopper.manager;
 
 import com.donuthoppers.config.ConfigManager;
 import java.util.ArrayList;
@@ -273,7 +273,7 @@ implements Listener {
                 HopperManager.this.totalProcessNanos += duration;
                 HopperManager.this.lastProcessTimeNanos = duration;
                 if (HopperManager.this.plugin.getConfig().getBoolean("debug", false)) {
-                    HopperManager.this.plugin.getLogger().info("[DonutHoppers-debug] processed " + processed + " hoppers out of " + before + " in " + (double)duration / 1000000.0 + " ms");
+                    HopperManager.this.plugin.getLogger().info("[SakuraHopperOptimize-debug] processed " + processed + " hoppers out of " + before + " in " + (double)duration / 1000000.0 + " ms");
                 }
             }
         }.runTaskTimer(this.plugin, 1L, 1L);
@@ -287,7 +287,7 @@ implements Listener {
                     return;
                 }
                 long avg = HopperManager.this.processedHopperCount == 0L ? 0L : HopperManager.this.totalProcessNanos / HopperManager.this.processedHopperCount;
-                HopperManager.this.plugin.getLogger().info("[DonutHoppers-debug] last run: " + (double)HopperManager.this.lastProcessTimeNanos / 1000000.0 + " ms, avg: " + (double)avg / 1000000.0 + " ms over " + HopperManager.this.processedHopperCount + " runs, hopper count=" + HopperManager.this.hopperOrder.size());
+                HopperManager.this.plugin.getLogger().info("[SakuraHopperOptimize-debug] last run: " + (double)HopperManager.this.lastProcessTimeNanos / 1000000.0 + " ms, avg: " + (double)avg / 1000000.0 + " ms over " + HopperManager.this.processedHopperCount + " runs, hopper count=" + HopperManager.this.hopperOrder.size());
                 HopperManager.this.processedHopperCount = 0L;
                 HopperManager.this.totalProcessNanos = 0L;
             }

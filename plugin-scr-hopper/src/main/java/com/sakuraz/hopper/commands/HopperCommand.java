@@ -1,21 +1,21 @@
-package com.donuthoppers.commands;
+package com.sakuraz.hopper.commands;
 
-import com.donuthoppers.DonutHoppersPlugin;
+import com.sakuraz.hopper.SakuraHopperOptimizePlugin;
 import com.donuthoppers.config.ConfigManager;
 import com.donuthoppers.locale.MessageManager;
-import com.donuthoppers.manager.HopperManager;
+import com.sakuraz.hopper.manager.HopperManager;
 import java.util.List;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 
 public final class HopperCommand implements CommandExecutor {
-    private final DonutHoppersPlugin plugin;
+    private final SakuraHopperOptimizePlugin plugin;
     private final ConfigManager configManager;
     private final MessageManager messageManager;
     private final HopperManager hopperManager;
 
-    public HopperCommand(DonutHoppersPlugin plugin, ConfigManager configManager,
+    public HopperCommand(SakuraHopperOptimizePlugin plugin, ConfigManager configManager,
                          MessageManager messageManager, HopperManager hopperManager) {
         this.plugin = plugin;
         this.configManager = configManager;

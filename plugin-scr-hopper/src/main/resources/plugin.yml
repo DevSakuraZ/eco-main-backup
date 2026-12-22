@@ -1,5 +1,5 @@
 name: SakuraHopperOptimize
-main: com.donuthoppers.DonutHoppersPlugin
+main: com.sakuraz.hopper.SakuraHopperOptimizePlugin
 version: 2.2.29
 api-version: '1.21'
 load: STARTUP
@@ -8,7 +8,7 @@ commands:
   hoppers:
     description: Main Sakura Hopper Optimize command.
     usage: /<command> <reload|info>
-    aliases: [donuthoppers, dh]
+    aliases: [sakurahopper, sh]
 permissions:
   hoppers.reload:
     description: Reloads the Sakura Hopper Optimize configuration.
