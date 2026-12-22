@@ -26,7 +26,8 @@ final class BanWebhook {
       "mute", "Muted",
       "unban", "Unbanned",
       "unmute", "Unmuted",
-      "stp", "Staff Teleport"
+      "stp", "Staff Teleport",
+      "stp-bring", "Staff Teleport"
    );
    private static final Map<String, String> DEFAULT_DESCRIPTIONS = Map.of(
       "banned",
@@ -42,7 +43,9 @@ final class BanWebhook {
       "unmute",
       "%target% has been unmuted!\n\u2022 Unmuted by: %actor%\n\u2022 Reason: %reason%",
       "stp",
-      "%actor% teleported to %target%."
+      "%actor% teleported to %target%.",
+      "stp-bring",
+      "%actor% brought %target% to themselves."
    );
 
    private final File configFile;

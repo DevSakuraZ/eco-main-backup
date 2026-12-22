@@ -5,7 +5,7 @@
 
   <groupId>net.sakuraz</groupId>
   <artifactId>sakura-main-economy</artifactId>
-  <version>1.0.477</version>
+  <version>1.0.494</version>
   <packaging>jar</packaging>
 
   <properties>

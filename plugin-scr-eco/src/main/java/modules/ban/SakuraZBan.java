@@ -452,6 +452,8 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
                .filter(var1x -> var1x.toLowerCase(Locale.ROOT).startsWith(var6))
                .sorted(String.CASE_INSENSITIVE_ORDER)
                .toList();
+         } else if (var4.length == 2 && var5.equals("stp")) {
+            return "you".startsWith(var6) ? List.of("you") : List.of();
          } else if (var4.length == 2 && DURATION_COMMANDS.contains(var5)) {
             List<String> durations = var5.equals("swarn") ? List.of("1m", "1h", "1d") : List.of("1h", "1d", "permanent");
             return durations.stream().filter(value -> value.startsWith(var6)).toList();
@@ -749,7 +751,7 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
    }
 
    private boolean staffTeleport(CommandSender var1, String[] var2) {
-      if (var2.length != 1) {
+      if (var2.length < 1 || var2.length > 2 || var2.length == 2 && !var2[1].equalsIgnoreCase("you")) {
          this.send(var1, "usage-stp");
          return true;
       } else if (!(var1 instanceof Player var3)) {
@@ -760,12 +762,36 @@ public final class SakuraZBan extends SakuraZSuiteModule implements Listener, Co
          if (var4 == null) {
             this.send(var1, "player-not-found", "player", var2[0]);
             return true;
-         } else if (!var3.teleport(var4.getLocation())) {
-            this.send(var1, "stp-failed", "player", var4.getName());
-            return true;
          } else {
-            this.webhook.send("stp", this.values("actor", var3.getName(), "target", var4.getName()));
-            this.send(var1, "stp-success", "player", var4.getName());
+            boolean var5 = var2.length == 2;
+            Player var6 = var5 ? var4 : var3;
+            Player var7 = var5 ? var3 : var4;
+            String var8 = var5 ? var4.getName() : var7.getName();
+            var6.teleportAsync(
+               var7.getLocation(), org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.PLUGIN
+            ).whenComplete((var9, varError) -> {
+               if (!this.isEnabled()) {
+                  return;
+               }
+
+               this.getServer().getScheduler().runTask(this.suite, () -> {
+                  if (varError != null) {
+                     this.getLogger().log(Level.WARNING, "Could not complete staff teleport for " + var3.getName() + ".", varError);
+                  }
+
+                  if (varError != null || !Boolean.TRUE.equals(var9)) {
+                     this.send(var1, var5 ? "stp-bring-failed" : "stp-failed", "player", var8);
+                     return;
+                  }
+
+                  this.webhook.send(var5 ? "stp-bring" : "stp", this.values("actor", var3.getName(), "target", var8));
+                  String var10 = var5 ? "stp-broadcast-bring" : "stp-broadcast-to";
+                  Map<String, String> var11 = this.values("staff", var3.getName(), "player", var8);
+                  this.getServer().getOnlinePlayers().stream()
+                     .filter(var12 -> var12.hasPermission("staff.stp"))
+                     .forEach(var12 -> this.send(var12, var10, var11));
+               });
+            });
             return true;
          }
       }

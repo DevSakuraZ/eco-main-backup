@@ -43,3 +43,8 @@ events:
     title: Staff Teleport
     color: -1
     description: "%actor% teleported to %target%."
+  stp-bring:
+    enabled: true
+    title: Staff Teleport
+    color: -1
+    description: "%actor% brought %target% to themselves."

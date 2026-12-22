@@ -88,6 +88,13 @@ final class ShardItems implements Listener {
    static final NamespacedKey REDEEM_PAUSED_AT = new NamespacedKey("icecurrencies", "shard_redeem_paused_at");
    static final NamespacedKey REDEEM_PAUSE_TOTAL = new NamespacedKey("icecurrencies", "shard_redeem_pause_total");
    private static final String UNLIMITED_PERMISSION = "unlimited-shard-tools";
+   private static final Set<Material> SHARD_MATERIALS = Set.of(
+      Material.NETHERITE_PICKAXE,
+      Material.NETHERITE_AXE,
+      Material.NETHERITE_SHOVEL,
+      Material.POTION,
+      Material.NETHER_STAR
+   );
    static volatile FileConfiguration textConfig;
    static final long LIFETIME = 259200000L;
    private static volatile ShardExpiryClock.State expiryClockState = ShardExpiryClock.initial();
@@ -907,14 +914,23 @@ final class ShardItems implements Listener {
    }
 
    private static boolean needsCleanupScan(ItemStack var0) {
-      if (var0 == null || !var0.hasItemMeta()) {
+      if (var0 == null) {
          return false;
       }
 
-      ItemMeta var1 = var0.getItemMeta();
-      return kind(var1) != null
-         || var1 instanceof BundleMeta
-         || var1 instanceof BlockStateMeta var2 && var2.hasBlockState() && var2.getBlockState() instanceof Container;
+      Material var1 = var0.getType();
+      if (!SHARD_MATERIALS.contains(var1) && var1 != Material.BUNDLE && !var1.name().endsWith("_SHULKER_BOX")) {
+         return false;
+      }
+
+      if (!var0.hasItemMeta()) {
+         return false;
+      }
+
+      ItemMeta var2 = var0.getItemMeta();
+      return kind(var2) != null
+         || var2 instanceof BundleMeta
+         || var2 instanceof BlockStateMeta var3 && var3.hasBlockState() && var3.getBlockState() instanceof Container;
    }
 
    private void cleanInventory(Inventory var1, boolean var2, boolean var3) {

@@ -59,8 +59,8 @@ commands:
     usage: /swarncheck <player>
     permission: staff.warn
   stp:
-    description: Teleport to an online player as staff
-    usage: /stp <player>
+    description: Teleport to an online player or bring them to you
+    usage: /stp <player> [you]
     permission: staff.stp
   sbaninfo:
     description: Show a player's status and SakuraZBan ban information
@@ -319,7 +319,7 @@ permissions:
     description: Use /swarn and /swarncheck
     default: false
   staff.stp:
-    description: Use /stp
+    description: Use /stp and receive staff teleport notifications
     default: false
   icecurrencies.order:
     default: true
